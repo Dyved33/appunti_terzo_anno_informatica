@@ -96,8 +96,6 @@ Per evitare di dover calcolare la distanza rispetto a tutti gli oggetti del trai
 
 I *proximity graphs* sono grafi in cui due vertici sono connessi da un arco se e solo se soddisfano particolari requisiti geometrici. Rientrano in questa famiglia i *nearest neighbor graphs*, gli *minimum spanning trees*, le *Delaunay triangulations*, i *relative neighborhood graphs* e i *Gabriel graphs*.
 
-Riferimenti: G. T. Toussaint, "Proximity graphs for nearest neighbor decision rules: recent progress", Interface-2002; "Open problems in geometric methods for instance based learning", Discrete and Computational Geometry, 2003; "Geometric proximity graphs for improving nearest neighbor methods in instance-based learning and data mining", Int. J. Comput. Geometry Appl., 2005.
-
 ## Capitolo dal libro: Instance-Based Learning e k-NN
 
 Il libro (*Introduction to Data Mining*, 2nd Edition, cap. 4) presenta i classificatori basati su istanze come tecniche alternative di classificazione. Il *rote learner* memorizza l'intero training set e restituisce la classe di un record solo quando trova una corrispondenza esatta tra i suoi attributi e quelli di un esempio già visto; altrimenti non sa classificarlo. Il *nearest neighbor* rilassa questo requisito: invece di cercare una corrispondenza esatta, cerca i k punti del training set più vicini al record da classificare e assegna la classe più frequente tra di essi.

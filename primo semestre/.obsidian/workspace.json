@@ -8,34 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "89cdbc78c5fb506d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Intelligenza artificiale/Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate"
-            }
-          },
-          {
-            "id": "aaaa9accbd132d4c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Intelligenza artificiale/Lezione 11-k-NN.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 11-k-NN"
-            }
-          },
-          {
             "id": "fa4b55ce58d60219",
             "type": "leaf",
             "state": {
@@ -288,15 +260,15 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "89cdbc78c5fb506d",
+  "active": "fa4b55ce58d60219",
   "lastOpenFiles": [
-    "Intelligenza artificiale/Lezione 9-Misure di impurità e criteri di split negli alberi di decisione.md",
-    "Intelligenza artificiale/Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate.md",
     "Intelligenza artificiale/Lezione 11-k-NN.md",
+    "Intelligenza artificiale/Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate.md",
+    "Programmazione web e mobile con laboratorio/Lezione 16-Gestione login.md",
+    "Intelligenza artificiale/Lezione 9-Misure di impurità e criteri di split negli alberi di decisione.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Traduzione del modello ER-EER in schemi relazionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
-    "Programmazione web e mobile con laboratorio/Lezione 16-Gestione login.md",
     "Sicurezza informatica/Lezione 9-continuo della 8.md",
     "Sicurezza informatica/Lezione 8-IP Security.md",
     "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md",
