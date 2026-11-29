@@ -50,7 +50,7 @@
   "skills": [".opencode/skills"],
   "mcp": {
     "servers": {
-      "obsidian-search": { "type": "remote", "url": "http://127.0.0.1:8848/mcp", "protocol": "auto", "disabled": false, "pool": true },
+      "filesystem": { "type": "local", "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/home/david/appunti_terzo_anno_informatica"], "disabled": false },
       "fetch": { "type": "local", "command": ["mcp-server-fetch"], "disabled": false }
     }
   },
@@ -127,7 +127,6 @@
     { "action": "shell", "resource": "git show*", "effect": "allow" },
     { "action": "shell", "resource": "obsidian-mcp-search status*", "effect": "allow" },
     { "action": "shell", "resource": "*env*", "effect": "deny" },
-    { "action": "obsidian_search_*", "resource": "*", "effect": "deny" },
     { "action": "fetch_*", "resource": "*", "effect": "deny" },
     { "action": "webfetch", "resource": "*", "effect": "allow" },
     { "action": "websearch", "resource": "*", "effect": "allow" },
