@@ -1,11 +1,5 @@
 # Limiti di velocità, codifica di linea e controllo degli errori
 
-Il teorema di Nyquist-Shannon e il multiplexing (FDM, TDM, WDM, CDM) sono già stati introdotti in [[Lezione 7-EVM, modulazioni digitali e limiti di trasmissione|Lezione 7]]. Questa lezione completa i limiti di velocità nel trasferimento e tratta la codifica di linea, i schemi di controllo trasmissione e il rilevamento degli errori.
-
-## Limiti di velocità nel trasferimento
-
-Si trattano altri importanti concetti nella definizione dei limiti di velocità di trasferimento: throughput, latenza e jitter.
-
 ### Throughput
 
 Il throughput considera quanto velocemente si possono spedire dati (in bit/s) attraverso una determinata (reale) rete. La velocità trasmissiva è invece la massima velocità teorica del collegamento. Il throughput tiene conto di come l'informazione possa essere veramente smaltita, non solo inviata.
@@ -31,9 +25,7 @@ Attenzione a non confonderla con i bps (bit per secondo), poiché in un simbolo 
 
 Velocità di trasmissione e velocità di modulazione sono in relazione:
 
-Velocità di modulazione = Velocità di trasmissione / log₂(n)
-
-dove n indica il numero di livelli utilizzati per la modulazione e log₂(n) il numero di bit trasportati da ciascun simbolo.
+Velocità di modulazione = Velocità di trasmissione / log₂(n)  dove n indica il numero di livelli utilizzati per la modulazione e log₂(n) il numero di bit trasportati da ciascun simbolo.
 
 Ad esempio, nella 16-QAM ad una velocità di trasmissione di 9600 bps corrisponde una velocità di modulazione di 2400 baud.
 
@@ -50,11 +42,6 @@ Per trasmissione asincrona si intende una trasmissione non governata da un parti
 
 La linea viene mantenuta in stato idle quando non vengono trasmesse informazioni (inviando ripetutamente il segnale 1), e, prima dell'invio di dati significativi, viene inviato uno start-bit che consente di riportare in fase il sistema ricevitore. Il ricevitore mantiene l'attenzione al canale per la durata del carattere, fino allo stop-bit: se dopo quest'ultimo non ci sono altri segnali da ricevere, il ricevitore torna in stato di riposo fino al successivo start-bit.
 
-<div style="text-align: center;">
-  <img src="images/parte_8-slide-11.png" width="500" alt="Immagine" />
-  <p>Trasmissione asincrona: start-bit, stop-bit e stato idle.</p>
-</div>
-
 Il vantaggio di questo tipo di trasmissione è in caso di trasmissioni irregolari, ma c'è da considerare che l'aggiunta di start e stop bit incide del 30% sui bit realmente trasmessi.
 
 ### Trasmissione sincrona
@@ -64,11 +51,6 @@ Nella trasmissione sincrona i caratteri di un messaggio vengono trasmessi back-t
 I dispositivi si temporizzano secondo un segnale di clock che dal trasmettitore (master) arriva al ricevitore (slave). Il ricevitore deve avere un sincronismo di bit, come nel caso precedente, che viene estratto dal flusso dei dati in ricezione (detto trama); ma necessita anche di un sincronismo di carattere, che gli permetta di riconoscere i singoli caratteri nel flusso continuo di bit e che viene solitamente assicurato da un paio di caratteri di sincronismo (SYN) inviati all'inizio di ciascun blocco di trasmissione.
 
 Vi sono varie alternative per la propagazione del segnale di temporizzazione: ad esempio, inviando su linee separate il segnale di clock e il messaggio (soluzione sconsigliata), oppure ricavando il clock in base al segnale ricevuto, oppure ancora ricavando il clock in base a un circuito di aggancio di fase, chiamato PLL (Phase-Locked Loop; si tratta della soluzione più usata). Una delle tecniche di sincronizzazione è il codice bipolare alternato chiamato AMI (Alternate Mark Inversion).
-
-<div style="text-align: center;">
-  <img src="images/parte_8-slide-13.png" width="500" alt="Immagine" />
-  <p>Trasmissione sincrona: clock master-slave e sincronismo di carattere SYN.</p>
-</div>
 
 ## Codifica di canale (encoding)
 
@@ -220,13 +202,3 @@ Si potranno quindi avere 3 casi (dove r è il numero dei bit aggiuntivi):
 - con L ≤ r: verranno rilevati tutti gli errori nella raffica;
 - con L = r + 1: l'errore non viene rilevato con probabilità pari a 1/2⁽ʳ⁻¹⁾;
 - con L > r + 1: l'errore non viene rilevato con probabilità pari a 1/2ʳ.
-
-> [!info] Sintesi:
-> - Throughput è la velocità reale di smaltimento dati; latenza è il tempo dall'invio del primo bit alla ricezione dell'ultimo (propagazione + trasmissione + inoltro + attesa); jitter è la variabilità del ritardo di consegna.
-> - Il baud conta i simboli al secondo, il bps i bit al secondo; un simbolo può contenere più bit.
-> - Trasmissione asincrona: start/stop bit, vantaggiosa per traffico irregolare ma con ~30% di overhead. Trasmissione sincrona: blocchi back-to-back con clock master-slave e sincronismo di carattere SYN.
-> - Codifiche di linea: NRZ (semplice, perde sincronismo su lunghe stringhe), RZ (ritorno a zero, 3 livelli), Manchester (transizione a metà bit, raddoppio della banda, usata in LAN), AMI (3 livelli, 1 alternato, PCM americana), scrambling 2B1Q (ISDN, HDSL).
-> - Trasmissione orientata al carattere: sequenze SYN, incorniciatura STX–ETX, DLE e byte stuffing. Orientata al bit: idle byte 01111111, flag byte 01111110, bit stuffing dopo cinque 1 consecutivi.
-> - Errori: single-bit (più comune), multiple-bit, burst (meno comune).
-> - Rilevamento: VRC (parità, semplice ma non rileva errori pari), LRC (bidimensionale, migliore ma ingannato da trasposizioni), CRC (orientato ai bit, polinomio generatore G(x), checksum come resto della divisione mod 2).
-> - Per errori burst di ampiezza L e r bit di ridondanza: L ≤ r sempre rilevati; L = r + 1 con probabilità 1/2⁽ʳ⁻¹⁾ di non rilevamento; L > r + 1 con probabilità 1/2ʳ di non rilevamento.

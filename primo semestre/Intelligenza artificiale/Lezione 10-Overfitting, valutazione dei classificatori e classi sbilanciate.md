@@ -2,7 +2,9 @@
 
 ## Errori di classificazione
 
-*Errore di training* (o *errore apparente*): proporzione di esempi classificati in modo errato nel training set. *Errore di test*: proporzione di errori sul test set. *Errore di generalizzazione*: errore atteso del modello su nuovi record estratti casualmente dalla stessa distribuzione dei dati.
+- *Errore di training* (o *errore apparente*): proporzione di esempi classificati in modo errato nel training set.
+- *Errore di test*: proporzione di errori sul test set.
+- *Errore di generalizzazione*: errore atteso del modello su nuovi record estratti casualmente dalla stessa distribuzione dei dati.
 
 Per stimare la capacità di generalizzazione, training e test devono rappresentare la stessa distribuzione. L'errore di training da solo non basta: un modello può adattarsi molto bene agli esempi usati per costruirlo e fallire su quelli nuovi.
 
@@ -13,30 +15,30 @@ Per stimare la capacità di generalizzazione, training e test devono rappresenta
 > [!example] Dataset a due classi
 > Il materiale mostra 10 400 punti: 5 200 positivi, di cui 5 000 generati da una distribuzione gaussiana centrata in $(10,10)$ e 200 punti rumorosi aggiunti, e 5 200 negativi generati da una distribuzione uniforme. Il 10% dei dati viene usato per il training e il 90% per il test. La nuvola centrale rende riconoscibile la classe positiva, mentre i punti rumorosi possono indurre il modello a inseguire dettagli casuali.
 > 
-> ![[Pasted image 20261118162900.png|500]]
+> ![[Pasted image 20261118162900.png|800]]
 
 **Numero di nodi negli alberi:** aumentando i nodi, l'errore di training diminuisce. Un albero con pochi nodi produce regioni ampie e può non distinguere bene i dati; un albero molto grande crea confini più frastagliati e può isolare singoli esempi. Le immagini confrontano un albero con 4 nodi e uno con 50 nodi: il secondo segue più da vicino anche i punti anomali.
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118162944.png" width="500">
+  <img src="Pasted image 20261118162944.png" width="800">
 </div>
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118163002.png" width="500">
+  <img src="Pasted image 20261118163002.png" width="800">
 </div>
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118163020.png" width="500">
+  <img src="Pasted image 20261118163020.png" width="800">
 </div>
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118163039.png" width="500">
+  <img src="Pasted image 20261118163039.png" width="800">
 </div>
 
 La scelta del modello dipende dai dati non usati durante l'addestramento. Il grafico dell'errore rispetto al numero di nodi mostra l'errore di training che cala progressivamente; quando il modello diventa troppo complesso, l'errore di test può invece aumentare. Perciò l'albero da 50 nodi non è automaticamente migliore di quello da 4.
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118163217.png" width="500">
+  <img src="Pasted image 20261118163217.png" width="800">
 </div>
 
 Se il training set non rappresenta bene la distribuzione, aumentando i nodi l'errore di training diminuisce ma quello di test può aumentare. Raddoppiare il numero di esempi disponibili riduce la distanza tra i due errori a parità di complessità: più esempi rendono meno probabile che il modello scambi il rumore per una regola generale.
@@ -64,8 +66,8 @@ Molti algoritmi usano una strategia greedy: partono da un modello $M$, costruisc
 > [!example] Variabili rumorose
 > Un esperimento aggiunge a $X$ e $Y$ 100 variabili rumorose generate da una distribuzione uniforme e usa il 30% dei dati per il training e il 70% per il test. Le due immagini mettono a confronto l'uso delle sole variabili $X$ e $Y$ con l'aggiunta delle 100 variabili: quelle casuali offrono molti split che possono adattarsi al training senza aiutare sulle osservazioni nuove.
 > 
-> ![[Pasted image 20261118163355.png|500]]
-> ![[Pasted image 20261118163406.png|500]]
+> ![[Pasted image 20261118163355.png|800]]
+> ![[Pasted image 20261118163406.png|800]]
 
 
 L'overfitting produce alberi più complessi del necessario. L'errore di training non è una buona stima della prestazione su record mai visti; occorrono metodi che stimino l'errore di generalizzazione.
@@ -90,7 +92,7 @@ dove $err(T)$ è il tasso di errore sui record di training, $N_{train}$ è il nu
 > $$e_{gen}(T_R)=\frac{6}{24}+1\cdot\frac{4}{24}=\frac{10}{24}\approx0{,}417.$$
 > $T_L$ classifica meglio il training set, ma la stima penalizzata favorisce $T_R$, che è più semplice.
 > 
-> ![[Pasted image 20261118163531.png|500]]
+> ![[Pasted image 20261118163531.png|800]]
 > 
 > **Stima per ri-sostituzione:** usa l'errore di training come stima ottimistica dell'errore di generalizzazione. È ottimistica perché il modello è stato costruito proprio su quegli esempi.
 
@@ -98,7 +100,7 @@ dove $err(T)$ è il tasso di errore sui record di training, $N_{train}$ è il nu
 $$Cost(M,D)=Cost(D\mid M)+\lambda Cost(M).$$
 Il costo è misurato in bit. $Cost(D\mid M)$ codifica gli errori di classificazione; $Cost(M)$ codifica il modello, per esempio il numero di figli dei nodi e le condizioni di split. Il parametro $\lambda$ controlla il peso assegnato alla descrizione del modello. La figura illustra come i dati vengano rappresentati dal modello e come l'albero codifichi le condizioni necessarie a ricostruire le predizioni.
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118163624.png" width="500">
+  <img src="Pasted image 20261118163624.png" width="800">
 </div>
 
 **Limiti statistici:** si può stimare un limite superiore dell'errore vero $e$ a partire dall'errore osservato $\hat e$ su $N$ esempi, con livello di confidenza determinato da $z_{\alpha/2}$:
@@ -106,7 +108,7 @@ $$e'=\frac{\hat e+\frac{z_{\alpha/2}^{2}}{2N}+z_{\alpha/2}\sqrt{\frac{\hat e(1-\
 Per confrontare alberi, si sommano i limiti dei nodi terminali, pesandoli per il numero di esempi che contengono. Nell'esempio della slide, prima dello split $e=2/7$ e $e'(7,2/7,0{,}25)=0{,}503$, quindi $e'(T)=7\cdot0{,}503=3{,}521$. Dopo lo split, $e(T_L)=1/4$, $e'(4,1/4,0{,}25)=0{,}537$; $e(T_R)=1/3$, $e'(3,1/3,0{,}25)=0{,}650$. La stima complessiva diventa $4\cdot0{,}537+3\cdot0{,}650=4{,}098$. Poiché peggiora, non si esegue lo split.
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118163653.png" width="500">
+  <img src="Pasted image 20261118163653.png" width="800">
 </div>
 
 ## Potatura degli alberi
@@ -124,11 +126,12 @@ Per confrontare alberi, si sommano i limiti dei nodi terminali, pesandoli per il
 
 > [!example] Confronto prima e dopo lo split
 > Prima dello split, l'errore di training è $10/30$ e la stima pessimistica è $(10+0{,}5)/30=10{,}5/30$. Dopo lo split l'errore di training scende a $9/30$, ma la stima pessimistica diventa $(9+4\cdot0{,}5)/30=11/30$. L'albero più grande ha un errore apparente minore ma una stima pessimistica peggiore, quindi si pota.
-> ![[Pasted image 20261118163845.png|500]]
+> 
+> ![[Pasted image 20261118163845.png|800]]
 
 L'altra figura mostra un esempio di sostituzione di sottoalbero e innalzamento: porzioni dell'albero vengono rimosse o rimpiazzate per ottenere una struttura più semplice.
 > [!example]
-> ![[Pasted image 20261118163904.png|500]]
+> ![[Pasted image 20261118163904.png|800]]
 
 ## Valutazione dei modelli
 
@@ -141,7 +144,7 @@ Lo scopo della valutazione è stimare le prestazioni del classificatore su dati 
 > [!example] Cross-validation a 3 fold
 > Nell'immagine, il dataset è diviso in $S_1,S_2,S_3$. In ciascuna delle tre esecuzioni una partizione diversa è il test set e le altre due sono il training set.
 > 
-> ![[Pasted image 20261118163945.png|500]]
+> ![[Pasted image 20261118163945.png|800]]
 
 ## Classi sbilanciate
 
@@ -184,7 +187,7 @@ Le misure alternative sono:
 
 In un test visto come verifica di un'ipotesi nulla, $\alpha$ è la probabilità di rifiutare l'ipotesi nulla quando è vera: errore di tipo I, corrispondente a un falso positivo. $\beta$ è la probabilità di accettarla quando è falsa: errore di tipo II, corrispondente a un falso negativo.
 
-![[Pasted image 20261119225330.png|500]]
+![[Pasted image 20261119225330.png|800]]
 
 I confronti delle slide mostrano che due modelli possono avere la stessa accuratezza ma comportarsi diversamente sulla classe rara. Per esempio, con 50 positivi e 50 negativi, il modello A ha $TP=40$, $FN=10$, $FP=10$, $TN=40$: precisione, richiamo, F e accuratezza valgono tutti $0{,}8$, mentre $TPR/FPR=4$. Il modello B ha gli stessi $TP$ e $FN$, ma $FP=1000$ e $TN=4000$: accuratezza circa $0{,}8$, richiamo $0{,}8$, precisione circa $0{,}04$ e F circa $0{,}08$. Lo sbilanciamento modifica precisione e F anche quando TPR e FPR restano uguali.
 
@@ -197,7 +200,7 @@ Un altro confronto mostra che i criteri possono favorire modelli diversi: con 50
 La curva ROC (*Receiver Operating Characteristic*) rappresenta il compromesso fra tasso di veri positivi (TPR, tasso di rilevamento) e tasso di falsi positivi (FPR, tasso di falso allarme). Nella convenzione usata qui, l'asse orizzontale è FPR e quello verticale è TPR. La curva fu sviluppata negli anni Cinquanta per la teoria del rilevamento dei segnali rumorosi; ogni punto rappresenta le prestazioni del classificatore a una determinata soglia.
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118165511.png" width="500">
+  <img src="Pasted image 20261118165511.png" width="800">
 </div>
 
 - $(0,0)$: tutti gli esempi sono dichiarati negativi.
@@ -212,12 +215,12 @@ La curva ROC (*Receiver Operating Characteristic*) rappresenta il compromesso fr
 
 > [!example] Punteggio prodotto da un albero
 > Un albero può associare a una foglia la proporzione di esempi positivi che contiene. Questo valore continuo permette di ordinare i record dal più al meno probabile positivo e di provare soglie differenti.
-> ![[Pasted image 20261118170617.png|500]]
+> ![[Pasted image 20261118170617.png|800]]
 
 Le immagini successive mostrano come cambiano la matrice di confusione e il punto ROC variando la soglia: a una soglia bassa si classificano più record come positivi; aumentando la soglia diminuiscono i positivi predetti e si sposta il punto sulla curva.
 > [!example] Esempi di soglie e curva ROC
-> ![[Pasted image 20261118170645.png|500]]
-> ![[Pasted image 20261118170714.png|500]]
+> ![[Pasted image 20261118170645.png|800]]
+> ![[Pasted image 20261118170714.png|800]]
 
 Per tracciare una curva ROC il classificatore deve assegnare un punteggio continuo a ciascun record. Si ordinano i record in ordine decrescente di punteggio (dalla classe più probabilmente positiva alla meno), si applica una soglia per ciascun punteggio distinto e si contano $TP,FP,TN,FN$. Poi, per ogni soglia, si calcolano $TPR=TP/(TP+FN)$ e $FPR=FP/(FP+TN)$. Molti classificatori possono fornire punteggi continui: alberi, classificatori basati su regole, reti neurali, classificatori bayesiani, $k$-nearest neighbors e SVM.
 
@@ -252,11 +255,11 @@ La tabella seguente mostra i conteggi e le coordinate ROC a ogni soglia della sl
 
 La curva è formata dai punti $(FPR,TPR)$ ottenuti, ordinati dal caso in cui tutti sono positivi a quello in cui tutti sono negativi. L'area sotto la curva (*Area Under the Curve*, AUC) riassume la curva: vale 1 per un classificatore ideale e 0,5 per una classificazione casuale. Il grafico di confronto mostra che nessun modello domina sempre: $M_1$ è migliore quando si vuole un FPR piccolo, mentre $M_2$ è migliore per FPR più grandi. La scelta dipende dal costo accettabile dei falsi allarmi.
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118170803.png" width="500">
+  <img src="Pasted image 20261118170803.png" width="800">
 </div>
 
 <div style="display: flex; justify-content: center;">
-  <img src="Pasted image 20261118170822.png" width="500">
+  <img src="Pasted image 20261118170822.png" width="800">
 </div>
 
 ### Confrontare classificatori con classi sbilanciate

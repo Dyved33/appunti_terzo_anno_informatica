@@ -159,13 +159,13 @@ Esempio sull'attributo Annual Income: ordinando i valori e scansionandoli linear
 
 ## Information gain
 
-*Definizione:* quando il nodo padre $p$ viene split in $k$ partizioni, con $n_i$ = numero di record nella partizione $i$:
+*Definizione:* quando il nodo padre $p$ viene diviso in $k$ partizioni, con $n_i$ = numero di record nella partizione $i$:
 
 $$GAIN = Entropy(p) - \sum_{i=1}^k \frac{n_i}{n} Entropy(i)$$
 
 Si sceglie lo split che ottiene la riduzione maggiore, cioè massimizza GAIN. L'Information Gain è usato negli algoritmi ID3 e C4.5.
 
-*Nota sotto:* l'Information Gain misura quanta entropia viene "rimossa" dallo split, cioè quanto diventa più puro l'insieme dei figli rispetto al padre.
+*Nota:* l'Information Gain misura quanta entropia viene "rimossa" dallo split, cioè quanto diventa più puro l'insieme dei figli rispetto al padre.
 
 ## Problema con un numero elevato di partizioni
 
@@ -208,8 +208,6 @@ Per un problema a 2 classi, le tre misure (misclassification error, Gini Index, 
   <img src="Screenshot From 2026-11-12 17-52-03.png" width="500">
 </div>
 
-Per un problema a due classi, le tre misure (errore di misclassificazione, Gini e entropia) tracciano curve simili ma non identiche: l'errore di misclassificazione è meno sensibile ai cambiamenti nella distribuzione delle classi rispetto a Gini ed entropia.
-
 ## Errore di misclassificazione vs indice Gini
 
 Il Gini Index può segnalare un miglioramento (impurità che diminuisce) anche quando l'errore di misclassificazione resta invariato.
@@ -250,13 +248,11 @@ Svantaggi:
 
 ## Handling interactions
 
-Quando gli attributi interagiscono, un albero di decisione basato su test a singolo attributo può non riuscire a catturare il pattern. Per esempio, con due attributi X e Y entrambi ad alta entropia, aggiungere un terzo attributo Z rumoroso generato da una distribuzione uniforme può essere scelto per lo split pur non essendo informativo.
+Quando gli attributi interagiscono, un albero di decisione basato su test a singolo attributo può non riuscire a catturare il pattern. Per esempio, con due attributi X e Y entrambi ad alta entropia, aggiungere un terzo attributo Z rumoroso generato da una distribuzione uniforme può essere scelto per lo split pur non essendo informativo: l'albero non riesce a catturare l'interazione tra attributi.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175520.png" width="500">
 </div>
-
-Con attributi X e Y ad alta entropia, aggiungere un terzo attributo Z rumoroso (distribuzione uniforme) può essere scelto per lo split pur non essendo informativo: l'albero non riesce a catturare l'interazione tra attributi.
 
 ## Limitazioni dei confini decisionali a singolo attributo
 

@@ -258,16 +258,3 @@ CHECK ( NOT EXISTS (SELECT * FROM ImpiegatiUD
 ```
 
 [[Lezione 10-L'operatore di divisione e i valori nulli nell'algebra relazionale|Lezione 10]]
-
-> [!info] Sintesi:
-> - Una subquery è uno statement SQL annidato in un altro, sempre tra parentesi; può restituire un singolo valore, una colonna o una tabella.
-> - `IN` / `NOT IN` testano l'appartenenza a un elenco restituito da una subquery.
-> - I confronti `=`, `<>`, `<`, `>`, `<=`, `>=` richiedono una subquery scalare (al più una riga).
-> - `ANY` è vero se il confronto vale per almeno una riga; `IN` equivale a `= ANY`.
-> - `ALL` è vero se il confronto vale per tutte le righe; `NOT IN` equivale a `<> ALL`.
-> - `EXISTS` è vero se la subquery restituisce almeno una riga; `NOT EXISTS` verifica l'assenza.
-> - Una subquery correlata riferisce al blocco esterno e viene risolta per ogni sua tupla.
-> - La divisione relazionale si esprime con doppio `NOT EXISTS` (`¬∃¬P`) oppure con `COUNT`/`HAVING`.
-> - Le subquery si usano anche in `DELETE`/`UPDATE` e, nello standard SQL, in `CHECK` (non in PostgreSQL: usare i trigger).
-
-[[Lezione 10-L'operatore di divisione e i valori nulli nell'algebra relazionale|Lezione 10]]

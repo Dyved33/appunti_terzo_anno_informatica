@@ -8,9 +8,9 @@ Per ogni tipo di entità (forte) E nello schema ER, si definisce una relazione R
 
 *Esempio:* dallo schema ER si costruiscono le relazioni IMPIEGATO, DIPARTIMENTO e PROGETTO, con chiavi primarie rispettivamente SSN, NUMERO D e NUM D.
 
-![[bd-esempio-er-09.png|500]]
+![[bd-esempio-er-09.png|800]]
 
-![[Pasted image 20261127162723.png|500]]
+![[Pasted image 20261127162723.png|800]]
 
 ## Traduzione delle entità deboli
 
@@ -54,7 +54,7 @@ Per ogni attributo multivalore A, si definisce una relazione R. R comprenderà u
 Per ogni associazione n-aria R, n ≥ 2, si definisce una relazione S per rappresentare R. Si inserisce in S come attributi di chiavi esterne le chiavi primarie delle relazioni che rappresentano le entità partecipanti. Si inseriscono come attributi di S anche gli attributi semplici del tipo di associazione n-aria (o componenti semplici di attributi composti). La chiave primaria di S è di solito la combinazione di tutte le chiavi esterne che riferiscono le relazioni che rappresentano le entità partecipanti. Se E partecipa ad R con vincolo di cardinalità 1, la chiave primaria di S non deve comprendere l'attributo di chiave esterna referente la relazione corrispondente ad E.
 
 > [!example]
-> ![[Pasted image 20261127184949.png|500]]
+> ![[Pasted image 20261127184949.png|800]]
 
 ## Riepilogo della corrispondenza tra modello ER e modello relazionale
 
@@ -81,25 +81,25 @@ Si trasforma ogni specializzazione con m sottoclassi {S₁, …, Sₘ} e supercl
 
 **Esempio opzione 8A:** specializzazione definita dall'attributo `Job_type` su `EMPLOYEE` con sottoclassi disgiunte `SECRETARY`, `TECHNICIAN` ed `ENGINEER`. Si ottiene una relazione per `EMPLOYEE` e tre relazioni per le sottoclassi, ciascuna con chiave primaria e chiave esterna `Ssn` verso `EMPLOYEE`.
 
-![[bd16-slide-58.png|500]]
+![[bd16-slide-58.png|800]]
 
-![[bd16-slide-59.png|500]]
+![[bd16-slide-59.png|800]]
 
 **Esempio opzione 8B:** generalizzazione totale e disgiunta di `CAR` e `TRUCK` nella superclasse `VEHICLE`. Poiché la partecipazione è totale, si mappano solo le relazioni di sottoclasse `CAR` e `TRUCK` includendo in entrambe gli attributi della superclasse (`Vehicle_id`, `License_plate_no`, `Price`).
 
-![[bd16-slide-60.png|500]]
+![[bd16-slide-60.png|800]]
 
-![[bd16-slide-61.png|500]]
+![[bd16-slide-61.png|800]]
 
 **Esempio opzione 8C:** la stessa specializzazione disgiunta di `EMPLOYEE` (Figura 4.4 sopra) viene tradotta in un'unica relazione `EMPLOYEE` che raccoglie gli attributi comuni, l'attributo tipo `Job_type` e gli attributi specifici `Typing_speed`, `Tgrade` ed `Eng_type`.
 
-![[bd16-slide-70.png|500]]
+![[bd16-slide-70.png|800]]
 
 **Esempio opzione 8D:** specializzazione sovrapposta (`o`) di `PART` in `MANUFACTURED_PART` e `PURCHASED_PART`. Si costruisce un'unica relazione `PART` con gli attributi comuni, i due flag booleani `Mflag` e `Pflag` e gli attributi specifici di entrambe le sottoclassi (`Drawing_no`, `Manufacture_date`, `Batch_no`, `Supplier_name`, `List_price`).
 
-![[bd16-slide-71.png|500]]
+![[bd16-slide-71.png|800]]
 
-![[bd16-slide-72.png|500]]
+![[bd16-slide-72.png|800]]
 
 ## Gestione dell'ereditarietà multipla
 
@@ -107,7 +107,7 @@ Una sottoclasse condivisa come `STUDENTE ASSISTENTE` (`STUDENT_ASSISTANT`) è un
 
 *Esempio:* mapping del reticolo EER `UNIVERSITA` (Figura 4.8) mediante combinazione di più opzioni (Figura 7.6): `PERSON` ha sottoclassi sovrapposte `EMPLOYEE`, `ALUMNUS` (con attributo multivalore composto `Degrees` tradotto nella relazione `ALUMNUS_DEGREES`) e `STUDENT`; `EMPLOYEE` usa l'opzione 8C con `Employee_type` (includendo `Ra_flag` e `Ta_flag` per le sottoclassi di `STUDENT_ASSISTANT`), mentre `STUDENT` usa l'opzione 8D con i flag booleani `Grad_flag`, `Undergrad_flag` e `Student_assist_flag`.
 
-![[bd16-slide-77.png|500]]
+![[bd16-slide-77.png|800]]
 
-![[bd16-slide-78.png|500]]
+![[bd16-slide-78.png|800]]
 

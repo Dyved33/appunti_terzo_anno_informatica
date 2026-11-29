@@ -8,118 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "2fd8190d5e56107f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 9-Multiplazione, modem e interfacce di collegamento"
-            }
-          },
-          {
-            "id": "6ec994429f5fd941",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 13-Posta elettronica"
-            }
-          },
-          {
-            "id": "f53f04bf7df3de42",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 14-SMTP e altro"
-            }
-          },
-          {
-            "id": "e93c50805cd0aa8e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori"
-            }
-          },
-          {
-            "id": "a31c8a72a09cdc06",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 14-Progettazione concettuale e modello ER"
-            }
-          },
-          {
-            "id": "982a7069ac7dc9b4",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 15-Subquery e interrogazioni nidificate"
-            }
-          },
-          {
-            "id": "27c7d6ee5cab3f52",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Traduzione del modello ER-EER in schemi relazionali.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 16-Traduzione del modello ER-EER in schemi relazionali"
-            }
-          },
-          {
-            "id": "bcab62ac7ce9eeaf",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Intelligenza artificiale/Lezione 9-Misure di impurità e criteri di split negli alberi di decisione.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 9-Misure di impurità e criteri di split negli alberi di decisione"
-            }
-          },
-          {
             "id": "89cdbc78c5fb506d",
             "type": "leaf",
             "state": {
@@ -215,34 +103,6 @@
               },
               "icon": "lucide-file",
               "title": "Lezione 16-Gestione login"
-            }
-          },
-          {
-            "id": "d0445b8a0c337cc7",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 8-IP Security.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 8-IP Security"
-            }
-          },
-          {
-            "id": "0ee33646d38db2d5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 9-continuo della 8.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 9-continuo della 8"
             }
           }
         ]
@@ -428,26 +288,26 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "2fd8190d5e56107f",
+  "active": "89cdbc78c5fb506d",
   "lastOpenFiles": [
-    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-    "file:/home/david/appunti_terzo_anno_informatica/.opencode/MCP_SETUP.md",
-    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
+    "Intelligenza artificiale/Lezione 9-Misure di impurità e criteri di split negli alberi di decisione.md",
+    "Intelligenza artificiale/Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate.md",
+    "Intelligenza artificiale/Lezione 11-k-NN.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Traduzione del modello ER-EER in schemi relazionali.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
+    "Programmazione web e mobile con laboratorio/Lezione 16-Gestione login.md",
     "Sicurezza informatica/Lezione 9-continuo della 8.md",
     "Sicurezza informatica/Lezione 8-IP Security.md",
-    "Programmazione web e mobile con laboratorio/Lezione 16-Gestione login.md",
+    "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md",
+    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
+    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
+    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
+    "file:/home/david/appunti_terzo_anno_informatica/.opencode/MCP_SETUP.md",
     "Programmazione web e mobile con laboratorio/Lezione 15-Connessione al DB.md",
     "Programmazione web e mobile con laboratorio/Lezione 14-AJAX.md",
     "Programmazione web e mobile con laboratorio/Lezione 13-Express.js, middleware e esercizi pratici.md",
     "Programmazione web e mobile con laboratorio/Lezione 12-Node.js e NPM.md",
-    "Intelligenza artificiale/Lezione 11-k-NN.md",
-    "Intelligenza artificiale/Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate.md",
-    "Intelligenza artificiale/Lezione 9-Misure di impurità e criteri di split negli alberi di decisione.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Traduzione del modello ER-EER in schemi relazionali.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
-    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
-    "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md",
     "Architettura reti e internet/protocolli/images/slide_prot14-76.png",
     "Architettura reti e internet/protocolli/images/slide_prot14-74.png",
     "Architettura reti e internet/protocolli/images/slide_prot14-73.png",
