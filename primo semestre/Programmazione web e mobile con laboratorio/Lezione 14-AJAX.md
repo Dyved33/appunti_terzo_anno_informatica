@@ -109,19 +109,60 @@ Alternativa: `express.urlencoded()` per `application/x-www-form-urlencoded` (il 
 **Node.js**
 
 ```js
-const express = require("express"); const app = express(); const port = 3000; // Middleware per interpretare JSON app.use(express.json()); app.use(express.static(“public")); app.post("/api/submit", (req, res) => { const { nome, email, eta, messaggio, citta } = req.body; const response = { messaggio: "Grazie per la tua iscrizione, " + nome + "!<br>" + "Email: " + email + "<br>" + "Età: " + eta + "<br>" + "Città: " + citta + "<br>" + "Messaggio: " + messaggio }; res.json(response); }); app.listen(port, () => { console.log("Server attivo su http://localhost:" + port); });
+const express = require("express");
+const app = express();
+const port = 3000;
+
+// Middleware per interpretare JSON
+app.use(express.json());
+app.use(express.static("public"));
+
+app.post("/api/submit", (req, res) => {
+    const { nome, email, eta, messaggio, citta } = req.body;
+    const response = {
+        messaggio: "Grazie per la tua iscrizione, " + nome + "!<br>" +
+            "Email: " + email + "<br>" +
+            "Età: " + eta + "<br>" +
+            "Città: " + citta + "<br>" +
+            "Messaggio: " + messaggio
+    };
+    res.json(response);
+});
+
+app.listen(port, () => {
+    console.log("Server attivo su http://localhost:" + port);
+});
 ```
 
 **HTML**
 
 ```html
-... <form id="form" action="/api/submit" method=“POST"> <label for="nome">Nome:</label><br> <input type="text" id="nome" name="nome" required /> <label for="email">Email:</label><br> <input type="email" id="email" name="email" required /> <label for="eta">Età:</label><br> <input type="number" id="eta" name="eta" required /> <label for="messaggio">Messaggio:</label><br> <textarea id="messaggio" name="messaggio" required></textarea> <label for="citta">Città:</label><br> <input type="text" id="citta" name="citta" required /> <button type=“submit">Invia</button> </form> ...
+... <form id="form" action="/api/submit" method="POST"> <label for="nome">Nome:</label><br> <input type="text" id="nome" name="nome" required /> <label for="email">Email:</label><br> <input type="email" id="email" name="email" required /> <label for="eta">Età:</label><br> <input type="number" id="eta" name="eta" required /> <label for="messaggio">Messaggio:</label><br> <textarea id="messaggio" name="messaggio" required></textarea> <label for="citta">Città:</label><br> <input type="text" id="citta" name="citta" required /> <button type="submit">Invia</button> </form> ...
 ```
 
 **Javascript**
 
 ```js
-... const data = { nome: document.getElementById("nome").value, email: document.getElementById("email").value, eta: document.getElementById("eta").value, citta: document.getElementById("citta").value, messaggio: document.getElementById("messaggio").value }; try { const res = await fetch("/api/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); const result = await res.json(); risposta.textContent = result.messaggio; } catch (error) { console.error("Errore:", error); risposta.textContent = "C'è stato un errore durante l'invio"; } ... 
+const data = {
+    nome: document.getElementById("nome").value,
+    email: document.getElementById("email").value,
+    eta: document.getElementById("eta").value,
+    citta: document.getElementById("citta").value,
+    messaggio: document.getElementById("messaggio").value
+};
+
+try {
+    const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    risposta.textContent = result.messaggio;
+} catch (error) {
+    console.error("Errore:", error);
+    risposta.textContent = "C'è stato un errore durante l'invio";
+}
 ```
 
 ## Parametri della fetch

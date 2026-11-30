@@ -16,3 +16,4 @@
 - [[Lezione 14-AJAX|Ajax — chiamate asincrone e fetch]] — Ajax, chiamate asincrone e fetch, `fetch`, `async`/`await`, `express.json()`
 - [[Lezione 15-Connessione al DB|Connessione al DB — mysql2, pool di connessioni e transazioni]] — Connessione al db con Node.js, libreria mysql2, connection pool e transazioni
 - [[Lezione 16-Gestione login|Gestione login (JWT e autenticazione)]] — Cookie vs sessione, JWT (header/payload/signature), funzione di login, pagine protette, logout, esercizio, problemi di sicurezza
+- [[Lezione 17-|Computazioni pesanti — Web Workers e worker_threads]] — Computazioni lunghe, lato client vs lato server, Web Workers in JavaScript, main thread e worker thread, interrompere un worker, worker_threads in Node.js, esempi di calcolo parallelo

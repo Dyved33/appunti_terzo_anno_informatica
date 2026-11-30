@@ -156,7 +156,7 @@ app.post("/api/login", async (req, res) => {
 
 ## Accesso a pagine protette
 
-- Utente con token valido: accede ai le nella cartella `/private`
+- Utente con token valido: accede ai file nella cartella `/private`
 - Utente senza token o token invalido/scaduto: `redirect`
 
 ```js
@@ -182,7 +182,7 @@ app.use("/private", authenticateToken, express.static("private"));
 
 ## Logout
 
-- `authenticateToken` veri ca se l’utente è autenticato
+- `authenticateToken` verifica se l’utente è autenticato
 - `res.clearCookie("token")` cancella il cookie token dal browser: equivale a fare logout, poiché senza token il client non potrà più accedere alle risorse protette.
 
 ```js
