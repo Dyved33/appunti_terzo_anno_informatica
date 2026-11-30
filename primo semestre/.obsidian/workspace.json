@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "459ab2c603f8f616",
+        "id": "a3104fff586e0391",
         "type": "tabs",
         "children": [
           {
-            "id": "8889156c4cf9b0d9",
+            "id": "5f51e57da9c1ad2a",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -79,8 +79,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 218.5,
-    "collapsed": true
+    "width": 497.8125
   },
   "right": {
     "id": "046686d2950f5d8c",
@@ -200,15 +199,21 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "8889156c4cf9b0d9",
+  "active": "5f51e57da9c1ad2a",
   "lastOpenFiles": [
-    "Programmazione web e mobile con laboratorio/Lezione 16-Gestione login.md",
+    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
+    "Sicurezza informatica/00 Indice - Introduzione sicurezza.md",
     "Programmazione web e mobile con laboratorio/Lezione 15-Connessione al DB.md",
     "Programmazione web e mobile con laboratorio/Lezione 14-AJAX.md",
-    "Programmazione web e mobile con laboratorio/Lezione 17-.md",
-    "Programmazione web e mobile con laboratorio/pwm_lezione17.pdf",
-    "Programmazione web e mobile con laboratorio/Unconfirmed 894382.crdownload",
     "Sicurezza informatica/Lezione 10-.md",
+    "Sicurezza informatica/Lezione 9-ISAKMP e IKE (continuo della 8).md",
+    "Sicurezza informatica/CH09 NetSec6e.pptx",
+    "Programmazione web e mobile con laboratorio/images/Pasted image 20261130190125.png",
+    "Programmazione web e mobile con laboratorio/Lezione 17-Computazioni pesanti.md",
+    "Pasted image 20261130190125.png",
+    "Programmazione web e mobile con laboratorio/pwm_lezione17.pdf",
+    "Programmazione web e mobile con laboratorio/Lezione 16-Gestione login.md",
+    "Programmazione web e mobile con laboratorio/Unconfirmed 894382.crdownload",
     "Programmazione web e mobile con laboratorio/Lezione 13-Express.js, middleware e esercizi pratici.md",
     "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
     "Programmazione web e mobile con laboratorio/Lezione 12-Node.js e NPM.md",
@@ -218,7 +223,6 @@
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Traduzione del modello ER-EER in schemi relazionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
-    "Sicurezza informatica/Lezione 9-continuo della 8.md",
     "Sicurezza informatica/Lezione 8-IP Security.md",
     "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md",
     "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
@@ -233,16 +237,11 @@
     "Architettura reti e internet/protocolli/images/slide_prot14-70.png",
     "Basi di dati e sistemi informativi con laboratorio/images/bd16-slide-78.png",
     "Basi di dati e sistemi informativi con laboratorio/images/bd16-slide-77.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bd16-slide-72.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bd16-slide-71.png",
     "file:/home/david/.gemini/antigravity-cli/brain/b2e255ea-0379-47ad-8212-fbd1955dd14e/implementation_plan.md",
     "Architettura reti e internet/reti/parte_9.pdf",
     "Architettura reti e internet/reti/Unconfirmed 746281.crdownload",
     "Architettura reti e internet/reti/Lezione 9-.md",
     "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
-    "Sicurezza informatica/CH09 NetSec6e.pptx",
-    "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
-    "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/client/js/index.js",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/client/js/game.js",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/client/css/style.css",

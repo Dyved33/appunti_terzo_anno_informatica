@@ -7,9 +7,8 @@
 - [[Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS|IDS, ambienti di rete, configurazioni dei firewall e TLS]] — Collocazione degli IDS e dei server, split DNS, screened host con bastion host single-homed e dual-homed, screened subnet, TLS e SSH
 - [[Laboratorio-Esercitazione Wireshark|Esercitazione Wireshark]] — Packet sniffer, capture vs display filter, follow TCP stream, export objects, decifratura TLS, statistiche e analisi forense
 - [[Approfondimento chiavi SSH private e pubbliche|Chiavi SSH private e pubbliche]] — Approfondimento: differenza tra chiave privata e pubblica nell'autenticazione SSH tra client e server
-- [[Lezione 8-IP Security|IP Security — IPsec]] — IPsec: AH, ESP, IKE, SA, SAD, SPD, modalità transport e tunnel, scambio chiavi Diffie-Hellman
+- [[Lezione 8-IP Security|IP Security — IPsec]] — IPsec: AH, ESP, IKE, SA, SAD, SPD, modalità transport e tunnel, Diffie-Hellman e Oakley, ISAKMP, payload e algoritmi ESP
 - [[Laboratorio/IDS&IDPS|IDS e IDPS]] — IDS, IPS, IDPS, signature-based, anomaly-based, stateful protocol analysis, Suricata
 - [[Lezione 6-Posta elettronica|La posta elettronica: SMTP, MIME, S/MIME, PEC e DKIM]] — Percorso del messaggio SMTP, MIME, S/MIME (firma digitale, cifratura, certificati), PEC, DKIM, ottenimento certificato S/MIME
 - [[Lezione 7-PGP, DNSSEC e autenticazione del dominio|PGP, DNSSEC e autenticazione del dominio (SPF, DMARC)]] — Installazione S/MIME in Thunderbird, PGP e web of trust, DNS e DNSSEC, DANE, SPF e DMARC
-- [[Lezione 9-continuo della 8|IP Security — contenuti aggiuntivi dal capitolo 9]] — Vulnerabilità Diffie-Hellmann e man-in-the-middle, protocollo Oakley, ISAKMP/Oakley, tabelle algoritmi ESP (cifratura, autenticazione, compressione)
-- [[Lezione 10-|Email e sicurezza: SPF, DKIM, DMARC, ARC, BIMI]] — Perché la posta è un caso difficile, envelope e intestazione From, MIME, firma digitale del messaggio, cifratura ibrida, PGP e S/MIME, SPF, DKIM, DMARC, ARC, BIMI, autenticità del dominio vs sicurezza del contenuto, DNS e fiducia nella risposta
+- [[Lezione 9-Sicurezza di rete moderna|Sicurezza di rete moderna]] — Sicurezza della posta; TLS 1.3, QUIC e HTTP/3; IPsec, IKEv2 e WireGuard; Zero Trust, ZTNA, SSE e SASE; BGP/RPKI, crittografia post-quantistica e API Security

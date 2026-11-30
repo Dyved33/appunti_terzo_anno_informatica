@@ -137,7 +137,19 @@ app.listen(port, () => {
 **HTML**
 
 ```html
-... <form id="form" action="/api/submit" method="POST"> <label for="nome">Nome:</label><br> <input type="text" id="nome" name="nome" required /> <label for="email">Email:</label><br> <input type="email" id="email" name="email" required /> <label for="eta">Età:</label><br> <input type="number" id="eta" name="eta" required /> <label for="messaggio">Messaggio:</label><br> <textarea id="messaggio" name="messaggio" required></textarea> <label for="citta">Città:</label><br> <input type="text" id="citta" name="citta" required /> <button type="submit">Invia</button> </form> ...
+<form id="form" action="/api/submit" method="POST">
+    <label for="nome">Nome:</label><br>
+    <input type="text" id="nome" name="nome" required />
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" required />
+    <label for="eta">Età:</label><br>
+    <input type="number" id="eta" name="eta" required />
+    <label for="messaggio">Messaggio:</label><br>
+    <textarea id="messaggio" name="messaggio" required></textarea>
+    <label for="citta">Città:</label><br>
+    <input type="text" id="citta" name="citta" required />
+    <button type="submit">Invia</button>
+</form>
 ```
 
 **Javascript**

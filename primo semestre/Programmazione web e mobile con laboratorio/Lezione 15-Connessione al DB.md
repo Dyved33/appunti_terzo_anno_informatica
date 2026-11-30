@@ -47,17 +47,20 @@ Il processo è simile per la maggior parte dei casi:
 1. `CREATE DATABASE mio_db;`
 2. `SHOW DATABASES;`
 3. `USE mio_db;`
-4.
-```sql
-CREATE TABLE utenti (
-   id INT AUTO_INCREMENT PRIMARY KEY,
-   nome VARCHAR(100) NOT NULL,
-   email VARCHAR(100) NOT NULL
-);
-```
+4. `CREATE TABLE utenti`:
+
+    ```sql
+    CREATE TABLE utenti (
+       id INT AUTO_INCREMENT PRIMARY KEY,
+       nome VARCHAR(100) NOT NULL,
+       email VARCHAR(100) NOT NULL
+    );
+    ```
+
 5. `SHOW TABLES;` / `DESCRIBE utenti;`
 
 Esempio di output di `DESCRIBE utenti`:
+
 | Field | Type | Null | Key | Default | Extra |
 |---|---|---|---|---|---|
 | id | int | NO | PRI | NULL | auto_increment |

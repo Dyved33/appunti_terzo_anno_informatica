@@ -7,7 +7,9 @@ Quando una computazione pesante gira nel thread principale del browser, l'interf
 
 Si distingue quindi tra esecuzione lato client e lato server.
 
-**Lato client:** tutto avviene nel browser, quindi non c'è latenza di rete; ogni utente esegue la propria computazione senza caricare il server e i dati non lasciano il client, il che è ottimo per la privacy. Esempi tipici: compressione immagini, parsing di file grandi, crittografia, elaborazione di file caricati dall'utente (CSV, JSON, immagini), rendering canvas pesante (grafica, giochi), calcoli scientifici e ML in browser (es. TensorFlow.js).
+**Lato client:** tutto avviene nel browser, quindi non c'è latenza di rete; ogni utente esegue la propria computazione senza caricare il server e i dati non lasciano il client, il che è ottimo per la privacy. 
+
+Esempi tipici: compressione immagini, parsing di file grandi, crittografia, elaborazione di file caricati dall'utente (CSV, JSON, immagini), rendering canvas pesante (grafica, giochi), calcoli scientifici e ML in browser (es. TensorFlow.js).
 
 **Lato server:** il client resta leggero, adatto a dispositivi con poca potenza; si centralizza la logica utile per accedere a database, filesystem e API interne; si possono eseguire computazioni pesanti con GPU o CPU dedicate. Esempi tipici: ML lato server, analisi dati su grandi dataset condivisi, elaborazioni asincrone con coda (es. video encoding), logica business sensibile da non rivelare.
 
@@ -44,6 +46,8 @@ Non possono essere caricati da locale: richiedono sempre un server HTTP.
 **Architettura:** la comunicazione tra main thread e worker è bidirezionale tramite messaggi, senza memoria condivisa. Il Web Worker (es. un file `worker.js`) contiene il codice che verrà eseguito nel thread separato.
 
 Il main thread gestisce UI ed eventi DOM; il worker gestisce il calcolo separato.
+
+![[Pasted image 20261130190125.png|500]] 
 
 > [!info] In altre parole:
 > Il main thread invia messaggi al worker con `postMessage`, e il worker risponde allo stesso modo. Nessuno dei due condivide direttamente la memoria con l'altro.

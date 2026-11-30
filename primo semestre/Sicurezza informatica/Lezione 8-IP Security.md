@@ -254,6 +254,92 @@ A e B concordano i parametri pubblici α e β.
 
 ![[Pasted image 20261116111817.png|500]]
 
+### Vulnerabilità di Diffie-Hellman e autenticazione Oakley
+Diffie-Hellman permette ad A e B di ricavare la stessa chiave senza trasmetterla, ma i valori pubblici scambiati non identificano chi li ha inviati. Un intermediario C può sostituire entrambi i valori: A condivide una chiave con C e B condivide un'altra chiave con C. C può così decifrare, modificare e cifrare nuovamente i messaggi fra A e B. Lo scambio richiede inoltre esponenziazioni modulari costose, che un attaccante può tentare di provocare ripetutamente per consumare risorse.
+
+Lo scambio man-in-the-middle è:
+
+```text
+A → B : Ya    (C intercetta)
+C(A) → B : Yc
+B → A : Yb    (C intercetta)
+C(B) → A : Yc
+```
+
+A calcola $K_1 = Y_c^{X_a} \bmod \beta$, mentre B calcola $K_2 = Y_c^{X_b} \bmod \beta$. C conosce $X_c$ e i valori pubblici intercettati, quindi ricava separatamente $K_1 = Y_a^{X_c} \bmod \beta$ e $K_2 = Y_b^{X_c} \bmod \beta$. A e B credono di condividere una chiave fra loro, ma C può decifrare e ricifrare il traffico fra le due connessioni.
+
+Oakley aggiunge autenticazione dei messaggi, *nonce* e cookie. L'autenticazione lega i valori DH alle identità dichiarate e impedisce la sostituzione silenziosa; i nonce legano i messaggi alla sessione corrente; il cookie consente al ricevente di rinviare il calcolo DH oneroso finché l'iniziatore non dimostra di poter ricevere le risposte all'indirizzo indicato. Le slide descrivono l'autenticazione con firma digitale, cifratura con la chiave privata del mittente o chiave simmetrica già condivisa.
+
+Nella notazione delle slide, $C_a$ e $C_b$ sono i cookie, $N_a$ e $N_b$ i nonce, $Y_a$ e $Y_b$ i valori pubblici DH; $SK_a$ e $SK_b$ indicano le chiavi usate per autenticare i messaggi:
+
+```
+A → B : Ca, {A, B, Na, Ya}SKa
+B → A : Cb, Ca, {B, A, Nb, Na, Yb, Ya}SKb
+A → B : Ca, Cb, {A, B, Na, Nb, Ya, Yb}SKa
+```
+
+La presenza di entrambe le identità, dei nonce e dei valori DH nelle parti autenticate lega lo scambio ai due peer e alla sessione. B attende il terzo messaggio prima di eseguire l'esponenziazione costosa, dopo che A ha dimostrato di aver ricevuto la risposta.
+
+### ISAKMP e scambi IKEv1
+ISAKMP fornisce il formato dei messaggi e il framework per negoziare attributi e associazioni; Oakley descrive lo scambio di chiavi autenticato. Insieme formano IKEv1, che usa UDP 500. Nel materiale l'attenzione è sul contenuto dei payload e sul funzionamento di base, non sul formato completo del pacchetto. Una proposta indica il protocollo di sicurezza (AH o ESP) e una trasformazione indica gli algoritmi e gli attributi scelti. Ogni SA protegge un solo protocollo: per combinare AH ed ESP occorre un bundle di SA.
+
+Gli scambi ISAKMP citati nelle slide hanno scopi distinti:
+- **Scambio base:** simile a Oakley, ma semplifica i meccanismi di firma e aggiunge la negoziazione della SA completa di protocollo e trasformazioni.
+- **Scambio con protezione dell'identità:** aggiunge allo scambio base firme e scambio dei certificati per proteggere le identità dei peer.
+- **Scambio di sola autenticazione:** autentica reciprocamente i peer senza scambiare chiavi.
+- **Scambio aggressivo:** riduce al minimo i messaggi ma perde la protezione dell'identità.
+- **Scambio informativo:** gestisce SA esistenti con notifiche d'errore o messaggi di cancellazione.
+
+I payload hanno campi specifici, concatenabili nella sequenza dei messaggi:
+
+| Tipo | Payload | Funzione |
+|---|---|---|
+| 0 | Riservato | Non assegnato |
+| 1 | SA | Parametri dell'associazione negoziata |
+| 2 | Proposal | Protocollo e insieme di trasformazioni proposti |
+| 3 | Transform | Algoritmi e attributi crittografici |
+| 4 | Key Exchange | Valori dello scambio di chiavi, per esempio DH |
+| 5 | Identification | Identità del peer |
+| 6 | Certificate | Certificato del peer |
+| 7 | Certificate Request | Richiesta di certificato |
+| 8 | Hash | Autenticazione e integrità tramite hash |
+| 9 | Signature | Autenticazione tramite firma digitale |
+| 10 | Nonce | Valore fresco contro replay |
+| 11 | Notification | Errore o informazione sullo stato |
+| 12 | Delete | Cancellazione di una SA |
+| 13 | Vendor ID | Identificazione dell'implementazione |
+
+### Algoritmi ESP nelle tabelle del materiale
+Le tabelle elencano algoritmi di cifratura, autenticazione e compressione insieme alle raccomandazioni di implementazione riportate nelle RFC citate. *AEAD* combina cifratura e autenticazione in un'unica operazione; con AEAD l'autenticazione separata è `AUTH_NONE` perché il tag è già prodotto dall'algoritmo combinato.
+
+| Cifratura | Stato riportato | AEAD | Riferimento o nota |
+|---|---|---|---|
+| `ENCR_NULL` | MUST | No | RFC 2410 |
+| `ENCR_AES_CBC` | MUST | No | RFC 3602 |
+| `ENCR_AES_CCM_8` | SHOULD | Sì | RFC 4309, IoT |
+| `ENCR_AES_GCM_16` | MUST | Sì | RFC 4106 |
+| `ENCR_CHACHA20_POLY1305` | SHOULD | Sì | RFC 7634 |
+
+| Autenticazione | Stato riportato | Riferimento o nota |
+|---|---|---|
+| `AUTH_NONE` | MUST / MUST NOT | RFC 7296 e RFC 5282; solo con AEAD |
+| `AUTH_HMAC_SHA1_96` | MUST- | RFC 2404 e RFC 7296 |
+| `AUTH_AES_XCBC_96` | SHOULD / MAY | RFC 3566 e RFC 7296; IoT |
+| `AUTH_AES_128_GMAC` | MAY | RFC 4543 |
+| `AUTH_AES_256_GMAC` | MAY | RFC 4543 |
+| `AUTH_HMAC_SHA2_256_128` | MUST | RFC 4868 |
+| `AUTH_HMAC_SHA2_512_256` | SHOULD | RFC 4868 |
+
+| Compressione | Stato riportato | Riferimento |
+|---|---|---|
+| `IPCOMP_DEFLATE` | MAY | RFC 3173 |
+| `IPCOMP_LZS` | MAY | RFC 2395 |
+| `IPCOMP_LZJH` | MAY | RFC 3051 |
+
+Le etichette MUST, SHOULD e MAY sono i livelli di requisito normativo riportati dalle tabelle, non una graduatoria attuale di sicurezza. La scelta concreta dipende dalle RFC applicabili e dalla configurazione concordata dai peer; gli algoritmi AEAD permettono di negoziare cifratura e integrità insieme.
+
+Il materiale rimanda alla Table 9.4 del libro di testo, a pagina 318.
+
 [[Lezione 7-PGP, DNSSEC e autenticazione del dominio|Lezione 7]]
 
 ## Capitolo finale dal libro — IP Security (Capitolo 9)
