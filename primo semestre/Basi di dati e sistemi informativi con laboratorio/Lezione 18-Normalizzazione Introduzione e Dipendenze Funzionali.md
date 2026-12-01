@@ -16,6 +16,8 @@ Le dipendenze funzionali sono una generalizzazione del concetto di chiave. Espri
 
 $$ \alpha \to \beta \text{ vale su } R \iff \forall r \text{ istanza di } R,\; \forall t_1, t_2 \in r:\; t_1[\alpha] = t_2[\alpha] \Rightarrow t_1[\beta] = t_2[\beta] $$
 
+Ovvero: Ogni coppia di ennuple $t_{1}$, $t_{2}$ di $r$ avente gli stessi valori per gli attributi in $\alpha$, ha gli stessi valori per gli attributi in $\beta$
+
 *Esempio:* si consideri l'istanza di $r$ dello schema $R(A, B)$:
 
 | A | B |
@@ -81,8 +83,6 @@ Si può velocizzare/semplificare il calcolo della chiusura di $F^+$ utilizzando 
 - **Decomposizione:** se vale $\alpha \to \beta\gamma$, allora valgono $\alpha \to \beta$ ed $\alpha \to \gamma$
 - **Pseudotransitività:** se valgono $\alpha \to \gamma$ e $\gamma\beta \to \delta$, allora vale anche $\alpha\beta \to \delta$
 
-*Esercizio:* ricavare le precedenti regole a partire dagli assiomi di Armstrong.
-
 ## Chiusura di un insieme di attributi
 Dato un insieme di attributi $\alpha$, la **chiusura** di $\alpha$ rispetto ad $F$ (denotata $\alpha^+$) è l'insieme di attributi determinati funzionalmente da attributi in $\alpha$ utilizzando le dipendenze in $F$. Avremo che:
 
@@ -106,9 +106,6 @@ end while
 2. $AG^+ \leftarrow ABCG$ (da $A \to C$ e $A \to B$)
 3. $AG^+ \leftarrow ABCGH$ (da $CG \to H$ e $CG \subseteq ABCG$)
 4. $AG^+ \leftarrow ABCGHI$ (da $CG \to I$ e $CG \subseteq ABCGH$)
-
-> [!warning] Refuso nelle slide del docente (slide 13/37):
-> La slide intitola "Calcolo di $CG^+$" e omette $CG \to I$ dall'elenco di $F$, ma i 4 passi svolgono $AG^+$ usando anche $CG \to I$ (presente nella slide 9/37). Calcolando invece $CG^+$ con gli stessi assiomi si otterrebbe $CGHI$.
 
 ## Usare la chiusura di attributi
 La chiusura di attributi viene sfruttata in diversi contesti:
