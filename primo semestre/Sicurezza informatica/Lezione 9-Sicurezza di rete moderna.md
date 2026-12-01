@@ -191,3 +191,6 @@ Il rate limiting tutela la disponibilità con quote dimensionate per identità, 
 
 ## Sintesi
 Identità del dominio, integrità del messaggio e confidenzialità sono garanzie differenti. SPF controlla il server, DKIM firma, DMARC allinea al From, ARC preserva le valutazioni degli intermediari. Forwarder, deleghe, account compromessi e domini imitativi rendono necessaria una difesa multilivello. Saper leggere un header e i TXT DNS è più rilevante che ripetere definizioni senza interpretazione.
+
+> [!todo] Contenuto del pptx da trascrivere
+> Il materiale `Network_Security_UniPG_2026_150_slide_aggiuntive.pptx` (152 slide) contiene 5 moduli di cui solo il Modulo 1 (E-MAIL SECURITY, slide 4-32) è trasposto nella nota. Mancano: Modulo 2 TLS 1.3 & QUIC (slide 34-62), Modulo 3 IPSEC & WIREGUARD (slide 64-92), Modulo 4 ZERO TRUST & SASE (slide 94-122), Modulo 5 ROUTING·PQC·API (slide 124-152). Il contenuto testuale delle slide non è leggibile in questo ambiente (contenuto in immagini, nessun OCR/docling/tesseract disponibile). L'utente chiede che tutto il contenuto testuale del pptx sia riportato nella nota.

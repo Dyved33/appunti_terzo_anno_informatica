@@ -4,21 +4,161 @@
     "type": "split",
     "children": [
       {
-        "id": "c57d6f608f2063c0",
+        "id": "6969f0d9b9ba83e1",
         "type": "tabs",
         "children": [
           {
-            "id": "c2c40f42cf095cce",
+            "id": "edba7108c2407deb",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
+                "file": "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Istruzioni progetto esame"
+              "title": "Lezione 13-Posta elettronica"
+            }
+          },
+          {
+            "id": "dc601f0bb903aa29",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 14-SMTP, POP3, IMAP e PGP"
+            }
+          },
+          {
+            "id": "fd46a11a7960164a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 6-PCM, campionamento e modulazioni digitali"
+            }
+          },
+          {
+            "id": "ea71590f01fe3b0e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 7-EVM, modulazioni digitali e limiti di trasmissione"
+            }
+          },
+          {
+            "id": "7b66fd1ac65f2d99",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori"
+            }
+          },
+          {
+            "id": "37954c4d78ab8acc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 9-Multiplazione, modem e interfacce di collegamento"
+            }
+          },
+          {
+            "id": "269eb55daed28c06",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga"
+            }
+          },
+          {
+            "id": "8a826b7577e524dc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 14-Progettazione concettuale e modello ER"
+            }
+          },
+          {
+            "id": "c31cb6ecbdd38b44",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 16-Modello Entità-Relazioni Esteso EER"
+            }
+          },
+          {
+            "id": "5b19b67abae05e7e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 17-Traduzione del modello ER-EER in schemi relazionali"
+            }
+          },
+          {
+            "id": "5681d8dc2a73714b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali"
             }
           }
         ]
@@ -83,7 +223,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 369.3203125
+    "width": 221.59375,
+    "collapsed": true
   },
   "right": {
     "id": "046686d2950f5d8c",
@@ -203,22 +344,35 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "c2c40f42cf095cce",
+  "active": "edba7108c2407deb",
   "lastOpenFiles": [
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 13-Gruppi, funzioni d'aggregazione, GROUP BY e HAVING.md",
+    "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
+    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
+    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
+    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
+    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
+    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
+    "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
+    "Architettura reti e internet/Domande primo esonero.md",
     "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
+    "Programmazione web e mobile con laboratorio/progetto/package.json",
+    "Programmazione web e mobile con laboratorio/progetto/server/app.js",
+    "Programmazione web e mobile con laboratorio/progetto/client/css/js",
+    "Programmazione web e mobile con laboratorio/progetto/client/css",
+    "Programmazione web e mobile con laboratorio/progetto/server",
+    "Programmazione web e mobile con laboratorio/progetto/client",
+    "Programmazione web e mobile con laboratorio/progetto/README",
+    "Programmazione web e mobile con laboratorio/progetto",
+    "file:/home/david/node_modules/mcp-server-fetch/README.md",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test/game.test.js",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/actions/requirement.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/actions/effect.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/actions/ability.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/stats/stats.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/helpers/exporter.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/player.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/monster.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/entity.mjs",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/README.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
     "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-67.png",
     "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-58.png",
     "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-53.png",
@@ -231,25 +385,12 @@
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-.md",
     "Architettura reti e internet/reti/images/Pasted image 20261201122102.png",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-.md",
-    "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
     "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
     "Sicurezza informatica/00 Indice - Introduzione sicurezza.md",
     "Programmazione web e mobile con laboratorio/Lezione 15-Connessione al DB.md",
     "Programmazione web e mobile con laboratorio/Lezione 14-AJAX.md",
     "Sicurezza informatica/Lezione 10-.md",
     "Sicurezza informatica/Lezione 9-ISAKMP e IKE (continuo della 8).md",
-    "Programmazione web e mobile con laboratorio/Lezione 17-Computazioni pesanti.md",
-    "Programmazione web e mobile con laboratorio/Lezione 16-Gestione login.md",
-    "Programmazione web e mobile con laboratorio/Lezione 13-Express.js, middleware e esercizi pratici.md",
-    "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
-    "Programmazione web e mobile con laboratorio/Lezione 12-Node.js e NPM.md",
-    "Intelligenza artificiale/Lezione 11-k-NN.md",
-    "Intelligenza artificiale/Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate.md",
-    "Intelligenza artificiale/Lezione 9-Misure di impurità e criteri di split negli alberi di decisione.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
-    "Sicurezza informatica/Lezione 8-IP Security.md",
-    "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md"
+    "Programmazione web e mobile con laboratorio/Lezione 17-Computazioni pesanti.md"
   ]
 }
