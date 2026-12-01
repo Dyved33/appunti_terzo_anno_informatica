@@ -11,10 +11,14 @@
             "id": "c2c40f42cf095cce",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Istruzioni progetto esame"
             }
           }
         ]
@@ -199,8 +203,9 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "be179a439a2a1fa6",
+  "active": "c2c40f42cf095cce",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test/game.test.js",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/actions/requirement.mjs",
@@ -211,7 +216,6 @@
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/player.mjs",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/monster.mjs",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/entity.mjs",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/entity-stats.mjs",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/README.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
