@@ -201,17 +201,18 @@
   },
   "active": "be179a439a2a1fa6",
   "lastOpenFiles": [
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_fetch/public/script/script.js",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_fetch/public/script",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_fetch/public/index.html",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_fetch/server.js",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_fetch/public",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_fetch/package.json",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_fetch",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_form/public/script/script.js",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_form/public/script",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_form/public/index.html",
-    "Programmazione web e mobile con laboratorio/esercizi/eserciziXesame/AJAX/pwm_esercizi_lezione14/esempio_form/server.js",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test/game.test.js",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/actions/requirement.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/actions/effect.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/actions/ability.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/stats/stats.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/helpers/exporter.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/player.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/monster.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/entity.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/server/game/logic/entities/entity-stats.mjs",
+    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/README.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
     "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-67.png",
@@ -245,7 +246,6 @@
     "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
     "Sicurezza informatica/Lezione 8-IP Security.md",
-    "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md",
-    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md"
+    "Architettura reti e internet/protocolli/Lezione 14-SMTP e altro.md"
   ]
 }
