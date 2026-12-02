@@ -8,48 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "edba7108c2407deb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 13-Posta elettronica"
-            }
-          },
-          {
-            "id": "dc601f0bb903aa29",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 14-SMTP, POP3, IMAP e PGP"
-            }
-          },
-          {
-            "id": "fd46a11a7960164a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 6-PCM, campionamento e modulazioni digitali"
-            }
-          },
-          {
             "id": "ea71590f01fe3b0e",
             "type": "leaf",
             "state": {
@@ -223,7 +181,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 221.59375,
+    "width": 422.8671875,
     "collapsed": true
   },
   "right": {
@@ -344,21 +302,23 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "edba7108c2407deb",
+  "active": "ea71590f01fe3b0e",
   "lastOpenFiles": [
+    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
+    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
+    "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
+    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
+    "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
+    "Architettura reti e internet/protocolli/ArchitetturaRetiDef_II_a.pdf",
+    "Architettura reti e internet/protocolli/Unconfirmed 752147.crdownload",
+    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
+    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 13-Gruppi, funzioni d'aggregazione, GROUP BY e HAVING.md",
-    "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
-    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
-    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
-    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
-    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
-    "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
     "Architettura reti e internet/Domande primo esonero.md",
     "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
     "Programmazione web e mobile con laboratorio/progetto/package.json",
@@ -370,8 +330,6 @@
     "Programmazione web e mobile con laboratorio/progetto/README",
     "Programmazione web e mobile con laboratorio/progetto",
     "file:/home/david/node_modules/mcp-server-fetch/README.md",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test/game.test.js",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/test",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/README.md",
     "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-67.png",
     "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-58.png",
@@ -390,7 +348,6 @@
     "Programmazione web e mobile con laboratorio/Lezione 15-Connessione al DB.md",
     "Programmazione web e mobile con laboratorio/Lezione 14-AJAX.md",
     "Sicurezza informatica/Lezione 10-.md",
-    "Sicurezza informatica/Lezione 9-ISAKMP e IKE (continuo della 8).md",
-    "Programmazione web e mobile con laboratorio/Lezione 17-Computazioni pesanti.md"
+    "Sicurezza informatica/Lezione 9-ISAKMP e IKE (continuo della 8).md"
   ]
 }

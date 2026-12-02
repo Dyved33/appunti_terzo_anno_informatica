@@ -2,280 +2,229 @@
 
 ## Misure di impurità di un nodo
 
-Un nodo $t$ di un albero di decisione contiene un insieme di record. Ogni record appartiene a una delle $n_c$ classi. Una misura di impurità indica quanto i record di un nodo sono "misti" rispetto alle classi: un nodo puro (tutti i record di una stessa classe) ha impurità minima, un nodo con record equamente distribuiti tra tutte le classi ha impurità massima.
+Un nodo $t$ di un albero di decisione contiene un insieme di record appartenenti a $n_c$ classi possibili. Una **misura di impurità** quantifica quanto le classi nel nodo siano mescolate:
+- è minima ($0$) quando il nodo è **puro** (tutti i record appartengono a una sola classe);
+- è massima quando i record sono distribuiti in modo uniforme tra tutte le classi.
 
-Le misure di impurità più usate sono tre: Gini Index, Entropy e misclassification error.
+Le tre misure più usate sono l'indice Gini, l'entropia e l'errore di misclassificazione.
 
-*Definizione:* l'**indice Gini** di un nodo $t$:
+*Definizione:* l'**indice Gini** di un nodo $t$ è:
 
-$$GINI(t) = 1 - \sum_j [p(j|t)]^2$$
+$$GINI(t) = 1 - \sum_{j=1}^{n_c} [p(j \mid t)]^2$$
 
-dove $p(j|t)$ è la frequenza relativa della classe $j$ al nodo $t$ = quota di record di classe $j$ tra i record che raggiungono $t$.
+dove $p(j \mid t)$ è la frequenza relativa della classe $j$ al nodo $t$ = quota di record di classe $j$ tra quelli che raggiungono $t$.
+- **Massimo:** $1 - 1/n_c$ (distribuzione uniforme tra le classi, minima informazione).
+- **Minimo:** $0$ (tutti i record in una sola classe, massima informazione).
+- Per 2 classi $(p, 1-p)$ si semplifica in $GINI = 1 - p^2 - (1-p)^2 = 2p(1-p)$.
 
-- Massimo $(1 - 1/n_c)$ quando i record sono equamente distribuiti tra tutte le classi, implicando la minore informazione
-- Minimo $(0.0)$ quando tutti i record appartengono a una sola classe, implicando la maggiore informazione
+> [!info] In altre parole:
+> $\sum_j p(j \mid t)^2$ è la probabilità che due record estratti a caso dal nodo appartengano alla stessa classe; sottraendola da $1$ si ottiene la probabilità di errore assegnando le etichette a caso secondo le proporzioni del nodo. <u>Più il nodo è puro, più basso è il suo indice Gini.</u>
 
-Per un problema a 2 classi $(p, 1-p)$:
-
-$$GINI = 1 - p^2 - (1-p)^2 = 2p(1-p)$$
-
-<u>Più il nodo è puro, più basso è il suo indice Gini.</u>
-
-Esempi di calcolo su un nodo con 6 record:
-
-- C1 = 0, C2 = 6 → $P(C1) = 0/6 = 0$, $P(C2) = 6/6 = 1$ → $Gini = 1 - 0 - 1 = 0$
-- C1 = 1, C2 = 5 → $P(C1) = 1/6$, $P(C2) = 5/6$ → $Gini = 1 - (1/6)^2 - (5/6)^2 = 0.278$
-- C1 = 2, C2 = 4 → $P(C1) = 2/6$, $P(C2) = 4/6$ → $Gini = 1 - (2/6)^2 - (4/6)^2 = 0.444$
-- C1 = 3, C2 = 3 → $P(C1) = 3/6$, $P(C2) = 3/6$ → $Gini = 1 - (3/6)^2 - (3/6)^2 = 0.500$
+*Esempi su un nodo con 6 record:*
+- $C_1 = 0, C_2 = 6 \implies P(C_1) = 0, P(C_2) = 1 \implies GINI = 1 - 0^2 - 1^2 = 0$
+- $C_1 = 1, C_2 = 5 \implies P(C_1) = 1/6, P(C_2) = 5/6 \implies GINI = 1 - (1/6)^2 - (5/6)^2 = 0{,}278$
+- $C_1 = 2, C_2 = 4 \implies P(C_1) = 2/6, P(C_2) = 4/6 \implies GINI = 1 - (2/6)^2 - (4/6)^2 = 0{,}444$
+- $C_1 = 3, C_2 = 3 \implies P(C_1) = 3/6, P(C_2) = 3/6 \implies GINI = 1 - (3/6)^2 - (3/6)^2 = 0{,}500$
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112172320.png" width="500">
 </div>
 
-Il grafico illustra l'andamento dell'indice Gini al variare della distribuzione delle classi: raggiunge il massimo quando i record sono equamente distribuiti tra tutte le classi (massima incertezza, minima informazione) e scende a zero quando il nodo è puro, cioè tutti i record appartengono a una sola classe.
+*Definizione:* l'**entropia** di un nodo $t$ è (con convenzione $0 \log_2 0 = 0$):
 
-*Definizione:* l'**entropia** di un nodo $t$:
+$$Entropy(t) = -\sum_{j=1}^{n_c} p(j \mid t) \log_2 p(j \mid t)$$
 
-$$Entropy(t) = -\sum_j p(j|t) \log p(j|t)$$
-
-- Massimo $(\log n_c)$ quando i record sono equamente distribuiti tra tutte le classi
-- Minimo $(0.0)$ quando tutti i record appartengono a una sola classe
-- I calcoli basati sull'entropia sono molto simili a quelli dell'indice GINI
+- **Massimo:** $\log_2 n_c$ (distribuzione uniforme tra tutte le classi; per 2 classi vale $1$ bit).
+- **Minimo:** $0$ (tutti i record in una sola classe).
+- L'andamento è molto simile a quello dell'indice Gini: su 6 record vale $0$ per $(0, 6)$, circa $0{,}65$ per $(1, 5)$, circa $0{,}92$ per $(2, 4)$ e $1{,}00$ per $(3, 3)$.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112174910.png" width="500">
 </div>
 
-Gli esempi mostrano l'entropia per un nodo con 6 record: con 0 record di C1 l'entropia è 0 (nodo puro), con 1 record di C1 su 6 è circa 0.65, con 2 record di C1 su 6 è circa 0.92. L'entropia segue lo stesso andamento del Gini: minima a 0 per il nodo puro, massima per la distribuzione uniforme.
+*Definizione:* l'**errore di misclassificazione** di un nodo $t$ misura la frazione di record che verrebbero sbagliati etichettando il nodo con la classe maggioritaria:
 
-*Definizione:* l'**errore di misclassificazione** di un nodo $t$:
+$$Error(t) = 1 - \max_i P(i \mid t)$$
 
-$$Error(t) = 1 - \max_i P(i|t)$$
-
-- Massimo $(1 - 1/n_c)$ quando i record sono equamente distribuiti
-- Minimo $(0)$ quando tutti i record appartengono a una stessa classe
+- **Massimo:** $1 - 1/n_c$ (classi equamente distribuite).
+- **Minimo:** $0$ (nodo puro).
+- Su 6 record vale $0$ per $(0, 6)$, $1/6 \approx 0{,}167$ per $(1, 5)$, $2/6 \approx 0{,}333$ per $(2, 4)$ e $0{,}5$ per $(3, 3)$. È la misura meno sensibile ai cambiamenti nella distribuzione delle classi.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175151.png" width="500">
 </div>
 
-Gli esempi mostrano l'errore di misclassificazione per un nodo con 6 record: 0 quando tutti i record sono di una classe, 1/6 con 1 record di C1 e 1/3 con 2 record di C1. È la misura meno sensibile ai cambiamenti nella distribuzione delle classi.
+## Come valutare e scegliere il miglior split
 
-## Trovare il miglior split
-
-Quando un nodo padre $p$ viene diviso in $k$ partizioni (figli), con $n_i$ = numero di record al figlio $i$ e $n$ = numero di record al nodo padre $p$, la procedura è:
-
-1. Calcolare la misura di impurità ($P$) prima dello split
-2. Calcolare la misura di impurità ($M$) dopo lo split, cioè l'impurità media pesata dei figli
-3. Scegliere la condizione di test sull'attributo che produce il gain più alto $Gain = P - M$, o equivalentemente la minore impurità dopo lo split ($M$)
+Quando un nodo padre $p$ con $n$ record viene diviso in $k$ partizioni figlie (ciascuna con $n_i$ record):
+1. Si calcola l'impurità $P$ del nodo padre prima dello split.
+2. Si calcola l'impurità media pesata dei figli dopo lo split: $M = \sum_{i=1}^k \frac{n_i}{n} I(i)$.
+3. Si sceglie la condizione di test che massimizza il guadagno $\text{Gain} = P - M$ (equivalente a minimizzare $M$, poiché $P$ è fisso per quel nodo).
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112172217.png" width="500">
 </div>
 
-Lo schema mostra il nodo padre diviso in partizioni figlie: si calcola l'impurità prima dello split ($P$) e dopo ($M$, impurità media pesata dei figli); lo split migliore è quello con il gain più alto, $Gain = P - M$.
+## Indice Gini per i diversi tipi di attributo
 
-## Gini index per una collezione di nodi
-
-Quando un nodo $p$ viene split in $k$ partizioni (figli):
+Per valutare uno split su $k$ partizioni figlie con l'indice Gini (usato in CART, SLIQ, SPRINT) si minimizza la media pesata:
 
 $$GINI_{split} = \sum_{i=1}^k \frac{n_i}{n} GINI(i)$$
-
-dove $n_i$ = numero di record al figlio $i$, $n$ = numero di record al nodo padre $p$.
-
-Si sceglie l'attributo che minimizza l'indice Gini medio pesato dei figli. L'indice Gini è usato negli algoritmi di alberi di decisione come CART, SLIQ, SPRINT.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112172338.png" width="500">
 </div>
 
-Tabella che riepiloga i calcoli di Gini su un nodo con 6 record: da 0 (nodo puro, 0 e 6 record) a 0.500 (distribuzione 3-3, massimo per due classi).
+**Attributi binari:** lo split genera due partizioni; la ponderazione per $\frac{n_i}{n}$ favorisce partizioni contemporaneamente grandi e pure.
 
-*Attributi binari:* Lo split divide i record in due partizioni. Si cercano partizioni più grandi e più pure (effetto della ponderazione delle partizioni).
-
-Esempio di calcolo:
-
-- Nodo padre: C1 = 7, C2 = 5 → Gini = 0.486
-- Figlio N1: C1 = 5, C2 = 1 → Gini(N1) = 1 - (5/6)² - (1/6)² = 0.278
-- Figlio N2: C1 = 2, C2 = 4 → Gini(N2) = 1 - (2/6)² - (4/6)² = 0.444
-- Gini medio pesato dei figli = 6/12 × 0.278 + 6/12 × 0.444 = 0.361
-- $Gain = 0.486 - 0.361 = 0.125$
+> [!example] Calcolo di $GINI_{split}$ su attributo binario
+> - Nodo padre: $C_1 = 7, C_2 = 5 \implies GINI(p) = 1 - (7/12)^2 - (5/12)^2 = 0{,}486$
+> - Figlio $N_1$ (6 record): $C_1 = 5, C_2 = 1 \implies GINI(N_1) = 1 - (5/6)^2 - (1/6)^2 = 0{,}278$
+> - Figlio $N_2$ (6 record): $C_1 = 2, C_2 = 4 \implies GINI(N_2) = 1 - (2/6)^2 - (4/6)^2 = 0{,}444$
+> - Media pesata: $GINI_{split} = \frac{6}{12} \cdot 0{,}278 + \frac{6}{12} \cdot 0{,}444 = 0{,}361$
+> - Guadagno: $Gain = 0{,}486 - 0{,}361 = 0{,}125$
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112172430.png" width="500">
 </div>
 
-Esempio numerico: il nodo padre con 7 record di C1 e 5 di C2 ha Gini 0.486. Dopo lo split i figli hanno Gini 0.278 e 0.444; il Gini medio pesato è $6/12 \times 0.278 + 6/12 \times 0.444 = 0.361$, quindi $Gain = 0.486 - 0.361 = 0.125$.
+**Attributi categorici:** per ogni valore distinto si raccolgono i conteggi delle classi nella matrice di conteggi e si confrontano:
+- *Multi-way split:* un ramo per ogni valore distinto dell'attributo.
+- *Two-way split:* si raggruppano i valori in due sottoinsiemi.
 
-*Attributi categorici:* Per ogni valore distinto, si raccolgono i conteggi per ogni classe nel dataset. Si usa la matrice di conteggi per prendere le decisioni.
+Nell'esempio sull'attributo *CarType* (`Family`, `Sports`, `Luxury`, su 20 record con 10 $C_1$ e 10 $C_2$), l'indice Gini più basso ($0{,}163$) è ottenuto dal *multi-way split*:
 
-Si distinguono due tipi di split:
-- *Multi-way split:* un ramo per ogni valore distinto dell'attributo
-- *Two-way split:* si cerca la miglior partizione dei valori in due gruppi
-
-Esempio con l'attributo CarType (Family, Sports, Luxury):
-
-| Split | C1 | C2 | Gini |
-|---|---|---|---|
-| Multi-way (Family, Sports, Luxury) | 1, 8, 1 | 3, 0, 7 | 0.163 |
-| Two-way {Sports, Luxury} / {Family} | 9, 1 | 7, 3 | 0.468 |
-| Two-way {Family, Sports} / {Luxury} | 8, 2 | 0, 10 | 0.167 |
-
-Il miglior split è quello con Gini più basso (0.163, il multi-way).
+| Split su *CarType* | $C_1$ nei figli | $C_2$ nei figli | $GINI_{split}$ |
+|---|---|---|---:|
+| Multi-way (`Family`, `Sports`, `Luxury`) | 1, 8, 1 | 3, 0, 7 | 0,163 |
+| Two-way `{Sports, Luxury}` / `{Family}` | 9, 1 | 7, 3 | 0,468 |
+| Two-way `{Sports}` / `{Family, Luxury}` | 8, 2 | 0, 10 | 0,167 |
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112172502.png" width="500">
 </div>
 
-Esempio con l'attributo categorico CarType (Family, Sports, Luxury): il multi-way split dà Gini 0.163 (il migliore), mentre i due-way split danno 0.468 e 0.167.
+**Attributi continui:** si usano split binari $(A \le v)$ / $(A > v)$ (o $(A < v)$ / $(A \ge v)$). Ogni possibile punto di taglio $v$ produce una matrice di conteggi $2 \times n_c$ sulle due partizioni.
 
-*Attributi continui:* Si usano decisioni binarie basate su un singolo valore: $(A < v)$ oppure $(A \geq v)$.
-
-- Il numero di possibili valori di split è uguale al numero di valori distinti dell'attributo
-- Ogni valore di split ha una matrice di conteggi associata (classi nelle partizioni $A < v$ e $A \geq v$)
-
-*Metodo semplice (inefficiente):* per ogni $v$, scansionare l'intero database per raccogliere la matrice di conteggi e calcolare il suo indice Gini. C'è ripetizione di lavoro.
-
-*Metodo efficiente:* per ogni attributo:
-1. Ordinare l'attributo sui valori
-2. Scansionare linearmente questi valori, ogni volta aggiornando la matrice di conteggi e calcolando l'indice Gini
-3. Scegliere la posizione di split che ha l'indice Gini minore
-
-Esempio con l'attributo Annual Income (valori ordinati da 60 a 220) e le relative posizioni di split (da 55 a 230), con i valori di Gini associati (0.420, 0.400, 0.375, 0.343, 0.417, 0.400, 0.300, 0.343, 0.375, 0.400, 0.420).
+- *Metodo semplice (inefficiente):* per ogni candidato $v$, riscansionare l'intero dataset per costruire la matrice di conteggi e calcolare $GINI_{split}$ (lavoro ripetuto).
+- *Metodo efficiente:*
+  1. Ordinare i record in base ai valori dell'attributo.
+  2. Usare come posizioni di split i punti medi tra valori ordinati adiacenti (più gli estremi).
+  3. Scansionare linearmente i valori aggiornando in modo incrementale la matrice di conteggi e calcolando $GINI_{split}$ a ogni passo.
+  4. Scegliere il valore di split con indice Gini minimo.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112172530.png" width="500">
 </div>
 
-Per attributi continuativi si prova ogni valore di split possibile (uno per valore distinto dell'attributo), costruendo via via la matrice di conteggi delle classi nelle due partizioni $A < v$ e $A \ge v$.
+Nell'esempio su *Annual Income* (valori ordinati da 60 a 220, posizioni di split candidate da 55 a 230), i valori di Gini risultanti sono `0.420, 0.400, 0.375, 0.343, 0.417, 0.400, 0.300, 0.343, 0.375, 0.400, 0.420`: il minimo si raggiunge alla soglia **97** ($GINI = 0{,}300$, con partizioni `<= 97`: Yes=3, No=3 e `> 97`: Yes=0, No=4).
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112174833.png" width="500">
 </div>
 
-Esempio sull'attributo Annual Income: ordinando i valori e scansionandoli linearmente si aggiorna la matrice di conteggi e si calcola il Gini per ogni posizione di split, scegliendo quella con Gini minore.
+*Discretizzazione degli attributi continui:* in alternativa agli split binari, un attributo continuo può essere trasformato in categorico ordinale tramite intervalli. La discretizzazione *statica* fissa gli intervalli prima di costruire l'albero (uguale ampiezza, uguale frequenza o tramite clustering); la discretizzazione *dinamica* sceglie i tagli durante la crescita dell'albero in base all'impurità delle partizioni.
 
-*Discretizzazione degli attributi continui:* in alternativa agli split binari $A < v$ / $A \geq v$, un attributo continuo può essere discretizzato prima o durante l'apprendimento. La discretizzazione statica divide il dominio dell'attributo in intervalli (per esempio di uguale ampiezza, di uguale frequenza o tramite clustering) prima di costruire l'albero; la discretizzazione dinamica sceglie i punti di taglio durante la costruzione dell'albero, ad esempio in base all'impurità delle partizioni risultanti.
+## Information gain e Gain ratio
 
-## Information gain
-
-*Definizione:* quando il nodo padre $p$ viene diviso in $k$ partizioni, con $n_i$ = numero di record nella partizione $i$:
+*Definizione:* l'**Information Gain** (usato in ID3 e C4.5) misura la riduzione di entropia ottenuta dividendo il nodo padre $p$ in $k$ partizioni:
 
 $$GAIN = Entropy(p) - \sum_{i=1}^k \frac{n_i}{n} Entropy(i)$$
 
-Si sceglie lo split che ottiene la riduzione maggiore, cioè massimizza GAIN. L'Information Gain è usato negli algoritmi ID3 e C4.5.
+Si sceglie lo split che massimizza `GAIN`.
 
-*Nota:* l'Information Gain misura quanta entropia viene "rimossa" dallo split, cioè quanto diventa più puro l'insieme dei figli rispetto al padre.
-
-## Problema con un numero elevato di partizioni
-
-Le misure di impurità dei nodi tendono a preferire split che risultano in un gran numero di partizioni, ciascuna piccola ma pura. Per esempio, l'attributo Customer ID ha l'information gain più alto perché l'entropia per tutti i figli è zero (ogni figlio contiene un solo record, quindi è puro per definizione).
+**Il problema delle molte partizioni:** sia l'entropia sia Gini tendono a preferire attributi con moltissimi valori distinti, perché generano molte partizioni piccole ma pure. Ad esempio, `Customer ID` ottiene il `GAIN` massimo possibile perché ogni figlio contiene un solo record ed è quindi puro per definizione ($Entropy(i) = 0$), pur essendo inutile per generalizzare su nuovi dati.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175042.png" width="500">
 </div>
 
-L'Information Gain tende a premiare attributi con molti valori distinti (es. Customer ID): ogni figlio contenente un singolo record è puro per definizione, quindi l'entropia dei figli è zero e il gain è massimo.
+*Definizione:* il **Gain Ratio** (usato in C4.5) corregge questo difetto normalizzando il guadagno informativo rispetto all'entropia della partizione stessa (*SplitINFO*):
 
-## Gain ratio
+$$GainRATIO = \frac{GAIN}{SplitINFO} \qquad \text{dove} \qquad SplitINFO = -\sum_{i=1}^k \frac{n_i}{n} \log_2 \frac{n_i}{n}$$
 
-*Definizione:*
+> [!info] In altre parole:
+> `SplitINFO` ignora le etichette di classe e misura quanto lo split frammenta i record in molti gruppi. Dividere per `SplitINFO` penalizza gli split con tante partizioni piccole (come `Customer ID` o un multi-way molto ramificato).
 
-$$GainRATIO = \frac{GAIN}{SplitINFO}$$
+Nell'esempio su *CarType*, il multi-way split ha il `GAIN` leggermente più alto ($0{,}620$ contro $0{,}610$), ma il suo `SplitINFO` ($1{,}52$) lo penalizza rispetto al two-way split `{Sports} / {Family, Luxury}` (`SplitINFO` $= 0{,}97$), che vince per `GainRATIO`:
 
-dove
-
-$$SplitINFO = -\sum_{i=1}^k \frac{n_i}{n} \log \frac{n_i}{n}$$
-
-- Aggiusta l'Information Gain in base all'entropia della partizione (SplitINFO)
-- Una partizione ad alta entropia (gran numero di piccole partizioni) viene penalizzata
-- Usato nell'algoritmo C4.5
-- Progettato per superare lo svantaggio dell'Information Gain
-
-Esempio con l'attributo CarType: SplitINFO = 1.52 per il multi-way, 0.72 e 0.97 per i due-way split.
+| Split su *CarType* | $GINI_{split}$ | $GAIN$ | $SplitINFO$ | $GainRATIO$ |
+|---|---:|---:|---:|---:|
+| Multi-way (`Family`, `Sports`, `Luxury`) | 0,163 | 0,620 | 1,52 | 0,408 |
+| Two-way `{Sports, Luxury}` / `{Family}` | 0,468 | 0,047 | 0,72 | 0,065 |
+| Two-way `{Sports}` / `{Family, Luxury}` | 0,167 | 0,610 | 0,97 | **0,628** |
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175114.png" width="500">
 </div>
 
-Il Gain Ratio divide l'Information Gain per lo SplitINFO, l'entropia della partizione: così le partizioni ad alta entropia (molti gruppi piccoli) vengono penalizzate. Per CarType, SplitINFO è 1.52 per il multi-way e 0.72 / 0.97 per i due-way split.
-
 ## Confronto tra le misure di impurità
 
-Per un problema a 2 classi, le tre misure (misclassification error, Gini Index, entropy) hanno curve simili ma non identiche: il misclassification error è meno sensibile ai cambiamenti nella distribuzione delle classi rispetto a Gini e entropia.
+Per un problema a 2 classi $(p, 1-p)$, le curve delle tre misure hanno forma simile ma sensibilità diversa: l'errore di misclassificazione è la meno sensibile ai cambiamenti nella distribuzione delle classi, mentre Gini ed Entropia reagiscono anche quando la classe maggioritaria non cambia.
 
 <div style="display: flex; justify-content: center;">
   <img src="Screenshot From 2026-11-12 17-52-03.png" width="500">
 </div>
 
-## Errore di misclassificazione vs indice Gini
-
-Il Gini Index può segnalare un miglioramento (impurità che diminuisce) anche quando l'errore di misclassificazione resta invariato.
-
-Esempio: nodo padre con C1 = 7, C2 = 3 (Gini = 0.42). Dopo lo split su A:
-- N1: C1 = 3, C2 = 0 → Gini(N1) = 0
-- N2: C1 = 4, C2 = 3 → Gini(N2) = 1 - (4/7)² - (3/7)² = 0.489
-- Gini medio pesato dei figli = 3/10 × 0 + 7/10 × 0.489 = 0.342 → Gini migliora
-- Ma l'errore di misclassificazione resta 0.3 in tutti e tre i casi!
-
-Nel secondo caso, il Gini medio pesato dello split è 0.416, e l'errore di misclassificazione è ancora 0.3.
+> [!example] Perché Gini migliora mentre l'errore di misclassificazione resta fermo
+> Nodo padre: $C_1 = 7, C_2 = 3 \implies GINI = 0{,}42$, $Error = 0{,}3$.
+> - **Caso 1:** $N_1 = (3, 0)$ ($GINI = 0$) e $N_2 = (4, 3)$ ($GINI = 1 - (4/7)^2 - (3/7)^2 = 0{,}489$). Il Gini scende a $\frac{3}{10}\cdot 0 + \frac{7}{10}\cdot 0{,}489 = 0{,}342$, ma in entrambi i figli $C_1$ resta maggioritaria e la somma degli errori nei figli è $(0 + 3)/10 = 0{,}3$.
+> - **Caso 2:** $N_1 = (3, 1)$ e $N_2 = (4, 2)$. Il Gini scende a $0{,}416$, mentre l'errore di misclassificazione resta ancora $(1 + 2)/10 = 0{,}3$.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175442.png" width="500">
 </div>
 
-Esempio in cui il Gini segnala un miglioramento (l'impurità scende da 0.42 a 0.342) ma l'errore di misclassificazione resta invariato a 0.3.
-
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175455.png" width="500">
 </div>
 
-Nell'esempio, il Gini medio pesato dello split è 0.416, ma l'errore di misclassificazione resta 0.3 in tutti e tre i casi (padre, N1 e N2).
+## Pregi e limiti degli alberi di decisione
 
-## Classificazione basata su alberi di decisione
+*Vantaggi:*
+- Economici da costruire.
+- Estremamente veloci nel classificare nuovi record (un percorso radice-foglia).
+- Facili da interpretare se l'albero è di dimensioni ridotte.
+- Robusti al rumore (specie con tecniche anti-overfitting).
+- Gestiscono facilmente attributi ridondanti o irrilevanti (purché non ci siano interazioni tra attributi).
 
-Vantaggi degli alberi di decisione:
-- Economici da costruire
-- Estremamente veloci nel classificare record sconosciuti
-- Facili da interpretare per alberi di dimensioni ridotte
-- Robusti al rumore (specialmente quando si usano metodi per evitare l'overfitting)
-- Possono gestire facilmente attributi ridondanti o irrilevanti (a meno che gli attributi non interagiscano tra loro)
+*Svantaggi:*
+- Lo spazio degli alberi possibili è esponenzialmente grande: un approccio *greedy* spesso non trova l'albero ottimo globale.
+- Ogni test coinvolge un solo attributo alla volta: non catturano direttamente le interazioni tra più attributi.
+- Producono solo confini decisionali *axis-aligned* (rettangolari e paralleli agli assi).
 
-Svantaggi:
-- Lo spazio degli alberi di decisione possibili è esponenzialmente grande. Gli approcci greedy spesso non trovano l'albero migliore.
-- Non tengono conto delle interazioni tra attributi
-- Ogni confine decisionale coinvolge un solo attributo
-
-## Handling interactions
-
-Quando gli attributi interagiscono, un albero di decisione basato su test a singolo attributo può non riuscire a catturare il pattern. Per esempio, con due attributi X e Y entrambi ad alta entropia, aggiungere un terzo attributo Z rumoroso generato da una distribuzione uniforme può essere scelto per lo split pur non essendo informativo: l'albero non riesce a catturare l'interazione tra attributi.
+**Interazioni tra attributi (esempio XOR):** quando la classe dipende dalla combinazione simultanea di $X$ e $Y$ (4 cluster disposti a scacchiera, 1000 `+` e 1000 `o`), né $X$ né $Y$ presi singolarmente riducono l'impurità ($Entropy(X) = 0{,}99$, $Entropy(Y) = 0{,}99$). Se si aggiunge un attributo puramente rumoroso $Z$ da distribuzione uniforme, può capitare per caso che abbia entropia leggermente minore ($Entropy(Z) = 0{,}98$) e venga scelto al posto di $X$ e $Y$.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175520.png" width="500">
 </div>
 
-## Limitazioni dei confini decisionali a singolo attributo
-
-Ogni confine decisionale in un albero di decisione coinvolge un solo attributo. Questo limita la capacità dell'albero di rappresentare confini obliqui o complessi che coinvolgono più attributi contemporaneamente.
+**Confini obliqui:** con due classi generate da gaussiane inclinate centrate in $(8, 8)$ e $(12, 12)$, il confine ottimale è una retta diagonale. Un albero di decisione standard, testando un solo attributo per nodo, può solo approssimarlo a gradini rettangolari.
 
 <div style="display: flex; justify-content: center;">
   <img src="Pasted image 20261112175535.png" width="500">
 </div>
 
-Le classi positive e negative sono generate da gaussiani inclinate con centri in (8, 8) e (12, 12): un confine obliquo ottimale non è rappresentabile da un albero di decisione, i cui test coinvolgono un singolo attributo alla volta e producono confini axis-aligned (rettangolari).
+## Approfondimento dal libro di testo: notazione AIMA ed esempio del ristorante
+
+Nel libro (*Artificial Intelligence: A Modern Approach*, Cap. 19.3), oltre alla formalizzazione DNF, ai limiti su *majority*/*parity* e ai 4 casi di `LEARN-DECISION-TREE` già visti nella [[Lezione 8-Introduzione al Machine Learning|Lezione 8]], l'Information Gain nel caso binario viene espresso con la funzione di entropia booleana $B(q)$:
+
+- Sia $B(q) = -\bigl(q \log_2 q + (1-q) \log_2(1-q)\bigr)$ l'entropia di una variabile booleana vera con probabilità $q$.
+- Se il nodo ha $p$ esempi positivi e $n$ negativi, l'entropia iniziale è $H(\text{Output}) = B\left(\frac{p}{p+n}\right)$.
+- Un attributo $A$ con $d$ valori distinti divide l'insieme di addestramento $E$ in $E_1, \dots, E_d$ (ciascuno con $p_k$ positivi e $n_k$ negativi). L'entropia residua attesa dopo aver testato $A$ è:
+
+$$\text{Remainder}(A) = \sum_{k=1}^d \frac{p_k + n_k}{p + n}\, B\!\left(\frac{p_k}{p_k + n_k}\right)$$
+
+- L'Information Gain è la riduzione attesa di entropia:
+
+$$\text{Gain}(A) = H(\text{Output}) - \text{Remainder}(A)$$
+
+> [!example] Dominio del ristorante (AIMA)
+> Sull'insieme di addestramento del ristorante, l'attributo *Patrons* ottiene $\text{Gain}(\text{Patrons}) \approx 0{,}541$ bit, mentre *Type* ha $\text{Gain}(\text{Type}) = 0$ bit: per questo *Patrons* viene scelto come radice al posto di *Type*.
+
+Per attributi a valori reali, AIMA osserva inoltre che una relazione lineare come $y > A x + B$ definisce un confine diagonale difficile da esprimere con un albero: servirebbe impilare molti rettangoli allineati agli assi per approssimarla. Per la gestione dell'overfitting tramite *pruning* e test $\chi^2$ vedi la [[Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate|Lezione 10]].
 
 ## Collegamenti
 
-Le basi del machine learning, la classificazione e l'induzione degli alberi di decisione sono state introdotte nella [[Lezione 8-Introduzione al Machine Learning|Lezione 8]].
-
-## Approfondimento: alberi di decisione dal libro di testo
-
-Un albero di decisione è una rappresentazione di una funzione che mappa un vettore di valori di attributo a un singolo valore di output, la "decisione". L'albero raggiunge la decisione eseguendo una sequenza di test, partendo dalla radice e seguendo il ramo appropriato fino a una foglia. Ogni nodo interno corrisponde a un test sul valore di uno degli attributi di input, i rami che escono dal nodo sono etichettati con i possibili valori dell'attributo, e i nodi foglia specificano il valore restituito dalla funzione.
-
-Gli alberi di decisione possono gestire input discreti o continui e output discreti. Un albero booleano è equivalente a un'affermazione logica della forma Output <=> (Path1 v Path2 v ...), dove ogni Path è una congiunzione di test attributo-valore corrispondenti a un percorso dalla radice a una foglia vera. L'espressione è quindi in forma disgiuntiva, il che significa che qualsiasi funzione della logica proposizionale può essere espressa come albero di decisione. Tuttavia, alcune funzioni non possono essere rappresentate in modo compatto: ad esempio, la funzione maggioranza (vero se e solo se più della metà degli input è vera) e la parità (vero se e solo se un numero pari di attributi è vero) richiedono alberi esponenzialmente grandi. Con attributi a valori reali, la funzione y > A*x + B è difficile da rappresentare perché il confine decisionale è una retta diagonale, mentre tutti i test dell'albero dividono lo spazio in box rettangolari allineati agli assi; servirebbe impilare molti box per approssimare la retta. In altre parole, gli alberi di decisione sono adatti ad alcuni tipi di funzioni e inadatti ad altri.
-
-L'apprendimento di un albero di decisione dagli esempi adotta una strategia greedy divide-and-conquer: si testa per primo l'attributo più importante, poi si risolve ricorsivamente i sottoproblemi più piccoli definiti dai possibili risultati del test. L'attributo "più importante" è quello che fa più differenza nella classificazione di un esempio, in modo da arrivare alla classe corretta con un numero ridotto di test, ottenendo percorsi brevi e un albero poco profondo. Durante la ricorsione si presentano quattro casi. Se gli esempi rimanenti sono tutti positivi (o tutti negativi), si è terminati e si restituisce la foglia corrispondente. Se ci sono sia positivi che negativi, si sceglie il miglior attributo per dividerli. Se non rimangono esempi, significa che nessun esempio è stato osservato per quella combinazione di valori di attributo, e si restituisce il valore di output più comune tra gli esempi usati per costruire il nodo genitore. Se non rimangono attributi ma ci sono sia positivi che negativi, gli esempi hanno esattamente la stessa descrizione ma classifiche diverse: può essere per rumore nei dati, perché il dominio è non-deterministico o perché non si osserva un attributo che li distinguerebbe; la soluzione migliore è restituire il valore di output più comune tra gli esempi rimanenti.
-
-Per scegliere i test sugli attributi si misura l'importanza di ciascun attributo tramite l'information gain, definito in termini di entropia, la quantità fondamentale dell'informazione teorica. L'entropia di una variabile casuale V con valori vk e probabilità P(vk) è H(V) = -Σ P(vk) log P(vk). Essa misura l'incertezza della variabile: più informazione c'è, meno entropia c'è. Una moneta che esce sempre testa ha entropia zero; una moneta equa ha entropia 1 bit; un dado a quattro facce equo ha 2 bit. Nel contesto degli alberi, se l'insieme di addestramento contiene p esempi positivi e n negativi, l'entropia dell'output sull'intero insieme è H(Output) = B(p/(p+n)), dove B(q) è l'entropia di una variabile booleana vera con probabilità q. Un attributo A con d valori distinti divide l'insieme di addestramento E in sottoinsiemi E1 ... Ed; l'entropia attesa residua dopo aver testato A è Remainder(A) = Σ (|Ek|/|E|) B(pk/(pk+nk)), dove pk e nk sono gli esempi positivi e negativi in Ek. L'information gain dell'attributo A è la riduzione attesa di entropia: Gain(A) = H(Output) - Remainder(A). L'attributo con l'information gain massimo viene scelto come radice dell'albero; per esempio, sull'insieme di addestramento del dominio del ristorante, Patrons ha gain circa 0.541 bit mentre Type ha gain 0, confermando che Patrons è un attributo migliore su cui dividere per primo.
-
-Infine, si vuole che l'albero generalizzi bene su dati mai visti, non che si limiti ad adattarsi ai dati di addestramento. L'overfitting diventa più probabile all'aumentare del numero di attributi e meno probabile all'aumentare degli esempi di addestramento; spazi di ipotesi più ampi, come alberi con più nodi, hanno più capacità sia di adattarsi ai dati che di overfittare. Per gli alberi di decisione si usa il pruning: si parte dall'albero completo generato dall'apprendimento, si cerca un nodo di test che ha solo nodi foglia come discendenti e, se il test sembra irrilevante — rileva solo rumore nei dati, quindi ha information gain vicino a zero — lo si elimina sostituendolo con un nodo foglia. Si ripete il processo considerando ogni test con solo discendenti foglia, finché ciascuno è stato potato o accettato così com'è. Un gain basso è un buon indizio che l'attributo è irrilevante.
+- [[Lezione 8-Introduzione al Machine Learning|Lezione 8]]: introduzione agli alberi di decisione, procedura di Hunt, DNF e algoritmo `LEARN-DECISION-TREE`.
+- [[Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate|Lezione 10]]: overfitting, potatura (*pruning*) e test $\chi^2$.

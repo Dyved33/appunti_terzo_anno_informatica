@@ -2,362 +2,232 @@
 
 ## Cos'è il machine learning
 
-L'**apprendimento automatico** (*machine learning*) è lo studio di algoritmi che migliorano le loro prestazioni su un compito attraverso l'esperienza.
+L'**apprendimento automatico** (*machine learning*, ML) è lo studio di algoritmi che migliorano le loro prestazioni su un compito attraverso l'esperienza. A differenza della programmazione tradizionale, in cui si scrivono regole esplicite per trasformare i dati in output, nel machine learning si forniscono dati e output desiderati per ricavare automaticamente il programma (il modello).
 
-*Definizione:* secondo Tom Mitchell (1998), il machine learning è lo studio di algoritmi che migliorano la loro performance $P$ in un certo compito $T$ con l'esperienza $E$. Un task di apprendimento ben definito è dato dalla terna $\langle P, T, E \rangle$.
+*Definizione:* secondo Tom Mitchell (1998), un algoritmo apprende dall'esperienza $E$ rispetto a una classe di compiti $T$ e a una misura di prestazione $P$ se la sua prestazione su $T$, misurata da $P$, migliora con $E$. Un task di apprendimento ben definito è dato dalla terna $\langle P, T, E \rangle$.
 
 ![[Pasted image 20261111161705.png]]
 
-## Quando si usa il machine learning
+**Quando si usa:** il machine learning è indicato quando:
+- non esiste competenza umana disponibile (per esempio navigare su Marte);
+- gli esseri umani non sanno formalizzare la propria competenza (per esempio il riconoscimento vocale o visivo);
+- i modelli devono adattarsi al singolo utente (per esempio la medicina personalizzata);
+- i modelli devono elaborare enormi quantità di dati (per esempio la genomica).
 
-Il machine learning si usa quando:
-- non esiste competenza umana (per esempio navigare su Marte);
-- gli esseri umani non sanno spiegare la loro competenza (per esempio il riconoscimento vocale);
-- i modelli devono essere personalizzati (per esempio la medicina personalizzata);
-- i modelli si basano su enormi quantità di dati (per esempio la genomica).
+Non è invece utile quando esistono regole deterministiche semplici ed esatte, come il calcolo delle buste paga.
 
-L'apprendimento non è sempre utile: non c'è bisogno di "imparare" a calcolare le buste paga.
-
-> [!example]
-> È molto difficile dire cosa renda riconoscibile un oggetto in un'immagine.
+> [!example] Riconoscimento di cifre scritte a mano
+> È difficile scrivere regole manuali che catturino tutte le varianti grafiche di una cifra scritta a mano (esempio da Geoffrey Hinton).
 > ![[Pasted image 20261111161817.png|500]]
 
-## Altri esempi di task risolti meglio con un algoritmo di apprendimento
+**Categorie di task e domini applicativi:** i compiti tipici si dividono in quattro famiglie:
+- **Riconoscere pattern:** identità o espressioni facciali, parole scritte o parlate, immagini mediche.
+- **Generare pattern:** generare immagini o sequenze di movimento.
+- **Riconoscere anomalie:** transazioni di carte di credito insolite, letture anomale di sensori in una centrale nucleare.
+- **Predizione:** prezzi futuri di azioni o tassi di cambio.
 
-- Riconoscere pattern:
-  - Identità o espressioni facciali
-  - Parole scritte o parlate
-  - Immagini mediche
-- Generare pattern:
-  - Generare immagini o sequenze di movimento
-- Riconoscere anomalie:
-  - Transazioni di carte di credito insolite
-  - Pattern insoliti di letture di sensori in una centrale nucleare
-- Predizione:
-  - Prezzi futuri di azioni o tassi di cambio
+Tra i principali domini applicativi rientrano ricerca sul web, biologia computazionale, finanza, e-commerce, esplorazione spaziale, robotica, estrazione di informazioni, reti sociali e debugging di software.
 
-## Applicazioni di esempio
+**Esempi di formulazione $\langle P, T, E \rangle$:**
+- **Dama:** $T$ = giocare a dama; $P$ = percentuale di partite vinte contro un avversario arbitrario; $E$ = giocare partite di allenamento contro se stesso.
+- **Scrittura a mano:** $T$ = riconoscere parole scritte a mano; $P$ = percentuale di parole classificate correttamente; $E$ = database di immagini scritte a mano etichettate da umani.
+- **Guida autonoma:** $T$ = guidare su autostrade a quattro corsie usando sensori visivi; $P$ = distanza media percorsa prima di un errore giudicato da un umano; $E$ = sequenza di immagini e comandi di sterzo registrati osservando un guidatore umano.
+- **Filtro spam:** $T$ = categorizzare email come spam o legittime; $P$ = percentuale di email classificate correttamente; $E$ = database di email, alcune con etichette umane.
 
-- Ricerca sul web
-- Biologia computazionale
-- Finanza
-- E-commerce
-- Esplorazione spaziale
-- Robotica
-- Estrazione di informazioni
-- Reti sociali
-- Debugging di software
-
-## Definire il task di apprendimento
-
-Migliorare sul compito $T$, rispetto a una metrica di performance $P$, sulla base dell'esperienza $E$.
-
-- $T$: giocare a dama; $P$: percentuale di partite vinte contro un avversario arbitrario; $E$: giocare partite di allenamento contro se stesso.
-- $T$: riconoscere parole scritte a mano; $P$: percentuale di parole classificate correttamente; $E$: database di immagini scritte a mano etichettate da umani.
-- $T$: guidare su autostrade a quattro corsie usando sensori visivi; $P$: distanza media percorsa prima di un errore giudicato da un umano; $E$: sequenza di immagini e comandi di sterzo registrati osservando un guidatore umano.
-- $T$: categorizzare messaggi email come spam o legittimi; $P$: percentuale di messaggi email classificati correttamente; $E$: database di email, alcune con etichette umane.
-
-> [!example]
-> Sensori:
+> [!example] Guida autonoma: sensori e apprendimento sul campo
+> Il veicolo autonomo usa sensori come LADAR 3D a 360°, LADAR per rilevamento ostacoli, telecamere stereo e GPS/INU.
 > ![[Pasted image 20261111162428.png|500]]
-> Tecnologia:
+> Nei test su strada (es. DARPA Grand Challenge, *Stanley* di Sebastian Thrun), il ML integra mappatura laser del terreno, pianificazione di traiettoria, visione adattiva della strada e apprendimento dello stile di guida umano.
 > ![[Pasted image 20261111162523.png|500]]
 
-> [!example]
+> [!example] Deep Learning e gerarchia delle rappresentazioni visive
+> La crescita dell'interesse industriale (2014) deriva dalla capacità delle reti profonde di apprendere automaticamente rappresentazioni gerarchiche dai dati grezzi.
 > ![[Pasted image 20261111162553.png|500]]
-
-> [!example]
+> Nei modelli di Andrew Ng per la visione artificiale, gli strati della rete estraggono concetti via via più complessi: dai pixel ai bordi (*edges*), poi alle parti di oggetti e infine ai modelli completi di volti, auto, elefanti o sedie.
 > ![[Pasted image 20261111162621.png|500]]
-
-> [!example]
 > ![[Pasted image 20261111162655.png|500]]
-
-> [!example]
+> Addestrando su più classi (auto, volti, moto, aerei), il secondo strato apprende sia feature condivise tra oggetti sia feature specifiche, che diventano ancora più specializzate nel terzo strato.
 > ![[Pasted image 20261111162726.png|500]]
 
-> [!example]
+> [!example] Segmentazione semantica di scene urbane
+> Ogni pixel dell'immagine viene assegnato a una classe (edificio, strada, auto, cielo, albero, persona, strisce pedonali).
 > ![[Pasted image 20261111162755.png|500]]
 
-> [!example]
+> [!example] Modelli generativi per il completamento di immagini
+> Esperimento di Lee e Mumford (2003): dato metà volto come input, combinare inferenza *bottom-up* e *top-down* (*full posterior inference*) ricostruisce la parte mancante molto meglio della sola inferenza *feedforward*.
 > ![[Pasted image 20261111162823.png|500]]
 
-> [!example]
+> [!example] Riconoscimento vocale
+> In una pipeline tipica (*Feature Extraction $\to$ Neural Network $\to$ Decoder $\to$ Transducer & Language Model*), la rete neurale predice gli stati fonetici dallo spettrogramma audio. All'aumentare degli strati nascosti (fino a 8 strati), il *Word Error Rate* scende al 10,9% contro il 15,4% del modello di base GMM (Zeiler et al., 2013).
 > ![[Pasted image 20261111162851.png|500]]
 
 ## Tipi di apprendimento
 
-- **Apprendimento supervisionato** (*inductive learning*): dati di training + output desiderati (etichette)
-- **Apprendimento non supervisionato**: dati di training (senza output desiderati)
-- **Apprendimento semi-supervisionato**: dati di training + pochi output desiderati
-- **Apprendimento per rinforzamento**: ricompense da una sequenza di azioni
+- **Apprendimento supervisionato** (*inductive learning*): dati di training + output desiderati (etichette).
+- **Apprendimento non supervisionato:** dati di training senza output desiderati.
+- **Apprendimento semi-supervisionato:** dati di training con solo una piccola parte etichettata.
+- **Apprendimento per rinforzamento:** ricompense ottenute lungo una sequenza di azioni.
 
-## Apprendimento supervisionato: regressione
-
-Si hanno coppie $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$. Si impara una funzione $f(x)$ per predire $y$ dato $x$ ($y$ è a valori reali $\Rightarrow$ regressione).
+**Apprendimento supervisionato (regressione):** si dispone di coppie $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$ con $y$ a valori reali ($y \in \mathbb{R}$). Si impara una funzione $f(x)$ che approssimi $y$ dato $x$ (esempio: estensione del ghiaccio artico a settembre in funzione dell'anno, modellata con retta lineare o curva polinomiale).
 
 ![[Pasted image 20261111162320.png]]
 
-## Overfitting e underfitting
-
-L'**overfitting** (*sovradattamento*) si verifica quando un modello impara i dati di training troppo da vicino, inclusi rumore e dettagli irrilevanti, ottenendo un errore basso sul training set ma un errore significativamente più alto sul test set. Il modello ha memorizzato gli esempi invece di imparare il pattern generale, e quindi non generalizza bene su dati nuovi.
-
-L'**underfitting** (*sottodattamento*) si verifica quando il modello è troppo semplice per catturare i pattern veri nei dati, e l'errore resta alto sia sul training set che sul test set.
-
-In altre parole: l'overfitting è un modello troppo complesso rispetto alla quantità di dati disponibili, mentre l'underfitting è un modello troppo semplice per rappresentare il problema. L'obiettivo è trovare un compromesso tra i due, ovvero un modello che generalizzi bene su dati mai visti durante l'addestramento.
-
-## Apprendimento supervisionato: classificazione
-
-Si hanno coppie $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$. Si impara una funzione $f(x)$ per predire $y$ dato $x$ ($y$ è categorico $\Rightarrow$ classificazione).
+**Apprendimento supervisionato (classificazione):** si dispone di coppie $(x_1, y_1), \dots, (x_n, y_n)$ con $y$ categorico (classe discreta). Si impara una funzione $f(x)$ che assegni ogni input a una classe, ad esempio distinguere un tumore al seno benigno ($0$) da uno maligno ($1$) in base alla dimensione del tumore (*Tumor Size*) tramite una soglia.
 
 ![[Pasted image 20261111163807.png]]
 
-## Variabili di input multidimensionali
-
-$x$ può essere multidimensionale: ogni dimensione corrisponde a un attributo.
-- Clump Thickness
-- Uniformity of Cell Size
-- Uniformity of Cell Shape
+**Input multidimensionale:** in genere $x$ è un vettore di più attributi (*feature*), ciascuno rappresentato su una dimensione dello spazio. Nel dominio medico si possono combinare più attributi (es. *Tumor Size* ed *Age*, oppure *Clump Thickness*, *Uniformity of Cell Size*, *Uniformity of Cell Shape*), trasformando la soglia da un punto su una retta a un confine decisionale nello spazio multidimensionale.
 
 ![[Pasted image 20261111165617.png]]
 
-## Apprendimento non supervisionato
-
-Si hanno $x_1, x_2, \dots, x_n$ (senza etichette). Si scopre la struttura nascosta dietro gli $x$'s. Esempio: *clustering*.
+**Apprendimento non supervisionato:** si hanno solo i dati $x_1, x_2, \dots, x_n$ senza etichette e si cerca la struttura nascosta nei dati. Il caso più comune è il *clustering*, che raggruppa punti simili tra loro.
 
 ![[Pasted image 20261111165632.png]]
 
-## Esempi
-
-**Applicazione genomica:** raggruppare individui per similarità genetica.
+- *Applicazione genomica:* raggruppare individui per similarità nei profili di espressione genica (fonte: Daphne Koller).
 
 ![[Pasted image 20261111165654.png]]
 
-**Independent Component Analysis:** separare un segnale combinato nelle sue sorgenti originali.
+- *Independent Component Analysis (ICA):* separare un segnale audio combinato (due parlanti e rumore di fondo registrati da microfoni diversi) nelle sue sorgenti originali indipendenti.
 
 ![[Pasted image 20261111165741.png]]
 
-## Apprendimento per rinforzamento
-
-Si ha una sequenza di stati e azioni con ricompense (ritardate). Si impara una *policy*, cioè una mappatura da stati a azioni che dice cosa fare in un dato stato.
-Esempi:
-- Problema dell'assegnazione del credito (*credit assignment problem*)
-- Gioco
-- Robot in un labirinto
-- Bilanciare un bastone sulla mano
-
-## Interfaccia Agente-Ambiente
+**Apprendimento per rinforzamento:** l'agente interagisce con l'ambiente attraverso una sequenza di stati $s_t \in S$, azioni $a_t \in A(s_t)$ e ricompense $r_{t+1} \in \mathbb{R}$, spesso ritardate rispetto all'azione che le ha causate. L'obiettivo è imparare una *policy*, cioè una mappatura da stati ad azioni che indichi cosa fare in ogni stato.
+- Esempi tipici: problema dell'assegnazione del credito (*credit assignment problem*, capire quali azioni passate meritano il merito o la colpa del risultato finale), giochi, navigazione di un robot in un labirinto, bilanciamento di un bastone sulla mano.
 
 ![[Pasted image 20261111165851.png]]
 
-## Progettare un sistema di apprendimento
+## Progettare e analizzare un sistema di apprendimento
 
+**Passi di progettazione:**
 1. Scegliere l'esperienza di training.
-2. Scegliere esattamente cosa si vuole imparare, cioè la *target function*.
+2. Scegliere esattamente cosa imparare, cioè la *target function*.
 3. Scegliere come rappresentare la *target function*.
 4. Scegliere un algoritmo di apprendimento per dedurre la *target function* dall'esperienza.
 
 ![[Pasted image 20261111173652.png]]
 
-## Distribuzione training vs test
+**Assunzione i.i.d. e distribuzioni:** generalmente si assume che gli esempi di training e test siano estratti in modo indipendente e identicamente distribuito (*i.i.d.*) dalla stessa distribuzione complessiva dei dati.
+- Se gli esempi **non sono indipendenti**, si ricorre alla *collective classification*.
+- Se la distribuzione del test è **diversa** da quella del training, si ricorre al *transfer learning*.
 
-Generalmente si assume che gli esempi di training e test siano estratti indipendentemente dalla stessa distribuzione complessiva dei dati. Lo si chiama *i.i.d.* (*independent and identically distributed*).
-- Se gli esempi non sono indipendenti, serve la *collective classification*.
-- Se la distribuzione del test è diversa, serve il *transfer learning*.
+**Overfitting, underfitting e generalizzazione:**
+- L'**overfitting** (*sovradattamento*) avviene quando un modello è troppo complesso rispetto ai dati disponibili e memorizza anche il rumore e i dettagli irrilevanti del training set: l'errore sul training è basso, ma sul test set resta alto perché il modello non generalizza.
+- L'**underfitting** (*sottodattamento*) avviene quando il modello è troppo semplice per catturare i pattern reali: l'errore è alto sia sul training set sia sul test set.
 
-## Machine Learning in sintesi
+<u>L'obiettivo dell'apprendimento è trovare il compromesso tra complessità e dati disponibili che minimizzi l'errore su dati mai visti</u> (approfondito nella [[Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate|Lezione 10]]).
 
-Esistono decine di migliaia di algoritmi di machine learning (centinaia di nuovi ogni anno).
-Ogni algoritmo di ML ha tre componenti:
-- **Representation** (rappresentazione)
-- **Optimization** (ottimizzazione)
-- **Evaluation** (valutazione)
+**Le tre componenti di ogni algoritmo di ML:** esistono decine di migliaia di algoritmi (con centinaia di nuovi ogni anno), ma ciascuno si scompone in **Representation** (rappresentazione), **Optimization** (ottimizzazione) ed **Evaluation** (valutazione).
 
-## Rappresentazioni di funzioni
+- **Representation (spazio delle ipotesi):**
+  - Funzioni numeriche: regressione lineare, reti neurali, *support vector machines* (SVM).
+  - Funzioni simboliche: alberi di decisione, regole di logica proposizionale, regole di logica dei predicati del primo ordine.
+  - Funzioni basate su istanze: *nearest-neighbor*, *case-based*.
+  - Modelli grafici probabilistici: *Naïve Bayes*, *Bayesian networks*, *Hidden-Markov Models* (HMM), *Probabilistic Context Free Grammars* (PCFG), *Markov networks*.
+- **Optimization (algoritmi di ricerca):**
+  - Discesa del gradiente (*gradient descent*): Perceptron, Backpropagation.
+  - Programmazione dinamica (*Dynamic Programming*): HMM Learning, PCFG Learning.
+  - Dividi e conquista (*Divide and Conquer*): Decision tree induction, Rule learning.
+  - Calcolo evolutivo (*Evolutionary Computation*): Genetic Algorithms (GA), Genetic Programming (GP), Neuro-evolution.
+- **Evaluation (metriche di valutazione):** Accuracy, Precision e recall, Errore quadratico (*squared error*), Likelihood, Probabilità posteriore (*posterior probability*), Costo / Utilità (*Cost / Utility*), Margine (*Margin*), Entropia (*Entropy*), Divergenza K-L (*K-L divergence*), ecc.
 
-- Funzioni numeriche: regressione lineare, reti neurali, macchine a vettori di supporto (*support vector machines*)
-- Funzioni simboliche: alberi di decisione, regole di logica proposizionale, regole di logica dei predicati del primo ordine
-- Funzioni basate su istanze: *nearest-neighbor*, *case-based*
-- Modelli grafici probabilistici: *Naïve Bayes*, *Bayesian networks*, *Hidden-Markov Models* (HMM), *Probabilistic Context Free Grammars* (PCFG), *Markov networks*
+**Ciclo del Machine Learning in pratica:**
+1. Comprendere il dominio, la conoscenza preliminare e gli obiettivi.
+2. Integrare i dati, selezionarli, pulirli e pre-processarli.
+3. Imparare i modelli.
+4. Interpretare i risultati.
+5. Consolidare e distribuire la conoscenza scoperta.
 
-## Algoritmi di ricerca/ottimizzazione
+*Osservazione:* in sintesi concettuale, apprendere significa usare esperienza diretta o indiretta per approssimare una funzione target attraverso una ricerca nello spazio delle ipotesi; metodi diversi usano linguaggi di rappresentazione e strategie di ricerca differenti.
 
-- Discesa del gradiente (*gradient descent*): Perceptron, Backpropagation
-- Programmazione dinamica (*Dynamic Programming*): HMM Learning, PCFG Learning
-- Dividi e conquista (*Divide and Conquer*): Decision tree induction, Rule learning
-- Calcolo evolutivo (*Evolutionary Computation*): Genetic Algorithms (GA), Genetic Programming (GP), Neuro-evolution
+## Classificazione e alberi di decisione
 
-## Valutazione
+*Definizione:* dato un training set di record caratterizzati da una tupla $(x, y)$ (dove $x$ è l'insieme di attributi: *predittori*, *variabili indipendenti*, *input*; e $y$ è l'etichetta di classe: *risposta*, *variabile dipendente*, *output*), il task di **classificazione** consiste nell'imparare un modello che mappi ogni insieme di attributi $x$ in una delle etichette di classe predefinite $y$.
 
-- Accuracy
-- Precision e recall
-- Errore quadratico (*squared error*)
-- Likelihood
-- Probabilità posteriore (*posterior probability*)
-- Costo / Utilità (*Cost / Utility*)
-- Margine (*Margin*)
-- Entropia (*Entropy*)
-- Divergenza K-L (*K-L divergence*)
-- ecc.
-
-## Machine Learning in pratica
-
-Ciclo:
-- Comprendere il dominio, la conoscenza preliminare e gli obiettivi
-- Integrazione dei dati, selezione, pulizia, pre-processamento, ecc.
-- Imparare i modelli
-- Interpretare i risultati
-- Consolidare e distribuire la conoscenza scoperta
-
-## Lezioni apprese sull'apprendimento
-
-- L'apprendimento può essere visto come l'uso di esperienza diretta o indiretta per approssimare una funzione target scelta.
-- L'approssimazione di funzione può essere vista come una ricerca attraverso uno spazio di ipotesi (rappresentazioni di funzioni) per trovarne una che si adatti meglio a un insieme di dati di training.
-- Diversi metodi di apprendimento assumono spazi di ipotesi diversi (linguaggi di rappresentazione) e/o impiegano diverse tecniche di ricerca.
-
-## Classificazione: definizione
-
-Si ha una collezione di record (training set). Ogni record è caratterizzato da una tupla $(x, y)$, dove $x$ è l'insieme di attributi e $y$ è l'etichetta di classe.
-- $x$: attributo, predittore, variabile indipendente, input
-- $y$: classe, risposta, variabile dipendente, output
-
-*Task:* imparare un modello che mappi ogni insieme di attributi $x$ in una delle etichette di classe predefinite $y$.
-
-> [!example]
+> [!example] Esempi di attributi e classi nella classificazione
+> Categorizzazione email (attributi da header/testo $\to$ spam o non-spam), identificazione cellule tumorali (attributi da risonanza magnetica $\to$ maligno o benigno), catalogazione galassie (attributi da immagini telescopiche $\to$ ellittica, spirale o irregolare).
 > ![[Pasted image 20261111173800.png]]
 
-## Approccio generale per costruire un modello di classificazione
+**Approccio generale (induzione e deduzione):** nella fase di *induzione*, l'algoritmo di apprendimento costruisce il modello a partire dal training set etichettato; nella fase di *deduzione*, il modello appreso viene applicato al test set per predire le classi mancanti.
 
 ![[Pasted image 20261111173943.png]]
 
-## Tecniche di classificazione
+**Principali tecniche di classificazione:**
+- *Classifier di base:* alberi di decisione, metodi basati su regole, *nearest-neighbor*, reti neurali, Deep Learning, Naïve Bayes e *Bayesian Belief Networks*, Support Vector Machines.
+- *Classifier di insieme (ensemble):* Boosting, Bagging, Random Forests.
 
-*Classifier di base:*
-- Metodi basati su albero di decisione
-- Metodi basati su regole
-- Nearest-neighbor
-- Reti neurali
-- Deep Learning
-- Naïve Bayes e *Bayesian Belief Networks*
-- Support Vector Machines
+**Come classifica un albero di decisione:** i nodi interni verificano un attributo, i rami rappresentano i possibili esiti del test e le foglie assegnano l'etichetta di classe. Per classificare un nuovo record si parte dalla radice e si segue il percorso determinato dai valori dei suoi attributi fino a raggiungere una foglia.
 
-*Classifier di insieme:*
-- Boosting, Bagging, Random Forests
+> [!example] Costruzione e uso di un albero di decisione
+> Dal training set sul rischio di insolvenza (*Home Owner*, *Marital Status*, *Annual Income* $\to$ *Defaulted Borrower*) si induce l'albero che testa prima *Home Owner*, poi *Marital Status* e infine *Annual Income*.
+> ![[Pasted image 20261111174024.png|500]]
+> Per classificare il record di test `(Home Owner = No, Marital Status = Married, Annual Income = 80K)`, si scende su `No` $\to$ `Married` $\to$ foglia `NO`.
+> ![[Pasted image 20261111174354.png|500]]
 
-> [!example]
-> ![[Pasted image 20261111174024.png]]
-> ![[Pasted image 20261111174354.png]]
-
-## Task di classificazione con alberi di decisione
+**Induzione degli alberi di decisione:** tra i principali algoritmi ci sono Hunt's Algorithm (uno dei primi), CART, ID3, C4.5, SLIQ e SPRINT.
 
 ![[Pasted image 20261111174416.png]]
 
-## Induzione degli alberi di decisione
-
-Molti algoritmi:
-- Hunt's Algorithm (uno dei primi)
-- CART
-- ID3, C4.5
-- SLIQ, SPRINT
-
-## Struttura generale della procedura di Hunt
-
-Sia $D_t$ l'insieme dei record di training che raggiungono il nodo $t$.
-*Procedura generale:*
-- Se $D_t$ contiene record che appartengono tutti alla stessa classe $y_t$, allora $t$ è un nodo foglia etichettato come $y_t$.
-- Se $D_t$ contiene record che appartengono a più di una classe, si usa un test su un attributo per dividere i dati in sottoinsiemi più piccoli. Si applica ricorsivamente la procedura a ciascun sottoinsieme.
+**Procedura generale di Hunt:** sia $D_t$ l'insieme dei record di training che raggiungono il nodo $t$:
+- Se tutti i record in $D_t$ appartengono alla stessa classe $y_t$, allora $t$ è un nodo foglia etichettato $y_t$.
+- Se $D_t$ contiene record di più classi, si sceglie una condizione di test su un attributo per partizionare $D_t$ in sottoinsiemi più piccoli e si applica la procedura ricorsivamente a ciascun figlio.
 
 ![[Pasted image 20261111180634.png]]
 
-## Hunt's Algorithm
+> [!example] Traccia dell'algoritmo di Hunt su Defaulted Borrower
+> (a) Partendo da `(7 No, 3 Yes)` la classe maggioritaria è `No`. (b) Si divide su *Home Owner*: il ramo `Yes` è puro `(3, 0)` e diventa foglia `No`, il ramo `No` ha `(4, 3)` e prosegue. (c) Si divide su *Marital Status*: `Married` è puro `(3, 0)`, `{Single, Divorced}` ha `(1, 3)`. (d) Si divide su *Annual Income* (`< 80K` / `>= 80K`), ottenendo foglie tutte pure: `(1, 0)` $\to$ `No` e `(0, 3)` $\to$ `Yes`.
+> ![[Pasted image 20261111180700.png|500]]
 
-![[Pasted image 20261111180700.png]]
+**Scelte di progettazione nell'induzione:** bisogna stabilire:
+- *Come dividere i record:* come formulare la condizione di test in base al tipo di attributo e quale misura usare per valutare la bontà dello split.
+- *Quando fermare la divisione:* quando tutti i record in un nodo hanno la stessa classe o valori identici degli attributi, oppure applicando criteri di terminazione anticipata.
 
-## Problemi di progettazione dell'induzione degli alberi di decisione
-
-*Come dividere i record di training:*
-- Metodo per specificare la condizione di test, a seconda dei tipi di attributo
-- Misura per valutare la bontà di una condizione di test
-
-*Quando fermare la procedura di divisione:*
-- Fermare la divisione se tutti i record appartengono alla stessa classe o hanno valori di attributo identici
-- Terminazione anticipata
-
-## Condizione di test per attributi nominali
+**Condizioni di test per tipo di attributo:**
+- **Attributi nominali:** valori categorici senza ordine naturale (es. *Marital Status*). Si può usare un *multi-way split* (un ramo per ciascun valore distinto) oppure un *binary split* che partiziona i valori in due sottoinsiemi (es. `{Married}` vs `{Single, Divorced}`).
 
 ![[Pasted image 20261111180822.png]]
 
-## Condizione di test per attributi ordinali
+- **Attributi ordinali:** valori categorici ordinati (es. *Shirt Size*: Small, Medium, Large, Extra Large). Valgono sia il *multi-way split* sia il *binary split*, ma <u>il raggruppamento binario deve preservare l'ordinamento dei valori</u>: `{Small, Medium}` vs `{Large, Extra Large}` è valido, mentre `{Small, Large}` vs `{Medium, Extra Large}` viola l'ordine.
 
 ![[Pasted image 20261111180833.png]]
 
-## Condizione di test per attributi continui
+- **Attributi continui:** valori numerici (es. *Annual Income*). Si gestiscono in due modi:
+  - *Binary decision:* test di soglia $(A < v)$ oppure $(A \geq v)$; si valutano i possibili valori di taglio $v$ per trovare lo split migliore (più costoso computazionalmente).
+  - *Discretization (multi-way split):* si trasforma l'attributo in categorico ordinale tramite intervalli (es. `< 10K`, `[10K, 25K)`, …) trovati con *equal interval bucketing*, *equal frequency bucketing* (percentili) o *clustering*. La discretizzazione può essere *statica* (eseguita una volta all'inizio) o *dinamica* (ripetuta a ogni nodo).
 
 ![[Pasted image 20261111180846.png]]
 
-## Divisione basata su attributi continui
-
-Diversi modi di gestirli:
-- *Discretization* per formare un attributo categorico ordinale. Gli intervalli possono essere trovati con *equal interval bucketing*, *equal frequency bucketing* (percentili) o *clustering*.
-  - Static: si discretizza una volta all'inizio
-  - Dynamic: si ripete a ogni nodo
-- *Binary Decision:* $(A < v)$ o $(A \geq v)$. Si considerano tutti i possibili *split* e si trova il taglio migliore. Può essere più costoso computazionalmente.
-
-## Come determinare il miglior split
+**Come scegliere il miglior split:** si segue un approccio *greedy* che preferisce split capaci di produrre nodi figli con distribuzione di classe più pura (es. `(C0: 9, C1: 1)` ha bassa impurità rispetto a `(C0: 5, C1: 5)`). Per confrontare attributi diversi (come *Gender*, *Car Type* e *Customer ID* su un dataset da 20 record divisi 10/10) serve una misura quantitativa di impurità, approfondita nella [[Lezione 9-Misure di impurità e criteri di split negli alberi di decisione|Lezione 9]].
 
 ![[Pasted image 20261111180948.png]]
-
-Approccio *greedy*: i nodi con una distribuzione di classe più pura sono preferiti. Serve una misura dell'impurità del nodo.
-
 ![[Pasted image 20261111181013.png]]
 
-## Capitolo finale dal libro di testo: apprendimento degli alberi di decisione (AIMA, Cap. 19.3)
+## Approfondimento dal libro di testo: teoria e algoritmo (AIMA, Cap. 19.3)
 
-Un **albero di decisione** è una rappresentazione di una funzione che mappa un vettore di valori di attributo in un singolo valore di output, una "decisione". L'albero prende una decisione eseguendo una sequenza di test, partendo dalla radice e seguendo il ramo appropriato fino a raggiungere una foglia. Ogni nodo interno corrisponde a un test sul valore di uno degli attributi di input, i rami dal nodo sono etichettati con i possibili valori dell'attributo e i nodi foglia specificano il valore restituito dalla funzione.
+Il testo di riferimento (*Artificial Intelligence: A Modern Approach*) formalizza gli alberi di decisione partendo dalla **Boolean classification**, in cui gli input sono discreti e l'output è *vero* (esempio positivo) o *falso* (esempio negativo).
 
-In generale, i valori di input e output possono essere discreti o continui, ma si considerano inizialmente solo input discreti e output che sono vero (esempio positivo) o falso (esempio negativo): si parla di *Boolean classification*.
-
-### Espressività degli alberi di decisione
-
-Un albero di decisione booleano è equivalente a un'affermazione logica della forma:
+**Espressività degli alberi di decisione:** un albero booleano equivale a una formula logica in *disjunctive normal form* (DNF):
 
 $$\text{Output} \Leftrightarrow (\text{Path}_1 \lor \text{Path}_2 \lor \cdots)$$
 
-dove ogni $\text{Path}_i$ è una congiunzione della forma $(A_m = v_x \land A_n = v_y \land \cdots)$ di test su coppie attributo-valore corrispondenti a un percorso dalla radice a una foglia vera. L'espressione complessiva è in *disjunctive normal form*, quindi qualsiasi funzione della logica proposizionale può essere espressa come albero di decisione.
+dove ogni $\text{Path}_i$ è la congiunzione $(A_m = v_x \land A_n = v_y \land \cdots)$ corrispondente a un percorso dalla radice a una foglia positiva. Qualsiasi funzione della logica proposizionale è quindi rappresentabile come albero di decisione. Tuttavia, alcune funzioni non ammettono un albero compatto: la funzione *majority* (vero se più della metà degli input è vera) e la funzione *parity* (vero se un numero pari di input è vero) richiedono alberi di dimensione esponenziale.
 
-Per molti problemi, il formato ad albero di decisione dà un risultato piacevole, conciso e comprensibile. Molti manuali "How To" (per esempio per la riparazione di auto) sono scritti come alberi di decisione. Ma alcune funzioni non possono essere rappresentate in modo conciso. Per esempio, la funzione *majority*, che restituisce vero se e solo se più della metà degli input è vera, richiede un albero di decisione esponenzialmente grande, così come la funzione *parity*, che restituisce vero se e solo se un numero pari di attributi di input è vero.
+**Algoritmo `LEARN-DECISION-TREE` e casi ricorsivi:** trovare l'albero consistente minimo garantito è computazionalmente intrattabile; si usa quindi una strategia *greedy* divide-and-conquer che sceglie a ogni passo l'attributo più importante (quello che riduce di più l'incertezza) per ottenere percorsi brevi. Oltre ai due casi base già visti in Hunt (tutti positivi/negativi; mix di positivi e negativi da dividere), AIMA esplicita i due casi limite fondamentali della ricorsione:
+1. Tutti gli esempi rimanenti hanno la stessa classe (*Yes* o *No*) $\to$ restituisce una foglia con quella classe.
+2. Ci sono sia positivi che negativi $\to$ sceglie l'attributo con massima importanza e richiama ricorsivamente sui sottoinsiemi.
+3. **Nessun esempio rimasto** per un certo ramo $\to$ combinazione mai osservata nel training; restituisce il valore di output più comune nel nodo **genitore**.
+4. **Nessun attributo rimasto**, ma ci sono ancora esempi sia positivi che negativi $\to$ gli esempi hanno descrizione identica ma etichette diverse (per rumore, dominio non deterministico o attributo mancante); restituisce il valore di output più comune tra gli esempi **rimanenti**.
 
-### Apprendimento degli alberi di decisione dagli esempi
-
-Si vuole trovare un albero che sia coerente con gli esempi e il più piccolo possibile. Purtroppo trovare l'albero consistente più piccolo garantito è intrattabile. Con alcune euristiche semplici, si può trovare efficientemente uno vicino al più piccolo.
-
-L'algoritmo **LEARN-DECISION-TREE** adotta una strategia *greedy* divide-and-conquer: testa sempre prima l'attributo più importante, poi risolve ricorsivamente i sottoproblemi più piccoli definiti dai possibili risultati del test. Per "attributo più importante" si intende quello che fa la maggiore differenza nella classificazione di un esempio. Così si spera di arrivare alla classificazione corretta con un piccolo numero di test, il che significa che tutti i percorsi nell'albero saranno brevi e l'albero nel suo insieme poco profondo.
-
-L'algoritmo considera quattro casi per i sottoproblemi ricorsivi:
-1. Se gli esempi rimanenti sono tutti positivi (o tutti negativi), si è finiti: si risponde Yes o No.
-2. Se ci sono esempi positivi e negativi, si sceglie il miglior attributo per dividerli.
-3. Se non ci sono esempi rimasti, significa che nessun esempio è stato osservato per quella combinazione di valori di attributo, e si restituisce il valore di output più comune tra gli esempi usati per costruire il nodo genitore.
-4. Se non ci sono attributi rimanenti, ma sia esempi positivi che negativi, significa che questi esempi hanno esattamente la stessa descrizione, ma classificazioni diverse. Può accadere per errore o rumore nei dati, perché il dominio è nondeterministico, o perché non si può osservare un attributo che li distinguerebbe. Il meglio che si può fare è restituire il valore di output più comune degli esempi rimanenti.
-
-L'albero è costituito da test su attributi nei nodi interni, valori di attributo sui rami e valori di output nei nodi foglia.
-
-### Scegliere i test sugli attributi
-
-L'algoritmo di apprendimento degli alberi di decisione sceglie l'attributo con la massima *importance*. Per misurare l'importanza si usa la nozione di *information gain*, definita in termini di *entropia*, che è la quantità fondamentale della teoria dell'informazione.
-
-L'entropia è una misura dell'incertezza di una variabile casuale; più informazione c'è, meno entropia c'è. Una variabile casuale con un solo valore possibile (una moneta che esce sempre testa) non ha incertezza e quindi la sua entropia è definita come zero. Una moneta equa ha entropia di 1 bit. Il lancio di un dado equo a quattro facce ha 2 bit di entropia.
-
-In generale, l'entropia di una variabile casuale $V$ con valori $v_k$ di probabilità $P(v_k)$ è:
+**Scelta dei test ed entropia:** l'importanza di un attributo si misura tramite l'*information gain*, basato sull'**entropia** della teoria dell'informazione. L'entropia misura l'incertezza di una variabile casuale $V$ con valori $v_k$ di probabilità $P(v_k)$:
 
 $$H(V) = -\sum_k P(v_k) \log_2 P(v_k)$$
 
-### Generalizzazione e overfitting
+- Una variabile deterministica (moneta che esce sempre testa) ha entropia $0$ bit; una moneta equa ha entropia $1$ bit; un dado equo a quattro facce ha $2$ bit. Le formule complete di *information gain* sono sviluppate nella [[Lezione 9-Misure di impurità e criteri di split negli alberi di decisione|Lezione 9]].
 
-Si vogliono algoritmi di apprendimento che trovino un'ipotesi che si adatti ai dati di training, ma soprattutto che generalizzi bene su dati mai visti. Un polinomio di grado elevato può adattarsi a tutti i dati, ma ha oscillazioni selvagge non giustificate dai dati: si adatta ma può andare in *overfitting*. L'overfitting diventa più probabile all'aumentare del numero di attributi e meno probabile all'aumentare del numero di esempi di training. Spazi di ipotesi più ampi (per esempio alberi di decisione con più nodi o polinomi di grado elevato) hanno più capacità sia di adattarsi che di andare in overfitting; alcune classi di modelli sono più inclini all'overfitting di altre.
-
-Per gli alberi di decisione, una tecnica chiamata *decision tree pruning* combatte l'overfitting. Il pruning funziona eliminando nodi che non sono chiaramente rilevanti. Si parte da un albero completo, generato da LEARN-DECISION-TREE. Poi si guarda un nodo di test che ha solo nodi foglia come discendenti. Se il test sembra irrilevante (rintraccia solo rumore nei dati), si elimina il test, sostituendolo con un nodo foglia. Si ripete questo processo, considerando ogni test con solo discendenti foglia, finché ciascuno è stato potato o accettato così com'è.
-
-Per rilevare che un nodo sta testando un attributo irrilevante: se l'attributo è irrilevante, ci si aspetta che divida gli esempi in sottoinsiemi tali che ciascuno abbia più o meno la stessa proporzione di esempi positivi dell'insieme totale, $p/(p+n)$, e quindi l'information gain sarà vicino a zero. Un information gain basso è quindi un buon indizio che l'attributo è irrilevante. La domanda è quanto grande debba essere il gain per decidere di dividere su un particolare attributo. Si può rispondere usando un test di significatività statistica, che parte assumendo che non ci sia un pattern sottostante (la cosiddetta *null hypothesis*).
+**Generalizzazione e *decision tree pruning*:** spazi di ipotesi più ampi (polinomi di grado elevato o alberi con molti nodi) aumentano la capacità di adattamento ma rendono più probabile l'overfitting, soprattutto al crescere del numero di attributi rispetto al numero di esempi. Per contrastarlo negli alberi si usa il *pruning* (potatura): partendo dall'albero completo, si esaminano i nodi di test che hanno solo foglie come discendenti; se l'attributo sembra irrilevante (mantiene circa la stessa proporzione di positivi $p/(p+n)$ dell'insieme totale, quindi *information gain* vicino a zero, coerente con la *null hypothesis* di assenza di pattern verificata tramite test di significatività statistica), il sottoalbero viene sostituito con una foglia. L'analisi completa dell'overfitting e del test $\chi^2$ è trattata nella [[Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate|Lezione 10]].
 
 ## Collegamenti
 
-Le basi del machine learning e la gerarchia IA $\supset$ ML $\supset$ Deep Learning $\supset$ IA generativa sono state introdotte nella [[Lezione 1-Fondamenti di intelligenza artificiale, machine learning e modelli generativi|Lezione 1]].
+- [[Lezione 1-Fondamenti di intelligenza artificiale, machine learning e modelli generativi|Lezione 1]]: gerarchia IA $\supset$ ML $\supset$ Deep Learning $\supset$ IA generativa.
+- [[Lezione 9-Misure di impurità e criteri di split negli alberi di decisione|Lezione 9]]: misure di impurità (Gini, Entropia, errore di misclassificazione) e criteri di split.
+- [[Lezione 10-Overfitting, valutazione dei classificatori e classi sbilanciate|Lezione 10]]: overfitting, potatura (*pruning*) e valutazione dei classificatori.

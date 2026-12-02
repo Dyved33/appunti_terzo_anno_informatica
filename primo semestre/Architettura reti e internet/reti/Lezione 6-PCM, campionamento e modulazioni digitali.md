@@ -2,11 +2,11 @@
 
 ## Codifica PCM
 
-Per realizzare la tecnica PCM si effettuano tre operazioni a partire dal segnale microfonico di partenza:
+La **codifica PCM** (Pulse Code Modulation o modulazione a impulsi codificati) è il metodo standard per convertire segnali analogici, come voce o audio, in **dati digitali** per la trasmissione e l'archiviazione. Per realizzare la tecnica PCM si effettuano tre operazioni a partire dal segnale microfonico di partenza:
 
-- Campionamento
-- Quantizzazione
-- Codifica
+- Campionamento: l'ampiezza del segnale analogico viene misurata a intervalli di tempo regolari
+- Quantizzazione: ogni valore campionato viene arrotondato al livello più vicino in un insieme finito di livelli discreti
+- Codifica: i valori quantizzati vengono trasformati in una sequenza di numeri binari (0 e 1)
 
 > [!example] Schema del PCM telefonico europeo a 32 canali
 > ![[images/parte_6-04.png|500]]
@@ -15,7 +15,7 @@ Per realizzare la tecnica PCM si effettuano tre operazioni a partire dal segnale
 
 ### Campionamento
 
-*Teorema:* in base al teorema di Shannon, un segnale a banda limitata, compresa fra le frequenze f1 ed f2 (f2 > f1) può essere rappresentato mediante una successione di campioni prelevati con una frequenza pari almeno a 2f2.
+*Teorema:* in base al teorema di Shannon, un segnale a banda limitata, compresa fra le frequenze $f1$ ed $f2$ (con $f2 > f1$) può essere rappresentato mediante una successione di campioni prelevati con una frequenza pari almeno a $2f2$.
 
 In telefonia, ossia in rete PSTN (*Public Switched Telephone Network*), si assume come frequenza di campionamento il valore di:
 
@@ -46,7 +46,7 @@ Considerando che la quantizzazione è un processo irreversibile, occorre tenere 
 
 ### Codifica
 
-Terza ed ultima fase è la codifica. In questa fase gli impulsi, campionati e quantizzati, vengono trasformati in sequenze di bit, cioè la loro ampiezza viene trasformata in una sequenza di bit secondo un codice binario. Ad esempio se l'ampiezza del primo impulso è 5 V, verrà rappresentata dalla sequenza binaria 101.
+Terza ed ultima fase è la codifica. In questa fase gli impulsi, campionati e quantizzati, vengono trasformati in sequenze di bit, cioè la loro ampiezza viene trasformata in una sequenza di bit secondo un codice binario. Ad esempio se l'ampiezza del primo impulso è 5V, verrà rappresentata dalla sequenza binaria 101.
 
 Nel PCM europeo occorrono 8 bit (256 livelli). Tra una sequenza di 8 bit e l'altra, ce ne sono 31 di 8 bit, dirette ognuna ad un canale telefonico.
 
@@ -109,6 +109,7 @@ Questo tipo di modulazione è stata usata nei primi modem, V21 e V23 molto lenti
 
 > [!example] FSK Full Duplex su una linea telefonica
 > ![[images/parte_6-17.png|500]]
+> 
 > FSK Full Duplex su una linea telefonica: spettri dei segnali trasmessi in direzioni opposte su una linea voce (rame), con frequenze 1070, 1270, 2025, 2225 Hz.
 
 ### PSK (Phase-Shift Keying)

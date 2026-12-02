@@ -2,15 +2,17 @@
 
 ## SMTP — Simple Mail Transfer Protocol
 
-Il trasporto dei messaggi di posta elettronica avviene utilizzando il Simple Mail Transfer Protocol (SMTP), definito nell'RFC 821. Il suo obiettivo è trasferire i messaggi di posta elettronica in modo affidabile e efficiente.
+Il trasporto dei messaggi di posta elettronica avviene utilizzando il Simple Mail Transfer Protocol (SMTP), definito nell'RFC 821 e aggiornato dalle RFC 2821 e RFC 5321. Il suo obiettivo è trasferire i messaggi in modo affidabile ed efficiente. SMTP è un protocollo applicativo su TCP: il server riceve normalmente sulla porta **25**, mentre la porta di *submission* usata dai client è **587**.
 
 Caratteristica dell'SMTP è la capacità di trasportare mail attraverso diversi ambienti di servizi di trasporto. Un servizio di trasporto fornisce un interprocess communication environment (IPCE). L'invio di messaggi di posta elettronica avviene indipendentemente dal tipo di rete: consiste nello scambio di dati tra due IPCE.
 
-Come risultato di una richiesta di posta dell'utente viene attivato un canale di comunicazione bidirezionale (sul port number 25) tra il server SMTP trasmettitore ed il server SMTP ricevente. Il server SMTP ricevente può essere il destinatario finale o un server intermedio. I comandi SMTP sono generati dal server SMTP trasmettitore ed inviati al server SMTP ricevente. Le risposte SMTP sono generate dal ricevente in risposta ai comandi SMTP ed inviate al trasmettitore.
+Come risultato di una richiesta di posta dell'utente viene attivato un canale di comunicazione bidirezionale tra il server SMTP trasmettitore ed il server SMTP ricevente. Il server SMTP ricevente può essere il destinatario finale o un server intermedio. I comandi SMTP sono generati dal server SMTP trasmettitore ed inviati al server SMTP ricevente. Le risposte SMTP sono generate dal ricevente in risposta ai comandi SMTP ed inviate al trasmettitore.
 
 ![[slide_prot14-35.png|500]]
 
-Una volta attivato il canale trasmissivo, l'SMTP-sender invia il comando MAIL indicando colui che invia il mail. Se il ricevente può ricevere mail risponde con OK. Il sender invia il comando RCPT identificando il recipient del mail; se il ricevente può ricevere mail per quel recipient risponde con OK, altrimenti risponde con un codice di reject del recipient (non della sessione mail). I due SMTP server possono scambiarsi diversi recipient. Il server SMTP invia i dati del mail, terminando con una sequenza speciale. Se il receiver interpreta correttamente i dati, risponde con OK. Il dialogo è volutamente a passi bloccanti, uno alla volta.
+Una volta attivato il canale trasmissivo, l'SMTP-sender invia il comando MAIL indicando colui che invia il mail. Se il ricevente può ricevere mail risponde con OK. Il sender invia il comando RCPT identificando il recipient (destinatario) del mail; se il ricevente può ricevere mail per quel recipient risponde con OK, altrimenti risponde con un codice di reject del recipient (non della sessione mail). I due SMTP server possono scambiarsi diversi recipient (il client può emettere più comandi `RCPT TO` consecutivi prima di inviare il corpo del messaggio con `DATA`). Il server SMTP invia i dati del mail, terminando con una sequenza speciale. Se il receiver interpreta correttamente i dati, risponde con OK. Il dialogo è volutamente a passi bloccanti, uno alla volta: il sender invia un comando e attende la risposta numerica a tre cifre del receiver prima di proseguire.
+
+![[Pasted image 20261120105100.png|500]]
 
 L'argomento del comando MAIL indica chi manda il mail (crea un reverse-path implementando una return route, sulla quale verranno istradati eventuali messaggi di errore). L'argomento del comando RCPT indica invece chi è il destinatario del mail (crea un forward-path implementando una source route). Quando un messaggio è inviato a più utenti, viene inviata una sola copia per tutti i destinatari di uno stesso host. I comandi di mail hanno una sintassi rigida, così come i codici di errore.
 
@@ -36,6 +38,8 @@ L'argomento del comando MAIL indica chi manda il mail (crea un reverse-path impl
 ![[slide_prot14-38.png|500]]
 
 ### Risposte SMTP
+
+Le risposte sono codici numerici di tre cifre seguiti da una descrizione. In generale, `2xx` indica il completamento, `3xx` un passo successivo richiesto, `4xx` un errore temporaneo e `5xx` un errore permanente.
 
 | Codice | Significato |
 |:---|:---|
@@ -96,6 +100,29 @@ S: Blah blah blah...
 S: ...etc. etc. etc.
 S: <CRLF>.<CRLF>
 R: 250 OK
+```
+
+La sequenza completa include anche le intestazioni e il corpo, separati da una riga vuota:
+
+```text
+R: 220 mail.unipg.it Simple Mail Transfer Service Ready
+S: HELO alpha.ing.unipg.it
+R: 250 mail.unipg.it
+S: MAIL FROM:<studente@alpha.ing.unipg.it>
+R: 250 OK
+S: RCPT TO:<docente@unipg.it>
+R: 250 OK
+S: DATA
+R: 354 Start mail input; end with <CRLF>.<CRLF>
+S: From: studente@alpha.ing.unipg.it
+S: To: docente@unipg.it
+S: Subject: Ricevimento
+S:
+S: Buongiorno professore, confermo la presenza al ricevimento.
+S: <CRLF>.<CRLF>
+R: 250 OK
+S: QUIT
+R: 221 mail.unipg.it Service closing transmission channel
 ```
 
 **Esempio di inoltro (`SMTP forward session`):**
@@ -179,23 +206,19 @@ To: SAM@JKL.ARPA This is to inform you that ...
 
 ## Autenticazione server mail
 
-L'aumento incredibile e terribile di attacchi spam e di bounce mail ha portato all'attivazione di meccanismi di autenticazione molto forti dei server email.
+La diffusione di spam e di messaggi di mancata consegna ha portato all'adozione di meccanismi che verificano se il server è autorizzato a inviare posta per un dominio. I parametri sono pubblicati nei record `TXT` del DNS. SMTP da solo non autentica il mittente dichiarato in `MAIL FROM:` o nelle intestazioni, perciò l'indirizzo può essere falsificato.
 
-**SPF** (*Sender Policy Framework*), **DKIM** (*Domain Keys Identified Mail*) e **DMARC** (*Domain-based Message Authentication*) sono dei metodi di autenticazione email per dimostrare agli ISP e ai servizi di posta che i mittenti sono veramente autorizzati a inviare email da un particolare dominio e, sono un modo per verificare che il server di invio email stia inviando email attraverso il corretto dominio.
-
-Con queste tecniche, che richiedono l'impostazione di determinati parametri attraverso il record TXT del DNS relativo al dominio in oggetto, si ottiene la certificazione che l'operazione di invio email è autentica.
-
-- **SPF:** l'autenticazione SPF funziona specificando il numero di IP consentiti che possono inviare e-mail da un certo dominio. Il gestore del dominio può aggiungere un file o un record sul server che dice al server ricevente quali domini sono effettivamente autorizzati a inviare e-mail.
-- **DKIM:** la chiave DKIM viene aggiunta come un record TXT allo zone file DNS. Si assicura che nessun messaggio che va da server a server sia manomesso e che i messaggi possano essere identificati.
-- **DMARC:** si basa su SPF e DKIM per convalidare ulteriormente le e-mail abbinando la validità dei record SPF e DKIM. Ciò consente di impostare le politiche e di ottenere segnalazioni generate nel caso in cui la convalida DMARC fallisca.
+- **SPF (Sender Policy Framework):** il record del dominio elenca gli indirizzi IP autorizzati a inviare messaggi per suo conto. Il server ricevente confronta l'IP della connessione con l'elenco.
+- **DKIM (DomainKeys Identified Mail):** il server mittente firma con una chiave privata parti dell'intestazione e del corpo del messaggio; il ricevente recupera la chiave pubblica dal DNS e verifica firma e integrità.
+- **DMARC (Domain-based Message Authentication, Reporting and Conformance):** coordina i risultati di SPF e DKIM, richiede l'allineamento dei domini e consente al titolare di indicare la politica da applicare in caso di fallimento (`none`, `quarantine`, `reject`) e di ricevere rapporti.
 
 ## POP3 — Post Office Protocol
 
-La diffusione dei PC sia nell'ambiente di lavoro che per uso domestico ha reso popolare l'accesso a server di posta elettronica remoti, mediante un opportuno protocollo che gestisca la comunicazione tra server e client. Post Office Protocol, noto come POP3, definito nell'RFC 1225 realizza questa funzione.
+La diffusione dei PC sia nell'ambiente di lavoro che per uso domestico ha reso popolare l'accesso a server di posta elettronica remoti, mediante un protocollo che gestisce la comunicazione tra server e client. Post Office Protocol, noto come POP3, definito nell'RFC 1225 e poi nell'RFC 1939, realizza questa funzione.
 
-È un'applicazione client-server che consente al client di ricevere nuovi messaggi, cancellare i messaggi presenti sul server SMTP, mentre l'invio di posta avviene via SMTP.
+È un'applicazione client-server che consente al client di ricevere nuovi messaggi e cancellarli dal server, mentre l'invio di posta avviene via SMTP. Nel modello tradizionale il client scarica i messaggi sulla macchina locale; la connessione base non cifra le credenziali.
 
-L'interazione del client avviene con il server POP3, il quale dialoga con il server SMTP (chiamato Message Transport System, MTS). Il server è in ascolto sulla porta 110.
+L'interazione del client avviene con il server POP3, il quale dialoga con il server SMTP (chiamato Message Transport System, MTS). Il server è in ascolto sulla porta TCP **110**; la porta **995** è usata da POP3S con SSL/TLS.
 
 Quando un client chiede il servizio, apre una connessione TCP/IP. A connessione avvenuta il server invia un messaggio di benvenuto. Client e server si scambiano comandi e risposte, rispettivamente, fino alla chiusura della sessione. I comandi sono composti da una keyword e da un eventuale argomento e terminano con un doppio CRLF.
 
@@ -203,9 +226,9 @@ Le risposte sono caratterizzate da indicatori di stato e da keyword eventualment
 
 La sessione attraversa diversi stadi:
 
-1. Dopo il messaggio di benvenuto, la sessione entra nella fase di **AUTHORIZATION**, nella quale il client fornisce login e password (in chiaro!).
+1. Dopo il messaggio di benvenuto, la sessione entra nella fase di **AUTHORIZATION**, nella quale il client fornisce username e password (in chiaro!).
 2. Superata positivamente questa fase si passa ad una fase di **TRANSACTION** nella quale il client richiede azioni al server.
-3. Alla fine, la sessione entra nella fase **UPDATE**, nella quale vengono rilasciate le risorse acquisite e la sessione si chiude.
+3. Alla fine, la sessione entra nella fase **UPDATE**, nella quale vengono eliminati i messaggi marcati con `DELE`, rilasciate le risorse acquisite e chiusa la sessione.
 
 **Comandi TRANSACTION:**
 
@@ -273,9 +296,9 @@ S: +OK 1
 
 ## IMAP
 
-L'IMAP è definito (v2) nell'RFC 1064 e poi (v4) nell'RFC 2060. È un metodo per l'accesso dinamico alle mailbox ed alle news di server centrali, da parte di PC e stazioni mobili. IMAP4 è molto più efficiente di POP3 quando più client accedono al server per la stessa mailbox.
+L'IMAP è definito (v2) nell'RFC 1064 e poi (v4) nell'RFC 2060. È un metodo per l'accesso dinamico alle mailbox e alle news di server centrali, da parte di PC e stazioni mobili. IMAP4 è più efficiente di POP3 quando più client accedono alla stessa mailbox perché mantiene i messaggi sul server e sincronizza lo stato. Usa la porta TCP **143**; IMAPS usa la porta **993**.
 
-IMAP è stato sviluppato nel 1986 presso Stanford University, ma solo dopo una decade ha attratto l'interesse delle Software House. Il servizio IMAP usa la porta 143 del TCP/IP. È dotato di potenti strumenti di ricerca delle informazioni e di gestione delle informazioni multimediali (MIME).
+IMAP è stato sviluppato nel 1986 presso Stanford University, ma solo dopo una decade ha attratto l'interesse delle Software House. È dotato di strumenti di ricerca delle informazioni e di gestione delle informazioni multimediali (MIME).
 
 IMAP associa ai messaggi dei *System flag*, che ne definiscono alcuni attributi:
 
@@ -289,6 +312,13 @@ IMAP associa ai messaggi dei *System flag*, che ne definiscono alcuni attributi:
 | `\Recent` | Message is "recently" arrived in this mailbox. Questa sessione è la prima ad esserne stata notificata; le sessioni successive non vedranno `\Recent` impostato per questo messaggio. Il flag non può essere alterato dal client. Se non è possibile determinare se la sessione è la prima ad essere notificata, il messaggio SHOULD essere considerato recent. Se più connessioni hanno la stessa mailbox selezionata simultaneamente, è indefinito quali vedranno il flag `\Recent` impostato e quali no. |
 
 ![[slide_prot14-60.png|500]]
+
+La sessione IMAP attraversa gli stati mostrati nello schema:
+
+1. Alla connessione il server invia `OK`; se rifiuta l'accesso invia `BYE` e chiude. Un saluto `PREAUTH` indica che la connessione è già autenticata.
+2. Nello stato non autenticato il client usa `LOGIN` o `AUTHENTICATE`; dopo l'autenticazione passa allo stato autenticato.
+3. `SELECT` o `EXAMINE` apre una mailbox e porta allo stato selezionato. `EXAMINE` la apre in sola lettura.
+4. `CLOSE` o un errore in `SELECT`/`EXAMINE` riporta allo stato autenticato; `LOGOUT` chiude la sessione.
 
 **Esempio di autenticazione IMAP (Kerberos V4):**
 ```
@@ -382,6 +412,14 @@ S: a005 OK SUMEX-AIM.Stanford.EDU Interim Mail Access Protocol Service logout
 
 ![[slide_prot14-65.png|500]]
 
+| Proprietà | POP3 | IMAP4 |
+|---|---|---|
+| Porta TCP | 110 (POP3), 995 (POP3S) | 143 (IMAP4), 993 (IMAPS) |
+| Modello operativo | Scarica i messaggi sulla macchina locale; può rimuoverli dal server | Mantiene e gestisce i messaggi sul server |
+| Accesso da più dispositivi | Può causare disallineamenti tra copie locali | Sincronizza lo stato della mailbox tra client |
+| Cartelle | Organizzazione principalmente locale | Cartelle e messaggi organizzati sul server |
+| Trasferimento | Scarica il messaggio intero | Consente ricerche lato server e recupero selettivo dei dati |
+
 ## Posta elettronica privata
 
 Per molte applicazioni è necessario garantire a priori la segretezza dei messaggi di posta elettronica. La crittografia e i certificati digitali consentono di fornire questa possibilità. Vecchi norme restrittive sulla possibilità di esportare algoritmi di crittografia stanno progressivamente venendo meno.
@@ -414,7 +452,7 @@ GnuPG è un'implementazione completa e libera dello standard OpenPGP definito da
 
 GnuPG usa la crittografia a chiave pubblica, la stessa di SSH. L'utente per usare il software deve generare una coppia di chiavi, una pubblica che va condivisa con ogni mezzo, l'altra da tenere segreta. Il problema è come poter condividere le chiavi pubbliche in modo efficiente. A tale scopo è stato costruito il *Web of Trust*, una rete che permette la condivisione di chiavi, le quali possono essere firmate digitalmente da altre persone per provarne l'affidabilità.
 
-La firma digitale di un messaggio di posta elettronica, o di qualsiasi file, si ottiene da un algoritmo che combina chiave privata e testo, che può essere verificata accedendo alla chiave pubblica.
+La firma digitale di un messaggio di posta elettronica, o di qualsiasi file, si ottiene da un algoritmo che combina chiave privata e testo. In pratica si calcola l'hash del messaggio e lo si firma con la chiave privata; chi riceve ricalcola l'hash e verifica la firma con la chiave pubblica.
 
 Per usare GnuPG nel proprio ambiente, occorre usare un Mail User Agent, Thunderbird o SeaMonkey, e configurarlo per questo scopo installando il plugin Enigmail. Una volta generate le chiavi va caricata la chiave pubblica su un server Web of Trust (si usa il default). Per fare un test si può usare l'indirizzo edward-it@fsf.org.
 
@@ -440,15 +478,19 @@ PGP si basa su una coppia di chiavi, denominate pubblica e privata. La chiave pr
 
 Anche se qualcuno intercettasse il messaggio e conoscesse la chiave pubblica del mittente, la sintesi MD5 protegge la sicurezza del messaggio stesso. Sintesi e messaggio cifrato sono concatenati e compressi con un algoritmo di ZIP di Ziv-Lempel. Il messaggio viene poi cifrato con IDEA, utilizzando la chiave pubblica del destinatario (l'operazione inversa lato destinatario, avrà bisogno della sua chiave privata). Il risultato è codificato in base64, secondo lo standard MIME. PGP è efficiente anche solo per la firma digitale dei messaggi.
 
+La descrizione generale della cifratura ibrida include anche SHA come funzione hash e AES come algoritmo simmetrico; la slide descrive invece la combinazione MD5 e IDEA. L'hash firmato con la chiave privata del mittente consente di verificare la firma con la sua chiave pubblica.
+
 Le chiavi utilizzate per la cifratura e la firma digitale sono la parte fondamentale del PGP. Il sistema consente di mantenere queste chiavi in due file chiamati:
 
 - **pubring:** l'insieme delle chiavi pubbliche delle persone con cui si vuole corrispondere
-- **privring:** le chiavi private associate ciascuna ad un indirizzo email
+- **privring:** le chiavi private associate ciascuna ad un indirizzo email; vanno mantenute segrete e protette da una *passphrase*.
 
 Il servizio di condivisione delle chiave pubbliche è chiamato *PKI infrastructure*.
 
 ### PGP: aspetti politici e legali
 
+Negli anni '90 Phil Zimmermann fu sottoposto a un'indagine negli Stati Uniti per le restrizioni sull'esportazione di tecnologie crittografiche; fu inoltre contestato l'uso dell'algoritmo RSA, allora coperto da brevetto.
+
 Alcuni paesi hanno recentemente siglato un accordo internazionale che va sotto il nome di *accordo di Wassenaar* che impegna i sottoscrittori a inibire nei propri paesi l'uso della crittografia (es: la Francia).
 
-**Echelon**, meglio noto come il Grande Fratello: l'infrastruttura anglo-americana per l'intercettazione di tutte le comunicazioni.
+**Echelon**, meglio noto come il Grande Fratello: infrastruttura anglo-americana di intercettazione delle comunicazioni, associata a NSA e GCHQ. È citata nel contesto della diffusione della crittografia forte a tutela della riservatezza.
