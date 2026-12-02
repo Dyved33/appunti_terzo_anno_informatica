@@ -24,13 +24,13 @@ npx -y @modelcontextprotocol/server-filesystem /home/david/appunti_terzo_anno_in
 
 ## 3. fetch — server locale
 
-Richiede installazione globale (permessi di root):
+OpenCode avvia il server tramite `npx` al primo utilizzo; non serve un'installazione globale né usare `sudo`:
 
 ```bash
-sudo npm install -g mcp-server-fetch
+npx -y mcp-server-fetch-typescript
 ```
 
-Verifica: `which mcp-server-fetch`
+Il comando è già configurato in `opencode.json`.
 
 ## Verifica finale
 

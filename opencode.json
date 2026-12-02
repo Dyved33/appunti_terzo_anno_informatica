@@ -40,7 +40,7 @@
     "opencode-parser",
     "@tarquinen/opencode-dcp@latest",
     {
-      "package": "@plannotator/opencode@0.29.5",
+      "package": "@plannotator/opencode@latest",
       "options": { "workflow": "plan-agent", "planningAgents": ["plan"] }
     },
     "@azumag/opencode-rate-limit-fallback@2.1.0",
@@ -51,7 +51,7 @@
   "mcp": {
     "servers": {
       "filesystem": { "type": "local", "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/home/david/appunti_terzo_anno_informatica"], "disabled": false },
-      "fetch": { "type": "local", "command": ["mcp-server-fetch"], "disabled": false }
+      "fetch": { "type": "local", "command": ["npx", "-y", "mcp-server-fetch-typescript"], "disabled": false }
     }
   },
   "compaction": {

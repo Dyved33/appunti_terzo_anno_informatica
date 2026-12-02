@@ -8,7 +8,21 @@
         "type": "tabs",
         "children": [
           {
-            "id": "7b66fd1ac65f2d99",
+            "id": "7d4d8dc14724e3bb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Intelligenza artificiale/Lezione 12-Reti neurali artificiali.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 12-Reti neurali artificiali"
+            }
+          },
+          {
+            "id": "32c177af47414c8b",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -288,14 +302,25 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "7b66fd1ac65f2d99",
+  "active": "7d4d8dc14724e3bb",
   "lastOpenFiles": [
+    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
+    "Intelligenza artificiale/Lezione 12-Reti neurali artificiali.md",
+    "Intelligenza artificiale/images/chap4-slide-20.png",
+    "Intelligenza artificiale/images/chap4-slide-19.png",
+    "Intelligenza artificiale/images/chap4-slide-18.png",
+    "Intelligenza artificiale/images/chap4-slide-17.png",
+    "Intelligenza artificiale/images/chap4-slide-16.png",
+    "Intelligenza artificiale/images/chap4-slide-15.png",
+    "Intelligenza artificiale/images/chap4-slide-14.png",
+    "Intelligenza artificiale/images/chap4-slide-13.png",
+    "Intelligenza artificiale/images/chap4-slide-12.png",
+    "Intelligenza artificiale/images/chap4-slide-11.png",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
     "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
-    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
     "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
     "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
     "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
@@ -317,23 +342,12 @@
     "Programmazione web e mobile con laboratorio/progetto",
     "file:/home/david/node_modules/mcp-server-fetch/README.md",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/README.md",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-67.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-58.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-53.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-52.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-37.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-32.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-30.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-19.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/EER-PDF-11.png",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-.md",
-    "Architettura reti e internet/reti/images/Pasted image 20261201122102.png",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-.md",
     "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
     "Sicurezza informatica/00 Indice - Introduzione sicurezza.md",
     "Programmazione web e mobile con laboratorio/Lezione 15-Connessione al DB.md",
     "Programmazione web e mobile con laboratorio/Lezione 14-AJAX.md",
-    "Sicurezza informatica/Lezione 10-.md",
-    "Sicurezza informatica/Lezione 9-ISAKMP e IKE (continuo della 8).md"
+    "Sicurezza informatica/Lezione 10-.md"
   ]
 }

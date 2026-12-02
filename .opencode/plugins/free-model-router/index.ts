@@ -16,8 +16,16 @@ const preferred = [
   ["ollama", "qwen2.5:3b"],
 ]
 
-const free = (model: { cost?: readonly { input: number; output: number }[] }) =>
-  model.cost?.length > 0 && model.cost.every((tier) => tier.input === 0 && tier.output === 0)
+type Cost = readonly { input: number; output: number }[] | { input: number; output: number }
+
+const free = (model: { cost?: Cost }) => {
+  const cost = model.cost
+  if (cost === undefined) return false
+  if ("input" in cost) {
+    return cost.input === 0 && cost.output === 0
+  }
+  return cost.length > 0 && cost.every((tier) => tier.input === 0 && tier.output === 0)
+}
 
 export default Plugin.define({
   id: "appunti.free-model-router",
@@ -29,7 +37,7 @@ export default Plugin.define({
         const isPreferred = preferred.some(
           ([providerID, modelID]) => providerID === model.providerID && modelID === model.id,
         )
-        if (isPreferred && free(model) && model.capabilities.tools && model.enabled) {
+        if (isPreferred && free(model) && model.capabilities?.tools && model.enabled) {
           eligible.add(`${model.providerID}/${model.id}`)
         }
       }
