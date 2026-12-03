@@ -42,7 +42,7 @@ Per trasmissione asincrona si intende una trasmissione non governata da un parti
 
 La linea viene mantenuta in stato idle quando non vengono trasmesse informazioni (inviando ripetutamente il segnale 1), e, prima dell'invio di dati significativi, viene inviato uno start-bit che consente di riportare in fase il sistema ricevitore. Il ricevitore mantiene l'attenzione al canale per la durata del carattere, fino allo stop-bit: se dopo quest'ultimo non ci sono altri segnali da ricevere, il ricevitore torna in stato di riposo fino al successivo start-bit.
 
-Il vantaggio di questo tipo di trasmissione è in caso di trasmissioni irregolari, ma c'è da considerare che l'aggiunta di start e stop bit incide del 30% sui bit realmente trasmessi.
+Il vantaggio di questo tipo di trasmissione è in caso di trasmissioni irregolari, ma c'è da considerare che l'aggiunta di start e stop bit incide del 30% sui bit realmente trasmessi. 
 
 ### Trasmissione sincrona 
 
@@ -80,11 +80,6 @@ La codifica Manchester si basa sull'idea di dividere in 2 parti uguali il period
 Questo provoca un necessario raddoppio della banda necessaria a trasmettere l'informazione, poiché con questa codifica da ogni due bit trasferiti si ricava un bit di informazione. È la codifica utilizzata nelle LAN perché la sincronizzazione dei clock ha valore medio nullo.
 
 Come nell'RZ, in questo metodo lunghe stringhe di "0" o "1" non causano la perdita del sincronismo. Inoltre, lavorando con solo due livelli, viene garantita un'alta robustezza agli errori. La codifica Manchester richiede un circuito più complicato rispetto a quelli per l'RZ e l'NRZ.
-
-<div style="text-align: center;">
-  <img src="images/parte_8-slide-18.png" width="500" alt="Immagine" />
-  <p>Codifica Manchester: transizione a metà bit per 0 e per 1.</p>
-</div>
 
 ### Codifica AMI (Alternate mark inversion)
 
