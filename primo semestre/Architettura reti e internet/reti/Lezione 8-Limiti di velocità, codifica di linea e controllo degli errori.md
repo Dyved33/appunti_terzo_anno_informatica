@@ -44,7 +44,7 @@ La linea viene mantenuta in stato idle quando non vengono trasmesse informazioni
 
 Il vantaggio di questo tipo di trasmissione è in caso di trasmissioni irregolari, ma c'è da considerare che l'aggiunta di start e stop bit incide del 30% sui bit realmente trasmessi.
 
-### Trasmissione sincrona
+### Trasmissione sincrona 
 
 Nella trasmissione sincrona i caratteri di un messaggio vengono trasmessi back-to-back, dopo essere stati raggruppati in blocchi.
 

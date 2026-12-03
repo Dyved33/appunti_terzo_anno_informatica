@@ -24,7 +24,6 @@ const pool = mysql.createPool({
     queueLimit: 0
 });
 
-
 // Middleware di autenticazione JWT
 function authenticateToken(req, res, next) {
     const token = req.cookies.token;
@@ -42,10 +41,8 @@ function authenticateToken(req, res, next) {
     }
 }
 
-
 // Proteggo la cartella /private
 app.use("/private", authenticateToken, express.static("private"));
-
 
 // Endpoint login con controllo nel DB
 app.post("/api/login", async (req, res) => {
@@ -126,5 +123,5 @@ app.get("/api/userinfo", authenticateToken, (req, res) => {
 
 
 app.listen(PORT, () => {
-    console.log("Server in ascolto su http://localhost:" + PORT);
+    console.log("Server in ascolto su http://localhost:3000" + PORT);
 });

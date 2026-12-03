@@ -49,10 +49,8 @@
   ],
   "skills": [".opencode/skills"],
   "mcp": {
-    "servers": {
-      "filesystem": { "type": "local", "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/home/david/appunti_terzo_anno_informatica"], "disabled": false },
-      "fetch": { "type": "local", "command": ["npx", "-y", "mcp-server-fetch-typescript"], "disabled": false }
-    }
+    "filesystem": { "type": "local", "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/home/david/appunti_terzo_anno_informatica"], "disabled": false },
+    "fetch": { "type": "local", "command": ["/home/david/.local/share/mcp-server-fetch/venv/bin/mcp-server-fetch"], "disabled": false }
   },
   "compaction": {
     "auto": true,

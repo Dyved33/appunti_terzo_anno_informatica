@@ -30,6 +30,6 @@ app.get("/restricted.html", (req, res) => {
 });
 
 app.listen(port, () => {
-    console.log("Server in ascolto su http://localhost:" + port);
+    console.log("Server in ascolto su http://localhost:3000" + port);
 });
 

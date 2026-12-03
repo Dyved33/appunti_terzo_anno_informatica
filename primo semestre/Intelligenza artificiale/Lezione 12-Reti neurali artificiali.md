@@ -136,6 +136,8 @@ Un livello nascosto è un livello intermedio fra input e output. Le reti multili
 
 Una rete multilivello può affrontare compiti di classificazione con superfici decisionali non lineari. Nel diagramma per XOR, $x_1$ e $x_2$ alimentano i nodi nascosti $n_1,n_2,n_3,n_4$, che a loro volta contribuiscono al nodo di uscita $n_5$; i collegamenti hanno pesi distinti.
 
+Una rete di questo tipo, con più livelli collegati in avanti, è detta *Multi-Layer Perceptron* (MLP). I livelli nascosti trasformano progressivamente gli ingressi in rappresentazioni intermedie: la rete può così combinare le caratteristiche iniziali e descrivere relazioni non lineari che un singolo perceptron non rappresenta. L'uscita può essere usata, per esempio, per classificare un dato o stimare un valore numerico; MLP possono anche comparire come componenti in architetture più ampie, come i Transformer.
+
 > [!example]
 > ![[chap4-slide-14.png|500]]
 > 
