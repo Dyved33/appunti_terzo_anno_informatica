@@ -1,4 +1,4 @@
-# Progettazione concettuale e modello ER
+ # Progettazione concettuale e modello ER
 
 ## Overview sulla progettazione di basi di dati
 Progettare un'applicazione di basi di dati prevede due attività principali:
@@ -243,4 +243,3 @@ Raffinamento del modello ER per la BD AZIENDA. Esaminando i requisiti vengono id
   <img src="Images/ER-PDF-93.png" width="1000">
 </div>
 
-[[Lezione 13-Gruppi, funzioni d'aggregazione, GROUP BY e HAVING|Lezione 13]]

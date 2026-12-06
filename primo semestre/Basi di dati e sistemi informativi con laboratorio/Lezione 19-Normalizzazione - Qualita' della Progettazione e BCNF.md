@@ -164,8 +164,6 @@ while not done do
 end while
 ```
 
-> [!example] Algoritmo di decomposizione in BCNF:
-
 A ogni passo, una relazione $S$ che viola la BCNF viene spezzettata in:
 
 - $S - \beta$ (gli attributi di $S$ tolti quelli determinati da $\alpha$);
