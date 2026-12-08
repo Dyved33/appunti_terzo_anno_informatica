@@ -291,7 +291,7 @@ I raggruppamenti superiori comprendono supergruppi da 120 canali (4 flussi E-1, 
 
 #### Diagrammi a Costellazione, Vettore Errore ed EVM
 
-Nei sistemi di modulazione numerica in quadratura, il segnale è rappresentato sul piano cartesiano IQ (_In-phase_ e _Quadrature_).
+Nei sistemi di modulazione numerica in quadratura (tecnica di modulazione digitale che combina variazioni di **ampiezza** e di **fase** per trasmettere informazioni in modo efficiente. ⁠ Il segnale è composto dalla somma di due portanti sinusoidali alla stessa frequenza, ma **sfasate di 90°** (in quadratura) tra loro) , il segnale è rappresentato sul piano cartesiano IQ (_In-phase_ e _Quadrature_) dove I e Q sono le componenti modulate dai due flussi indipendenti in cui i dati digitali sono suddivisi.
 
 - **Vettore Errore:** vettore che congiunge la posizione teorica del punto di costellazione con la posizione reale campionata dal ricevitore, a causa di rumore e distorsioni.
 - **EVM (Error Vector Magnitude):** espresso in percentuale (%) come valore quadratico medio dell'errore rispetto al segnale ideale, oppure espresso in dB (rapporto di potenza): $\text{EVM}_{\text{dB}}=10 \log_{10}\left(\frac{P_{\text{errore}}}{P_{\text{ideale}}}\right)$. *Regola di interpretazione:* valori percentuali minori indicano segnali migliori (5% è migliore di 10%); valori in dB più negativi indicano segnali di qualità superiore ($-20\,\text{dB}$ è migliore di $-10\,\text{dB}$).
@@ -550,10 +550,3 @@ L'SDH risolve le limitazioni del PDH imponendo che **tutti gli elementi di rete 
 - Utilizza trame sincrone (per esempio **STM-1 a $155{,}52\,\text{Mb/s}$**, STM-4 a $622\,\text{Mb/s}$, STM-16 a $2{,}5\,\text{Gb/s}$, STM-64 a $10\,\text{Gb/s}$ e velocità fino a $140\,\text{Gb/s}$). In Nord America risponde allo standard ANSI **SONET** (trame STS-1 / OC-3).
 - Consente l'estrazione e l'inserimento diretto (_Drop & Insert_) di singoli canali tramite apparati **ADM (Add-Drop Multiplexer)** senza dover disaggregare l'intero flusso. In pratica, l'ADM individua il canale nella trama sincrona e lo sostituisce o lo preleva, mentre gli altri canali continuano a transitare.
 - Integra ricchi canali di gestione e sovrastruttura (_Overhead_) per l'autoprotezione su anelli ottici reinstradabili. Evoluzione attuale verso **OTN (Optical Transport Network)**.
-
-## Conclusioni e Sintesi Comparativa dei Livelli Fisico e Applicativo
-
-L'analisi svolta evidenzia la stretta interdipendenza tra i livelli dell'architettura di rete:
-
-1. **Dalla Modulazione al Trasporto Applicativo:** I limiti teorici imposti dalla fisica del canale (Shannon e Nyquist) e le tecniche di modulazione numerica (QAM, DMT, WDM) determinano la capacità grezza disponibile. Sopra tale livello, le codifiche di linea (Manchester, 2 B 1 Q) e i meccanismi di controllo errori (CRC) garantiscono l'integrità del bitstream.
-2. **Dall'Accesso Broadband ai Servizi Asincroni:** L'evoluzione delle reti fisiche da doppino analogico a FTTH e gerarchie SDH/OTN ha consentito di erogare servizi applicativi complessi. Su tale infrastruttura, la posta elettronica (SMTP, POP 3, IMAP 4) garantisce lo scambio globale di messaggi, la cui sicurezza ed incensurabilità è assicurata a livello applicativo dai protocolli crittografici (SPF/DKIM/DMARC e PGP/GnuPG) e dai quadri normativi di validità legale (PEC).

@@ -205,12 +205,16 @@
   },
   "active": "4cf00140f7e40505",
   "lastOpenFiles": [
-    "Architettura reti e internet/Riassunto argomenti secondo esonero.md",
     "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
+    "Architettura reti e internet/Riassunto argomenti secondo esonero.md",
+    "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
+    "Architettura reti e internet/pull protocolli.pdf",
+    "Architettura reti e internet/Unconfirmed 949853.crdownload",
+    "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
+    "Architettura reti e internet/Unconfirmed 563345.crdownload",
     "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
     "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
     "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
-    "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
     "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
     "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
     "Basi di dati e sistemi informativi con laboratorio/cheetsheet.md",
@@ -237,11 +241,7 @@
     "Basi di dati e sistemi informativi con laboratorio/BDlezioneProgLogicaChap10.pdf",
     "Basi di dati e sistemi informativi con laboratorio/Unconfirmed 962672.crdownload",
     "Basi di dati e sistemi informativi con laboratorio/BCNF2026.pdf",
-    "Basi di dati e sistemi informativi con laboratorio/Unconfirmed 880789.crdownload",
-    "Intelligenza artificiale/esercitazioni/KerasMLP_complete.ipynb",
-    "Intelligenza artificiale/esercitazioni/Unconfirmed 967304.crdownload",
     "Intelligenza artificiale/Lezione 12-Reti neurali artificiali.md",
-    "Intelligenza artificiale/esercitazioni/KNN_frauds_completo.ipynb",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 13-Gruppi, funzioni d'aggregazione, GROUP BY e HAVING.md",
     "Architettura reti e internet/Domande primo esonero.md",
@@ -249,7 +249,6 @@
     "file:/home/david/node_modules/mcp-server-fetch/README.md",
     "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/README.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 18-.md",
-    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md"
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 18-.md"
   ]
 }
