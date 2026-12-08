@@ -4,21 +4,343 @@
     "type": "split",
     "children": [
       {
-        "id": "b7268a508ec87ef5",
+        "id": "04656b744358ff34",
         "type": "tabs",
         "children": [
           {
-            "id": "4cf00140f7e40505",
+            "id": "348886ef82ace625",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Architettura reti e internet/Riassunto argomenti secondo esonero.md",
+                "file": "Architettura reti e internet/protocolli/Lezione 1-Internetworking, il villaggio globale e la storia di Internet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Riassunto argomenti secondo esonero"
+              "title": "Lezione 1-Internetworking, il villaggio globale e la storia di Internet"
+            }
+          },
+          {
+            "id": "048e19b604839b03",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 2-Elementi dell'infrastruttura, governance e modello OSI.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 2-Elementi dell'infrastruttura, governance e modello OSI"
+            }
+          },
+          {
+            "id": "0780486684b9638e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 3-Standard, modello ISO OSI e mezzi trasmissivi.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 3-Standard, modello ISO OSI e mezzi trasmissivi"
+            }
+          },
+          {
+            "id": "ed5c3ea00427a188",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 4-Mezzi trasmissivi wireless, data link layer e topologie di rete.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 4-Mezzi trasmissivi wireless, data link layer e topologie di rete"
+            }
+          },
+          {
+            "id": "97fe7856e2128503",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP)"
+            }
+          },
+          {
+            "id": "90cd637b16e632f1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 6-UDP e TCP e routing.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 6-UDP e TCP e routing"
+            }
+          },
+          {
+            "id": "32b90b8c2c16ac23",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 7-Protocolli di routing.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 7-Protocolli di routing"
+            }
+          },
+          {
+            "id": "23b1b0a9134caa78",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 8-Telnet, SSH e FTP"
+            }
+          },
+          {
+            "id": "5cd32dc48c57f132",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 9-DNS"
+            }
+          },
+          {
+            "id": "cea685d63ba586ba",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 10-NIS e NFS"
+            }
+          },
+          {
+            "id": "b5a25d769434d983",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 11-SNMP e DHCP"
+            }
+          },
+          {
+            "id": "f2f64b7d50f0d707",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 12-IPv6"
+            }
+          },
+          {
+            "id": "54f12d640563f918",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 13-Posta elettronica"
+            }
+          },
+          {
+            "id": "fa5b6010bdbfebe5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 14-SMTP, POP3, IMAP e PGP"
+            }
+          },
+          {
+            "id": "5beefb0907069f14",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 1-Fondamenti di networking, teoria della comunicazione e standard.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 1-Fondamenti di networking, teoria della comunicazione e standard"
+            }
+          },
+          {
+            "id": "8e8a768e81698bd3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 2-Codifica dei dati, flussi trasmissivi e valutazione delle prestazioni.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 2-Codifica dei dati, flussi trasmissivi e valutazione delle prestazioni"
+            }
+          },
+          {
+            "id": "d6a419b3c6f22f57",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 3-Tipi di connessione e topologie di rete.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 3-Tipi di connessione e topologie di rete"
+            }
+          },
+          {
+            "id": "b2a50a7b288a2e32",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 4-Reti mesh, protocolli e segnali.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 4-Reti mesh, protocolli e segnali"
+            }
+          },
+          {
+            "id": "4e62ed2f147bd313",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 5-Serie di Fourier, filtri e modulazione.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 5-Serie di Fourier, filtri e modulazione"
+            }
+          },
+          {
+            "id": "14a6bcef9ee836f9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 6-PCM, campionamento e modulazioni digitali"
+            }
+          },
+          {
+            "id": "d214b4fca7114521",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 7-EVM, modulazioni digitali e limiti di trasmissione"
+            }
+          },
+          {
+            "id": "deac94fc7a569c0d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori"
+            }
+          },
+          {
+            "id": "4d2a48c904a4ceee",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 9-Multiplazione, modem e interfacce di collegamento"
+            }
+          },
+          {
+            "id": "6bdd00be79f60e58",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga"
             }
           }
         ]
@@ -83,7 +405,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 232.1796875
+    "width": 303.06640625,
+    "collapsed": true
   },
   "right": {
     "id": "046686d2950f5d8c",
@@ -203,28 +526,38 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "4cf00140f7e40505",
+  "active": "348886ef82ace625",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/progetto/proposta.md",
+    "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
+    "Architettura reti e internet/protocolli/Lezione 2-Elementi dell'infrastruttura, governance e modello OSI.md",
+    "Architettura reti e internet/protocolli/Lezione 1-Internetworking, il villaggio globale e la storia di Internet.md",
     "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
-    "Architettura reti e internet/Riassunto argomenti secondo esonero.md",
+    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
+    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
+    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
     "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
+    "Architettura reti e internet/reti/Lezione 5-Serie di Fourier, filtri e modulazione.md",
+    "Architettura reti e internet/reti/Lezione 4-Reti mesh, protocolli e segnali.md",
+    "Architettura reti e internet/reti/Lezione 3-Tipi di connessione e topologie di rete.md",
+    "Architettura reti e internet/reti/Lezione 2-Codifica dei dati, flussi trasmissivi e valutazione delle prestazioni.md",
+    "Architettura reti e internet/reti/Lezione 1-Fondamenti di networking, teoria della comunicazione e standard.md",
+    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
+    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
+    "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
+    "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
+    "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
+    "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
+    "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
+    "Architettura reti e internet/protocolli/Lezione 7-Protocolli di routing.md",
+    "Architettura reti e internet/protocolli/Lezione 6-UDP e TCP e routing.md",
+    "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
+    "Architettura reti e internet/protocolli/Lezione 4-Mezzi trasmissivi wireless, data link layer e topologie di rete.md",
+    "Architettura reti e internet/protocolli/Lezione 3-Standard, modello ISO OSI e mezzi trasmissivi.md",
     "Architettura reti e internet/pull protocolli.pdf",
     "Architettura reti e internet/Unconfirmed 949853.crdownload",
     "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
     "Architettura reti e internet/Unconfirmed 563345.crdownload",
-    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
-    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
-    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
-    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
-    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-    "Basi di dati e sistemi informativi con laboratorio/cheetsheet.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF.md",
-    "00 Indice Generale.md",
-    "chap10-slide-28.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/EserciziBDparte2_2026.pdf",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 186866.crdownload",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2",
@@ -240,15 +573,6 @@
     "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-05.png",
     "Basi di dati e sistemi informativi con laboratorio/BDlezioneProgLogicaChap10.pdf",
     "Basi di dati e sistemi informativi con laboratorio/Unconfirmed 962672.crdownload",
-    "Basi di dati e sistemi informativi con laboratorio/BCNF2026.pdf",
-    "Intelligenza artificiale/Lezione 12-Reti neurali artificiali.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 13-Gruppi, funzioni d'aggregazione, GROUP BY e HAVING.md",
-    "Architettura reti e internet/Domande primo esonero.md",
-    "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
-    "file:/home/david/node_modules/mcp-server-fetch/README.md",
-    "Programmazione web e mobile con laboratorio/esercizi/esercitazioni/MonsterArena/README.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 16-.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 18-.md"
+    "Basi di dati e sistemi informativi con laboratorio/BCNF2026.pdf"
   ]
 }
