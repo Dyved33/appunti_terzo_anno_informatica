@@ -4,7 +4,7 @@
     "type": "split",
     "children": [
       {
-        "id": "04656b744358ff34",
+        "id": "38fd64ef646b5e98",
         "type": "tabs",
         "children": [
           {
@@ -167,8 +167,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 303.06640625,
-    "collapsed": true
+    "width": 303.06640625
   },
   "right": {
     "id": "046686d2950f5d8c",
@@ -321,20 +320,6 @@
     "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
     "Architettura reti e internet/Unconfirmed 563345.crdownload",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/EserciziBDparte2_2026.pdf",
-    "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 186866.crdownload",
-    "Basi di dati e sistemi informativi con laboratorio/esonero 2",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-14.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-13.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-12.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-11.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-10.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-09.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-08.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-07.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-06.png",
-    "Basi di dati e sistemi informativi con laboratorio/images/bcnf-slide-05.png",
-    "Basi di dati e sistemi informativi con laboratorio/BDlezioneProgLogicaChap10.pdf",
-    "Basi di dati e sistemi informativi con laboratorio/Unconfirmed 962672.crdownload",
-    "Basi di dati e sistemi informativi con laboratorio/BCNF2026.pdf"
+    "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 186866.crdownload"
   ]
 }
