@@ -4,7 +4,7 @@
     "type": "split",
     "children": [
       {
-        "id": "38fd64ef646b5e98",
+        "id": "04656b744358ff34",
         "type": "tabs",
         "children": [
           {
@@ -167,7 +167,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 303.06640625
+    "width": 303.06640625,
+    "collapsed": true
   },
   "right": {
     "id": "046686d2950f5d8c",
@@ -289,11 +290,25 @@
   },
   "active": "23b1b0a9134caa78",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
+    "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
+    "Intelligenza artificiale/images/lezione13_p14.png",
+    "Intelligenza artificiale/images/lezione13_p13.png",
+    "Intelligenza artificiale/images/lezione13_p12.png",
+    "Intelligenza artificiale/images/lezione13_p11.png",
+    "Intelligenza artificiale/images/lezione13_p10.png",
+    "Intelligenza artificiale/images/lezione13_p09.png",
+    "Intelligenza artificiale/images/lezione13_p08.png",
+    "Intelligenza artificiale/images/lezione13_p07.png",
+    "Intelligenza artificiale/images/lezione13_p06.png",
+    "Intelligenza artificiale/images/lezione13_p05.png",
+    "Intelligenza artificiale/Mathematical_Neural_Network_Foundations_1.pdf",
+    "Intelligenza artificiale/Lezione 13-Deep learning e CNN.md",
+    "Intelligenza artificiale/CNN_Mechanics.pdf",
     "Architettura reti e internet/protocolli/Lezione 7-Protocolli di routing.md",
     "Architettura reti e internet/protocolli/Lezione 6-UDP e TCP e routing.md",
     "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
     "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
-    "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
     "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
     "Architettura reti e internet/protocolli/Lezione 4-Mezzi trasmissivi wireless, data link layer e topologie di rete.md",
     "Architettura reti e internet/protocolli/Lezione 3-Standard, modello ISO OSI e mezzi trasmissivi.md",
@@ -313,13 +328,13 @@
     "Architettura reti e internet/reti/Lezione 1-Fondamenti di networking, teoria della comunicazione e standard.md",
     "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
     "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-    "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
-    "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
     "Architettura reti e internet/pull protocolli.pdf",
     "Architettura reti e internet/Unconfirmed 949853.crdownload",
     "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
     "Architettura reti e internet/Unconfirmed 563345.crdownload",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/EserciziBDparte2_2026.pdf",
-    "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 186866.crdownload"
+    "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 186866.crdownload",
+    "Basi di dati e sistemi informativi con laboratorio/esonero 2",
+    "Basi di dati e sistemi informativi con laboratorio/BDlezioneProgLogicaChap10.pdf"
   ]
 }

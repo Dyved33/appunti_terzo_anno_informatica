@@ -2,7 +2,7 @@
 
 ## Descrizione
 
-Il progetto consiste nella realizzazione di una piattaforma web dedicata alla **compravendita di PC completi** (desktop e portatili), **componenti hardware** e **periferiche**, nuovi, ricondizionati o usati. L'applicativo unisce un piccolo e-commerce (catalogo, scheda prodotto, carrello, checkout simulato e storico ordini) a un marketplace tra utenti.
+Il progetto consiste nella realizzazione di una piattaforma web dedicata alla **compravendita di PC**, **componenti hardware** e **periferiche**, nuovi, ricondizionati o usati. L'applicativo unisce un piccolo e-commerce (catalogo, scheda prodotto, carrello, checkout simulato e storico ordini) a un marketplace tra utenti.
 
 Gli utenti possono interagire con la piattaforma in due modi:
 
@@ -21,13 +21,13 @@ Il sito sarà composto da 7 pagine HTML, tutte collegate allo stesso foglio di s
    Contiene una breve introduzione al sito, la barra di ricerca testuale e i filtri per categoria hardware (*PC Desktop*, *Portatili*, *CPU*, *GPU*, *RAM & Storage*, *Periferiche*), condizione (*Nuovo*, *Ricondizionato*, *Usato*), fascia di prezzo e ordinamento. I risultati sono mostrati in una griglia di schede con immagine, titolo, nome utente del venditore, categoria, condizione, prezzo, disponibilità e link al dettaglio (`prodotto.html?id=...`). Nella parte inferiore è presente un grafico realizzato con **Google Charts** che mostra la distribuzione degli articoli o i prezzi medi per categoria, con listener su `resize` per adattarsi allo schermo.
 
 2. **Dettaglio prodotto (`prodotto.html`)**
-   Legge l'ID numerico dell'articolo dall'URL (`?id=...` tramite `URLSearchParams`), carica i dati dal server e mostra immagine, descrizione completa, nome utente del venditore e una tabella HTML5 con le caratteristiche principali (categoria, condizione, disponibilità, prezzo). Include il selettore quantità e il pulsante per aggiungere l'articolo al carrello (nascosto o disabilitato se la scorta è esaurita o se l'utente loggato è il venditore stesso). Se l'ID non è valido o l'articolo non esiste, mostra un messaggio di errore chiaro.
+   Legge l'ID numerico dell'articolo dall'URL,  carica i dati dal server e mostra immagine, descrizione completa, nome utente del venditore e una tabella con le caratteristiche principali (categoria, condizione, disponibilità, prezzo). Include il selettore quantità e il pulsante per aggiungere l'articolo al carrello (nascosto o disabilitato se la scorta è esaurita o se l'utente loggato è il venditore stesso). Se l'ID non è valido o l'articolo non esiste, mostra un messaggio di errore chiaro.
 
 3. **Carrello (`carrello.html`)**
-   Mostra gli articoli selezionati dall'utente con immagine, nome utente del venditore, prezzo unitario, controlli per incrementare, decrementare o rimuovere le singole righe, subtotale per riga e totale complessivo aggiornato in tempo reale. Include il pulsante per passare al checkout.
+   Mostra gli articoli selezionati dall'utente con immagine, nome utente del venditore, prezzo unitario, controlli per incrementare, decrementare o rimuovere le singole righe, totale complessivo aggiornato in tempo reale. Include il pulsante per passare al checkout.
 
 4. **Vendi un articolo (`private/pubblica.html`)**
-   Pagina protetta da autenticazione (accessibile agli utenti loggati) dedicata all'inserimento di un nuovo articolo in vendita. Il form usa i controlli e la validazione HTML5 (`required`, `min`, `maxlength`) per raccogliere titolo, categoria, condizione, prezzo, quantità disponibile, descrizione e immagine (selezionabile da preset per categoria o URL con immagine locale di fallback).
+   Pagina protetta da autenticazione dedicata all'inserimento di un nuovo articolo in vendita. Il form usa i controlli e la validazione HTML5 (`required`, `min`, `maxlength`) per raccogliere titolo, categoria, condizione, prezzo, quantità disponibile, descrizione e immagine (selezionabile da preset per categoria o URL con immagine locale di fallback).
 
 5. **Checkout (`private/checkout.html`)**
    Pagina protetta da autenticazione con il riepilogo degli articoli nel carrello affiancato al form di spedizione (nome e cognome, indirizzo, città, CAP con validazione tramite `pattern`, eventuali note). L'invio registra l'ordine su MySQL e svuota il carrello.
@@ -43,16 +43,16 @@ Il sito sarà composto da 7 pagine HTML, tutte collegate allo stesso foglio di s
 
 ## Funzionalità e interazioni
 
-- **Architettura semplice senza classi o framework**: il frontend usa funzioni JavaScript semplici per manipolazione del DOM, gestione eventi e chiamate `fetch` (`async`/`await`) verso API REST JSON; il backend usa Express con route dirette e middleware standard.
-- **Gestione degli ID**: ogni risorsa usa un ID intero auto-incrementale di MySQL (`INT AUTO_INCREMENT PRIMARY KEY`). Nel catalogo il link passa `?id=<numero>`, `prodotto.html` lo legge con `URLSearchParams` e interroga `GET /api/prodotti/:id`. Il server verifica che l'ID sia un intero positivo (altrimenti `400`) e che l'articolo esista (altrimenti `404`).
+- **Architettura semplice**: il frontend usa funzioni JavaScript semplici per manipolazione del DOM, gestione eventi e chiamate `fetch` (`async`/`await`) verso API REST JSON; il backend usa Express con route dirette e middleware standard.
+- **Gestione degli ID**: ogni risorsa usa un ID intero auto-incrementale di MySQL (`INT AUTO_INCREMENT PRIMARY KEY`). Nel catalogo il link passa `?id=<numero>`, `prodotto.html` lo legge con un metodo apposito e interroga `GET /api/prodotti/:id`. Il server verifica che l'ID sia un intero positivo (altrimenti `400`) e che l'articolo esista (altrimenti `404`).
 - **Carrello lato client**: aggiunta, modifica quantità e rimozione aggiornano il DOM senza ricaricare la pagina; il carrello è salvato in `localStorage` come array di oggetti `{ id, titolo, prezzo, immagine, venditore, quantita }`. Al checkout il server ignora i prezzi inviati dal client e legge prezzi e scorte reali dal database.
 - **Filtraggio con Web Worker**: per mantenere fluida l'interfaccia durante ricerche e ordinamenti, i prodotti scaricati vengono filtrati e ordinati in background da un **Web Worker** dedicato (`worker.js`), che restituisce al main thread la lista già elaborata.
 - **Google Charts**: grafici integrati nella home (distribuzione per categoria) e nell'area admin (andamento vendite), con listener su `window.resize` per ridisegnare il grafico al cambio di dimensione della finestra.
 - **Sicurezza secondo quanto visto a lezione**:
-  - **Autenticazione con JWT e cookie `HttpOnly`**: login e registrazione gestiscono la password come hash (modulo nativo `crypto` di Node.js); a login riuscito il server firma un JWT (`HS256`, `expiresIn: "1h"`) con `id`, `nome_utente` e `ruolo`, salvandolo in un cookie `HttpOnly` (`SameSite=Strict`) letto con `cookie-parser` (in locale su HTTP puro non viene impostato `secure: true`).
-  - **Protezione delle cartelle riservate**: le pagine riservate sono separate in `/private` e `/admin` e protette prima di `express.static` tramite middleware `authenticateToken` (redirect se token assente o non valido) e `requireAdmin` (`req.user.ruolo === 'admin'`).
-  - **Query parametrizzate e transazioni SQL**: tutte le query usano `pool.promise().execute(..., [...])` con placeholder `?` per prevenire SQL injection. Il checkout usa una transazione (`beginTransaction`, `commit`, `rollback`) per verificare che gli articoli esistano ancora e abbiano scorta sufficiente, impedire l'acquisto di articoli propri (`venditore_id !== req.user.id`), scalare la disponibilità e salvare ordine e righe d'ordine. Se un articolo nel carrello è stato eliminato o esaurito prima dell'invio, la transazione fa `rollback` e segnala all'utente di aggiornare il carrello.
-  - **Controllo dei permessi e prevenzione XSS**: nelle API un utente può rimuovere solo i propri articoli (`WHERE id = ? AND venditore_id = ?`), mentre l'admin può rimuovere qualunque articolo. Nel frontend i testi inseriti dagli utenti (titolo, descrizione, nome utente del venditore) sono inseriti nel DOM con `textContent` per evitare XSS.
+  - **Autenticazione con JWT e cookie `HttpOnly`**: login e registrazione gestiscono la password come hash (modulo nativo `crypto` di Node.js); a login riuscito il server firma un JWT (`HS256`, `expiresIn: "1h"`) con `id`, `nome_utente` e `ruolo`, salvandolo in un cookie `HttpOnly`  letto con `cookie-parser`.
+  - **Protezione delle cartelle riservate**: le pagine riservate sono separate in `/private` e `/admin` e protette prima di `express.static` tramite middleware `authenticateToken` e `requireAdmin`  (per controllare il ruolo dell'utente e per reindirizzarlo).
+  - **Query parametrizzate e transazioni SQL**: tutte le query usano pool con placeholder nelle query per prevenire SQL injection. Il checkout usa una transazione per verificare che gli articoli esistano ancora e abbiano scorta sufficiente, impedire l'acquisto di articoli propri, scalare la disponibilità e salvare ordine e righe d'ordine. Se un articolo nel carrello è stato eliminato o esaurito prima dell'invio, la transazione fa `rollback` e segnala all'utente di aggiornare il carrello.
+  - **Controllo dei permessi e prevenzione XSS**: nelle API un utente può rimuovere solo i propri articoli, mentre l'admin può rimuovere qualunque articolo. Nel frontend i testi inseriti dagli utenti (titolo, descrizione, nome utente del venditore) sono inseriti nel DOM con `textContent` per evitare XSS.
 - **Middleware e gestione errori**: il server configura `express.static` per i file pubblici, `express.json()` per i body JSON, middleware di logging delle richieste e gestione delle rotte 404.
 
 ## Dati nel database
@@ -64,7 +64,7 @@ Il database MySQL userà `mysql2` con un pool di connessioni e sarà composto da
 - **`ordini`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `acquirente_id` (FK -> `utenti.id`), `data_ordine`, `totale`, `indirizzo`, `citta`, `cap`.
 - **`righe_ordine`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `ordine_id` (FK -> `ordini.id`), `prodotto_id` (`INT NULL`, FK -> `prodotti.id` con `ON DELETE SET NULL`), `venditore_id` (`INT NULL`, FK -> `utenti.id` con `ON DELETE SET NULL`), `titolo_prodotto`, `quantita`, `prezzo_unitario` (salvano i dati dell'articolo al momento dell'acquisto).
 
-Il catalogo pubblico mostra gli articoli con `scorta > 0`. La cancellazione da parte del venditore o dell'admin esegue un `DELETE FROM prodotti WHERE id = ?` reale, eliminando la riga dal database: grazie a `ON DELETE SET NULL` e ai dati salvati in `righe_ordine` (`titolo_prodotto`, `prezzo_unitario`, `venditore_id`), MySQL imposta automaticamente `prodotto_id = NULL` senza errori di chiave esterna e lo storico di ordini e vendite resta intatto. Nelle query pubbliche viene sempre selezionato solo `utenti.nome_utente` come venditore, senza esporre email o altri dati personali.
+Il catalogo pubblico mostra gli articoli con `scorta > 0`. La cancellazione da parte del venditore o dell'admin esegue un `DELETE FROM prodotti WHERE id = ?` reale, eliminando la riga dal database: grazie a `ON DELETE SET NULL` e ai dati salvati in `righe_ordine` (`titolo_prodotto`, `prezzo_unitario`, `venditore_id`), MySQL imposta automaticamente `prodotto_id = NULL` senza errori di chiave esterna e lo storico di ordini e vendite resta intatto. Nelle query pubbliche non vengono mai esposte email o altri dati personali.
 
 ## Stile e layout
 
@@ -76,10 +76,10 @@ Per dare al sito un aspetto ordinato e adatto a un negozio di informatica userò
 - **Colore primario** (header, link attivi, pulsanti principali): blu tech (`#1D4ED8`)
 - **Colore d'accento** (badge disponibilità, avvisi, conferme): ambra (`#D97706`) e verde (`#15803D`)
 
-Come tipografia userò il font **Inter** per titoli e testi e un font monospace (`JetBrains Mono, monospace`) per prezzi, codici ordine e specifiche tecniche. Le icone di navigazione e interfaccia (carrello, ricerca, utente, menu mobile) useranno Material Icons o Font Awesome.
+Come tipografia userò il font **Inter** per titoli e testi e un font monospace (come  `JetBrains Mono, monospace`) per prezzi, codici ordine e specifiche tecniche. Le icone di navigazione e interfaccia (carrello, ricerca, utente, menu mobile) useranno Material Icons o Font Awesome.
 
 Per i layout userò soluzioni diverse in base al contenuto:
-- **Catalogo (`index.html`)**: CSS Grid responsive (3 colonne su desktop, 2 su tablet, 1 su mobile).
+- **Catalogo (`index.html`)**: CSS Grid responsive (3 colonne su desktop, 1 su mobile).
 - **Dettaglio (`prodotto.html`) e Checkout (`private/checkout.html`)**: Flexbox a due colonne su desktop (immagine/tabella o riepilogo affiancati ad azioni/form), impilate su mobile.
 - **Carrello (`carrello.html`) e Aree riservate (`account.html`, `admin/admin.html`)**: tabelle responsive e liste strutturate.
 - **Navigazione**: barra orizzontale su desktop, menu a comparsa tramite pulsante hamburger su schermi stretti.
