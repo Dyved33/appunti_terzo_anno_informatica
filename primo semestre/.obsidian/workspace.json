@@ -4,53 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "04656b744358ff34",
+        "id": "20ed96aa8e77e115",
         "type": "tabs",
         "children": [
           {
-            "id": "23b1b0a9134caa78",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 8-Telnet, SSH e FTP"
-            }
-          },
-          {
-            "id": "5cd32dc48c57f132",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 9-DNS"
-            }
-          },
-          {
-            "id": "cea685d63ba586ba",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 10-NIS e NFS"
-            }
-          },
-          {
-            "id": "b5a25d769434d983",
+            "id": "4b396545027aaa65",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -61,48 +19,6 @@
               },
               "icon": "lucide-file",
               "title": "Lezione 11-SNMP e DHCP"
-            }
-          },
-          {
-            "id": "f2f64b7d50f0d707",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 12-IPv6"
-            }
-          },
-          {
-            "id": "54f12d640563f918",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 13-Posta elettronica"
-            }
-          },
-          {
-            "id": "fa5b6010bdbfebe5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 14-SMTP, POP3, IMAP e PGP"
             }
           }
         ]
@@ -167,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 303.06640625,
-    "collapsed": true
+    "width": 499.5
   },
   "right": {
     "id": "046686d2950f5d8c",
@@ -288,53 +203,52 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "23b1b0a9134caa78",
+  "active": "4b396545027aaa65",
   "lastOpenFiles": [
-    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
-    "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
-    "Intelligenza artificiale/images/lezione13_p14.png",
-    "Intelligenza artificiale/images/lezione13_p13.png",
-    "Intelligenza artificiale/images/lezione13_p12.png",
-    "Intelligenza artificiale/images/lezione13_p11.png",
-    "Intelligenza artificiale/images/lezione13_p10.png",
-    "Intelligenza artificiale/images/lezione13_p09.png",
-    "Intelligenza artificiale/images/lezione13_p08.png",
-    "Intelligenza artificiale/images/lezione13_p07.png",
-    "Intelligenza artificiale/images/lezione13_p06.png",
-    "Intelligenza artificiale/images/lezione13_p05.png",
-    "Intelligenza artificiale/Mathematical_Neural_Network_Foundations_1.pdf",
+    "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
+    "Architettura reti e internet/protocolli/Lezione 16-Sicurezza di Rete.md",
+    "Architettura reti e internet/protocolli/Lezione 15-World Wide Web, HTTP, Secure Web e NTP.md",
     "Intelligenza artificiale/Lezione 13-Deep learning e CNN.md",
+    "Intelligenza artificiale/esercitazioni/CNN_complete.ipynb",
+    "Intelligenza artificiale/esercitazioni/Unconfirmed 342434.crdownload",
+    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
+    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
+    "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
+    "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
+    "Architettura reti e internet/protocolli/images/s_slide-21.png",
+    "Architettura reti e internet/protocolli/images/s_slide-03.png",
+    "Architettura reti e internet/protocolli/images/w_slide-76.png",
+    "Architettura reti e internet/protocolli/images/w_slide-71.png",
+    "Architettura reti e internet/protocolli/images/w_slide-34.png",
+    "Architettura reti e internet/protocolli/images/w_slide-32.png",
+    "Architettura reti e internet/protocolli/images/w_slide-26.png",
+    "Architettura reti e internet/protocolli/images/w_slide-23.png",
+    "Architettura reti e internet/protocolli/images/w_slide-10.png",
+    "Architettura reti e internet/protocolli/sicurezza.pdf",
+    "Architettura reti e internet/protocolli/Unconfirmed 469486.crdownload",
+    "Architettura reti e internet/protocolli/web.pdf",
+    "Architettura reti e internet/protocolli/Unconfirmed 802673.crdownload",
+    "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
+    "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
+    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
+    "Intelligenza artificiale/images/lezione13_p14.png",
+    "Intelligenza artificiale/Mathematical_Neural_Network_Foundations_1.pdf",
     "Intelligenza artificiale/CNN_Mechanics.pdf",
     "Architettura reti e internet/protocolli/Lezione 7-Protocolli di routing.md",
     "Architettura reti e internet/protocolli/Lezione 6-UDP e TCP e routing.md",
-    "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
-    "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
     "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
     "Architettura reti e internet/protocolli/Lezione 4-Mezzi trasmissivi wireless, data link layer e topologie di rete.md",
     "Architettura reti e internet/protocolli/Lezione 3-Standard, modello ISO OSI e mezzi trasmissivi.md",
     "Architettura reti e internet/protocolli/Lezione 2-Elementi dell'infrastruttura, governance e modello OSI.md",
     "Architettura reti e internet/protocolli/Lezione 1-Internetworking, il villaggio globale e la storia di Internet.md",
     "Programmazione web e mobile con laboratorio/progetto/proposta.md",
-    "Programmazione web e mobile con laboratorio/Istruzioni progetto esame.md",
-    "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
-    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
-    "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
-    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
-    "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
-    "Architettura reti e internet/reti/Lezione 5-Serie di Fourier, filtri e modulazione.md",
-    "Architettura reti e internet/reti/Lezione 4-Reti mesh, protocolli e segnali.md",
-    "Architettura reti e internet/reti/Lezione 3-Tipi di connessione e topologie di rete.md",
-    "Architettura reti e internet/reti/Lezione 2-Codifica dei dati, flussi trasmissivi e valutazione delle prestazioni.md",
-    "Architettura reti e internet/reti/Lezione 1-Fondamenti di networking, teoria della comunicazione e standard.md",
-    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
-    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
     "Architettura reti e internet/pull protocolli.pdf",
-    "Architettura reti e internet/Unconfirmed 949853.crdownload",
-    "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
-    "Architettura reti e internet/Unconfirmed 563345.crdownload",
-    "Basi di dati e sistemi informativi con laboratorio/esonero 2/EserciziBDparte2_2026.pdf",
-    "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 186866.crdownload",
-    "Basi di dati e sistemi informativi con laboratorio/esonero 2",
-    "Basi di dati e sistemi informativi con laboratorio/BDlezioneProgLogicaChap10.pdf"
+    "Architettura reti e internet/Unconfirmed 949853.crdownload"
   ]
 }

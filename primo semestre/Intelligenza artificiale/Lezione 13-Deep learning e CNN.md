@@ -232,17 +232,14 @@ Il deep learning è l'applicazione dell'algebra lineare, del calcolo e della teo
 > [!info] In altre parole:
 > Una rete neurale è una funzione composita parametrizzata; addestrarla significa trovare i parametri che minimizzano una funzione di perdita, propagando l'errore all'indietro con la regola della catena e regolarizzando per non memorizzare i dati di addestramento.
 
---- 
 
 ## Reti neurali convoluzionali (CNN)
 
-Le reti neurali convoluzionali (*Convolutional Neural Networks*, CNN) sono architetture di deep learning progettate per dati con una struttura spaziale, in particolare le immagini. A differenza di una rete fully connected, che tratta ogni pixel come un input indipendente, una CNN sfrutta la vicinanza spaziale dei pixel attraverso connessioni locali, condivisione dei pesi e campionamento gerarchico. Questa sezione riprende il materiale del docente (`CNN_Mechanics.pdf`) e spiega l'architettura, gli operatori e le varianti avanzate.
+Le reti neurali convoluzionali (*Convolutional Neural Networks*, CNN) sono architetture di deep learning progettate per dati con una struttura spaziale, in particolare immagini rappresentate come tensori $\mathbf{X} \in \mathbb{R}^{H \times W \times C}$ (altezza, larghezza e canali). A differenza di una rete fully connected, che tratta ogni pixel come un input indipendente, una CNN sfrutta la vicinanza spaziale dei pixel attraverso connessioni locali, condivisione dei pesi e campionamento gerarchico.
 
 ### Ispirazione biologica: la corteccia visiva
 
-Le CNN nascono dall'osservazione della visione biologica. Nel 1962 Hubel e Wiesel scoprirono che le cellule della corteccia visiva mammifera rispondono a stimoli localizzati (*campi recettivi*): le *cellule semplici* (nella corteccia V1) rilevano bordi e linee con orientamenti specifici, le *cellule complesse* rilevano incroci, movimento e schemi più astratti con invarianza spaziale. Le CNN emulano questo principio: i primi strati rilevano caratteristiche locali semplici, gli strati più profondi le compongono in concetti globali (oggetti, scene) interamente attraverso ottimizzazione guidata dai dati, senza progettare a mano i rilevatori di caratteristiche.
-
-*Obiettivo della CNN:* sostituire i rilevatori progettati manualmente della computer vision tradizionale con un sistema capace di rilevare pattern locali (bordi, texture) e comporli in contesto globale (oggetti, volti) tramite apprendimento automatico.
+Le CNN nascono dall'osservazione della visione biologica. Nel 1962 Hubel e Wiesel scoprirono che le cellule della corteccia visiva mammifera rispondono a stimoli localizzati (*campi recettivi*): le *cellule semplici* (nella corteccia V1) rilevano bordi e linee con orientamenti specifici, le *cellule complesse* rilevano incroci, movimento e schemi più astratti con invarianza spaziale. Le CNN emulano questo principio per sostituire i rilevatori progettati manualmente della computer vision tradizionale: i primi strati rilevano caratteristiche locali semplici (bordi, texture), mentre gli strati più profondi le compongono in concetti globali (oggetti, volti, scene) interamente attraverso ottimizzazione guidata dai dati.
 
 > [!example]
 > ![[lezione13_cnn_p02.png|500]]
@@ -251,9 +248,10 @@ Le CNN nascono dall'osservazione della visione biologica. Nel 1962 Hubel e Wiese
 
 ### Anatomia di una CNN standard
 
-Un'architettura tipica alterna strati convoluzionali e di pooling, seguiti da appiattimento e strati fully connected:
+Un'architettura tipica alterna strati convoluzionali, funzioni di attivazione e strati di pooling, seguiti da appiattimento e strati fully connected:
 
 - **Convolutional layer (strato convoluzionale):** estrattore di caratteristiche. Un filtro imparato (kernel) scorre sull'input calcolando somme pesate su vicinanze locali, producendo delle *feature map*.
+- **Activation function (funzione di attivazione):** introduce non-linearità applicando tipicamente $\text{ReLU}(x) = \max(0, x)$ alle *feature map* prima del pooling.
 - **Pooling layer (strato di pooling):** compressore spaziale. Esegue il *downsampling* dei dati per ridurre il carico computazionale e introdurre una certa invarianza alla traslazione grossolana.
 - **Flattening:** appiattisce le feature map spaziali finali in un vettore 1D.
 - **Fully connected layer:** prende le caratteristiche profonde e le riassume in una distribuzione di probabilità sulle classi (es. output Softmax su 10 classi).
@@ -446,7 +444,7 @@ Ogni unità calcola una somma pesata degli output delle unità precedenti e appl
 
 Durante l'apprendimento supervisato si confronta l'uscita prevista $\hat y$ con il valore corretto $y$ tramite una funzione di perdita, e il gradiente indica come modificare i pesi per ridurre l'errore. La propagazione dell'errore all'indietro attraverso i collegamenti è la *backpropagation*. Nel caso delle reti convoluzionali, la *condivisione dei pesi* (lo stesso kernel riutilizzato su tutta l'immagine) è ciò che rende l'architettura efficiente e capace di generalizzare bene, poiché codifica l'assunto che lo stesso estrattore di caratteristiche sia utile in posizioni diverse dell'input.
 
-Le reti convoluzionali sono particolarmente adatte all'elaborazione di immagini e altre attività dove i dati adiacenti sono correlati. Hanno avuto il loro maggiore impatto con la vittoria di AlexNet (architettura a undici strati convoluzionali con max-pooling e strati fully connected) alla competizione ImageNet nel 2012, seguita da evoluzioni che hanno portato le reti convoluzionali a superare le prestazioni umane su alcune attività visive.
+Le reti convoluzionali sono particolarmente adatte all'elaborazione di immagini e altre attività dove i dati adiacenti sono correlati. Hanno avuto il loro maggiore impatto con la vittoria di AlexNet (architettura con cinque strati convoluzionali e tre strati fully connected, intervallati da max-pooling (undici strati contando anche i pooling)) alla competizione ImageNet nel 2012, seguita da evoluzioni che hanno portato le reti convoluzionali a superare le prestazioni umane su alcune attività visive.
 
 > [!info] In altre parole:
 > Una CNN è una rete neurale profonda che, invece di trattare l'immagine come un vettore piatto di pixel indipendenti, scorre filtri locali sull'immagine sfruttando la struttura spaziale: rileva bordi nei primi strati, texture e parti negli strati intermedi, e oggetti interi negli strati profondi, il tutto imparato automaticamente dai dati.
