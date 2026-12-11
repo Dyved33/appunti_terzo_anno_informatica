@@ -15,27 +15,21 @@ Non vengono gestiti pagamenti reali né spedizioni effettive: il checkout si lim
 
 ## Pagine e contenuti
 
-Il sito sarà composto da 7 pagine HTML, tutte collegate allo stesso foglio di stile (`/style.css`, usato con percorso assoluto dalla root così da funzionare anche nelle sottocartelle riservate) e strutturate con i tag semantici `<header>` (logo e menu di navigazione responsive), `<main>` e `<footer>`. Le pagine riservate sono separate da quelle pubbliche e protette lato server in base a login e ruolo.
+Il sito sarà composto da 5 pagine HTML, tutte collegate allo stesso foglio di stile (`/style.css`, usato con percorso assoluto dalla root) e strutturate con i tag semantici `<header>` (logo e menu di navigazione responsive), `<main>` e `<footer>`. Le pagine e le API riservate sono protette lato server in base a login e ruolo; `account.html` resta accessibile senza login e mostra le funzioni disponibili in base allo stato dell'utente.
 
 1. **Home e catalogo (`index.html`)**
-   Contiene una breve introduzione al sito, la barra di ricerca testuale e i filtri per categoria hardware (*PC Desktop*, *Portatili*, *CPU*, *GPU*, *RAM & Storage*, *Periferiche*), condizione (*Nuovo*, *Ricondizionato*, *Usato*), fascia di prezzo e ordinamento. I risultati sono mostrati in una griglia di schede con immagine, titolo, nome utente del venditore, categoria, condizione, prezzo, disponibilità e link al dettaglio (`prodotto.html?id=...`). Nella parte inferiore è presente un grafico realizzato con **Google Charts** che mostra la distribuzione degli articoli o i prezzi medi per categoria, con listener su `resize` per adattarsi allo schermo.
+   Contiene una breve introduzione al sito, la barra di ricerca testuale e i filtri per categoria hardware (*PC Desktop*, *Portatili*, *CPU*, *GPU*, *RAM & Storage*, *Periferiche*), condizione (*Nuovo*, *Ricondizionato*, *Usato*), fascia di prezzo e ordinamento. I risultati sono mostrati in una griglia di schede con immagine, titolo, nome utente del venditore, categoria, condizione, prezzo, disponibilità e link al dettaglio (`product.html?id=...`). Nella parte inferiore è presente un grafico realizzato con **Google Charts** che mostra il numero di articoli per categoria, con listener su `resize` per adattarsi allo schermo.
 
-2. **Dettaglio prodotto (`prodotto.html`)**
-   Legge l'ID numerico dell'articolo dall'URL,  carica i dati dal server e mostra immagine, descrizione completa, nome utente del venditore e una tabella con le caratteristiche principali (categoria, condizione, disponibilità, prezzo). Include il selettore quantità e il pulsante per aggiungere l'articolo al carrello (nascosto o disabilitato se la scorta è esaurita o se l'utente loggato è il venditore stesso). Se l'ID non è valido o l'articolo non esiste, mostra un messaggio di errore chiaro.
+2. **Dettaglio prodotto (`product.html`)**
+   Legge l'ID numerico dell'articolo dall'URL, carica i dati dal server e mostra immagine, descrizione completa, nome utente del venditore e una tabella con le caratteristiche principali (categoria, condizione, disponibilità, prezzo). Include il selettore quantità e il pulsante per aggiungere l'articolo al carrello (nascosto o disabilitato se la scorta è esaurita o se l'utente loggato è il venditore stesso). Se l'ID non è valido o l'articolo non esiste, mostra un messaggio di errore chiaro.
 
-3. **Carrello (`carrello.html`)**
-   Mostra gli articoli selezionati dall'utente con immagine, nome utente del venditore, prezzo unitario, controlli per incrementare, decrementare o rimuovere le singole righe, totale complessivo aggiornato in tempo reale. Include il pulsante per passare al checkout.
+3. **Carrello e checkout (`cart.html`)**
+   La pagina mostra gli articoli selezionati con immagine, nome utente del venditore, prezzo unitario e controlli per modificare quantità o rimuovere righe. Aggiorna il totale in tempo reale. Per confermare l'ordine l'utente deve autenticarsi; poi inserisce i dati di spedizione nella stessa pagina e vede un riepilogo dell'esito.
 
-4. **Vendi un articolo (`private/pubblica.html`)**
-   Pagina protetta da autenticazione dedicata all'inserimento di un nuovo articolo in vendita. Il form usa i controlli e la validazione HTML5 (`required`, `min`, `maxlength`) per raccogliere titolo, categoria, condizione, prezzo, quantità disponibile, descrizione e immagine (selezionabile da preset per categoria o URL con immagine locale di fallback).
+4. **Area personale (`account.html`)**
+   Se l'utente non è autenticato mostra i form di **Login** e **Registrazione** (la registrazione crea sempre account con ruolo standard `utente`). Dopo l'accesso mostra il profilo essenziale, il pulsante di logout, lo **storico degli ordini effettuati** (data, totale e dettaglio articoli), l'elenco dei **propri articoli in vendita** (con possibilità di rimuoverli), il riepilogo degli **articoli venduti** e il form per pubblicare un nuovo articolo. Il form usa la validazione HTML5 (`required`, `min`, `maxlength`) per raccogliere titolo, categoria, condizione, prezzo, quantità disponibile, descrizione e immagine (selezionabile da preset per categoria o URL con immagine locale di fallback).
 
-5. **Checkout (`private/checkout.html`)**
-   Pagina protetta da autenticazione con il riepilogo degli articoli nel carrello affiancato al form di spedizione (nome e cognome, indirizzo, città, CAP con validazione tramite `pattern`, eventuali note). L'invio registra l'ordine su MySQL e svuota il carrello.
-
-6. **Area personale — Utente standard (`account.html`)**
-   Se l'utente non è autenticato mostra i form di **Login** e **Registrazione** (la registrazione crea sempre account con ruolo standard `utente`). Dopo l'accesso mostra il profilo essenziale, il pulsante di logout, lo **storico degli ordini effettuati** (data, totale e dettaglio articoli), l'elenco dei **propri articoli in vendita** (con possibilità di rimuoverli) e il riepilogo degli **articoli venduti** ad altri utenti.
-
-7. **Area riservata — Amministratore (`admin/admin.html`)**
+5. **Area riservata — Amministratore (`admin/index.html`)**
    Pagina accessibile esclusivamente agli utenti autenticati con ruolo `admin` (il link nel menu compare solo per questo ruolo e il server blocca ogni richiesta non autorizzata). Offre funzionalità aggiuntive rispetto all'area utente standard:
    - **Moderazione del catalogo**: elenco completo di tutti gli articoli presenti nel catalogo con relativo nome utente del venditore e pulsante per **rimuovere qualsiasi articolo**.
    - **Elenco ordini**: riepilogo di tutti gli ordini registrati sulla piattaforma (acquirente, data, totale e articoli).
@@ -44,13 +38,13 @@ Il sito sarà composto da 7 pagine HTML, tutte collegate allo stesso foglio di s
 ## Funzionalità e interazioni
 
 - **Architettura semplice**: il frontend usa funzioni JavaScript semplici per manipolazione del DOM, gestione eventi e chiamate `fetch` (`async`/`await`) verso API REST JSON; il backend usa Express con route dirette e middleware standard.
-- **Gestione degli ID**: ogni risorsa usa un ID intero auto-incrementale di MySQL (`INT AUTO_INCREMENT PRIMARY KEY`). Nel catalogo il link passa `?id=<numero>`, `prodotto.html` lo legge con un metodo apposito e interroga `GET /api/prodotti/:id`. Il server verifica che l'ID sia un intero positivo (altrimenti `400`) e che l'articolo esista (altrimenti `404`).
+- **Gestione degli ID**: ogni risorsa usa un ID intero auto-incrementale di MySQL (`INT AUTO_INCREMENT PRIMARY KEY`). Nel catalogo il link passa `?id=<numero>`, `product.html` lo legge con `URLSearchParams` e interroga `GET /api/products/:id`. Il server verifica che l'ID sia un intero positivo (altrimenti `400`) e che l'articolo esista (altrimenti `404`).
 - **Carrello lato client**: aggiunta, modifica quantità e rimozione aggiornano il DOM senza ricaricare la pagina; il carrello è salvato in `localStorage` come array di oggetti `{ id, titolo, prezzo, immagine, venditore, quantita }`. Al checkout il server ignora i prezzi inviati dal client e legge prezzi e scorte reali dal database.
 - **Filtraggio con Web Worker**: per mantenere fluida l'interfaccia durante ricerche e ordinamenti, i prodotti scaricati vengono filtrati e ordinati in background da un **Web Worker** dedicato (`worker.js`), che restituisce al main thread la lista già elaborata.
 - **Google Charts**: grafici integrati nella home (distribuzione per categoria) e nell'area admin (andamento vendite), con listener su `window.resize` per ridisegnare il grafico al cambio di dimensione della finestra.
 - **Sicurezza secondo quanto visto a lezione**:
   - **Autenticazione con JWT e cookie `HttpOnly`**: login e registrazione gestiscono la password come hash (modulo nativo `crypto` di Node.js); a login riuscito il server firma un JWT (`HS256`, `expiresIn: "1h"`) con `id`, `nome_utente` e `ruolo`, salvandolo in un cookie `HttpOnly`  letto con `cookie-parser`.
-  - **Protezione delle cartelle riservate**: le pagine riservate sono separate in `/private` e `/admin` e protette prima di `express.static` tramite middleware `authenticateToken` e `requireAdmin`  (per controllare il ruolo dell'utente e per reindirizzarlo).
+  - **Protezione delle pagine riservate**: `/admin/` e le API per pubblicare, rimuovere articoli e gestire ordini sono protette da middleware `authenticateToken` e `requireAdmin` prima di `express.static` o nelle route API. La pagina account è pubblica; le sue funzioni personali richiedono autenticazione.
   - **Query parametrizzate e transazioni SQL**: tutte le query usano pool con placeholder nelle query per prevenire SQL injection. Il checkout usa una transazione per verificare che gli articoli esistano ancora e abbiano scorta sufficiente, impedire l'acquisto di articoli propri, scalare la disponibilità e salvare ordine e righe d'ordine. Se un articolo nel carrello è stato eliminato o esaurito prima dell'invio, la transazione fa `rollback` e segnala all'utente di aggiornare il carrello.
   - **Controllo dei permessi e prevenzione XSS**: nelle API un utente può rimuovere solo i propri articoli, mentre l'admin può rimuovere qualunque articolo. Nel frontend i testi inseriti dagli utenti (titolo, descrizione, nome utente del venditore) sono inseriti nel DOM con `textContent` per evitare XSS.
 - **Middleware e gestione errori**: il server configura `express.static` per i file pubblici, `express.json()` per i body JSON, middleware di logging delle richieste e gestione delle rotte 404.
@@ -61,10 +55,10 @@ Il database MySQL userà `mysql2` con un pool di connessioni e sarà composto da
 
 - **`utenti`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `nome_utente` (`UNIQUE`), `email` (`UNIQUE`), `password_hash`, `ruolo` (`'utente'` | `'admin'`), `data_registrazione`.
 - **`prodotti`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `venditore_id` (FK -> `utenti.id`), `titolo`, `categoria`, `condizione` (`'Nuovo'` | `'Ricondizionato'` | `'Usato'`), `descrizione`, `prezzo`, `immagine`, `scorta`, `data_pubblicazione`.
-- **`ordini`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `acquirente_id` (FK -> `utenti.id`), `data_ordine`, `totale`, `indirizzo`, `citta`, `cap`.
-- **`righe_ordine`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `ordine_id` (FK -> `ordini.id`), `prodotto_id` (`INT NULL`, FK -> `prodotti.id` con `ON DELETE SET NULL`), `venditore_id` (`INT NULL`, FK -> `utenti.id` con `ON DELETE SET NULL`), `titolo_prodotto`, `quantita`, `prezzo_unitario` (salvano i dati dell'articolo al momento dell'acquisto).
+- **`ordini`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `acquirente_id` (FK -> `utenti.id`), `data_ordine`, `totale`, `nome`, `cognome`, `indirizzo`, `citta`, `cap`, `note`.
+- **`righe_ordine`**: `id` (`INT AUTO_INCREMENT PRIMARY KEY`), `ordine_id` (FK -> `ordini.id`), `prodotto_id` (`INT NULL`, FK -> `prodotti.id` con `ON DELETE SET NULL`), `venditore_id` (`INT NULL`, FK -> `utenti.id` con `ON DELETE SET NULL`), `nome_venditore`, `titolo_prodotto`, `quantita`, `prezzo_unitario` (salvano i dati dell'articolo al momento dell'acquisto).
 
-Il catalogo pubblico mostra gli articoli con `scorta > 0`. La cancellazione da parte del venditore o dell'admin esegue un `DELETE FROM prodotti WHERE id = ?` reale, eliminando la riga dal database: grazie a `ON DELETE SET NULL` e ai dati salvati in `righe_ordine` (`titolo_prodotto`, `prezzo_unitario`, `venditore_id`), MySQL imposta automaticamente `prodotto_id = NULL` senza errori di chiave esterna e lo storico di ordini e vendite resta intatto. Nelle query pubbliche non vengono mai esposte email o altri dati personali.
+Il catalogo pubblico mostra gli articoli con `scorta > 0`. La cancellazione da parte del venditore o dell'admin esegue un `DELETE FROM prodotti WHERE id = ?` reale, eliminando la riga dal database: grazie a `ON DELETE SET NULL` e ai dati salvati in `righe_ordine` (`titolo_prodotto`, `prezzo_unitario`, `nome_venditore`), MySQL imposta automaticamente `prodotto_id = NULL` senza errori di chiave esterna e lo storico di ordini e vendite resta intatto. Nelle query pubbliche non vengono mai esposte email o altri dati personali.
 
 ## Stile e layout
 
@@ -80,81 +74,21 @@ Come tipografia userò il font **Inter** per titoli e testi e un font monospace 
 
 Per i layout userò soluzioni diverse in base al contenuto:
 - **Catalogo (`index.html`)**: CSS Grid responsive (3 colonne su desktop, 1 su mobile).
-- **Dettaglio (`prodotto.html`) e Checkout (`private/checkout.html`)**: Flexbox a due colonne su desktop (immagine/tabella o riepilogo affiancati ad azioni/form), impilate su mobile.
-- **Carrello (`carrello.html`) e Aree riservate (`account.html`, `admin/admin.html`)**: tabelle responsive e liste strutturate.
+- **Dettaglio (`product.html`) e Carrello (`cart.html`)**: Flexbox a due colonne su desktop (immagine o riepilogo affiancati ad azioni e form), impilate su mobile.
+- **Account (`account.html`) e area admin (`admin/index.html`)**: sezioni responsive con liste strutturate.
 - **Navigazione**: barra orizzontale su desktop, menu a comparsa tramite pulsante hamburger su schermi stretti.
 
 ### Layout della pagina Catalogo (`index.html`)
 
-```text
-DESKTOP (1200px+)
-+---------------------------------------------------------------------------------+
-| [BitMarket]     Catalogo | Vendi | Carrello (2) | Area Utente | Admin*          |
-+---------------------------------------------------------------------------------+
-| Compra e vendi PC desktop, portatili e componenti hardware tra utenti           |
-|                                                                                 |
-| [ Cerca CPU, GPU, notebook...                   ] [ Cerca ]                     |
-| [ Categoria: Tutte v ] [ Condizione: Tutte v ] [ Prezzo max: --- ] [ Ordina v ] |
-+---------------------------------------------------------------------------------+
-| +-----------------------+  +-----------------------+  +-----------------------+ |
-| | [IMG]                 |  | [IMG]                 |  | [IMG]                 | |
-| | ThinkPad T14 Gen 2    |  | RTX 3060 12GB         |  | Ryzen 5 5600X         | |
-| | Venditore: Marco R.   |  | Venditore: Giulia B.  |  | Venditore: Luca V.    | |
-| | Portatili - Ricondiz. |  | GPU - Usato           |  | CPU - Nuovo           | |
-| | 430,00 EUR | Disp: 2  |  | 210,00 EUR | Disp: 1  |  | 125,00 EUR | Disp: 3  | |
-| | [ Vedi dettaglio ]    |  | [ Vedi dettaglio ]    |  | [ Vedi dettaglio ]    | |
-| +-----------------------+  +-----------------------+  +-----------------------+ |
-|                                                                                 |
-| +-----------------------+  +-----------------------+  +-----------------------+ |
-| | [IMG]                 |  | [IMG]                 |  | [IMG]                 | |
-| | Kit RAM 32GB DDR4     |  | SSD NVMe 1TB          |  | Monitor IPS 27" QHD   | |
-| | Venditore: Sara M.    |  | Venditore: Marco R.   |  | Venditore: Paolo T.   | |
-| | RAM - Nuovo           |  | Storage - Nuovo       |  | Periferiche - Ricond. | |
-| | 68,00 EUR | Disp: 5   |  | 75,00 EUR | Disp: 4   |  | 160,00 EUR | Disp: 1  | |
-| | [ Vedi dettaglio ]    |  | [ Vedi dettaglio ]    |  | [ Vedi dettaglio ]    | |
-| +-----------------------+  +-----------------------+  +-----------------------+ |
-+---------------------------------------------------------------------------------+
-| Panoramica articoli per categoria (Google Charts)                               |
-| +-----------------------------------------------------------------------------+ |
-| |  [ Grafico a colonne con numero di articoli e prezzi medi per categoria ]   | |
-| +-----------------------------------------------------------------------------+ |
-+---------------------------------------------------------------------------------+
-| BitMarket - Progetto Programmazione Web e Mobile    |   Contatti e Note legali  |
-+---------------------------------------------------------------------------------+
-* Il link "Admin" nel menu e visibile solo agli utenti autenticati con ruolo admin.
+**Desktop (1200px e oltre)**
+- Barra di navigazione con logo, catalogo, vendi, carrello, account e link admin visibile solo agli amministratori.
+- Introduzione, ricerca e filtri per categoria, condizione, prezzo e ordinamento.
+- Griglia di prodotti su tre colonne; ogni scheda mostra immagine, titolo, venditore, categoria, condizione, prezzo e disponibilità.
+- Grafico a colonne con il numero di articoli per categoria.
+- Footer con nome del progetto, contatti e note legali.
 
-MOBILE (< 768px)
-+-----------------------------------+
-| [BitMarket]           (2)   [===] |
-+-----------------------------------+
-| Compra e vendi PC e componenti    |
-| [ Cerca componente...     ] [Vai] |
-| [ Categoria v ]  [ Condizione v ] |
-| [ Prezzo max  ]  [ Ordina v     ] |
-+-----------------------------------+
-| +-------------------------------+ |
-| | [IMG]                         | |
-| | ThinkPad T14 Gen 2            | |
-| | Venditore: Marco R.           | |
-| | Portatili - Ricondizionato    | |
-| | 430,00 EUR  |  Disp: 2        | |
-| | [ Vedi dettaglio ]            | |
-| +-------------------------------+ |
-| +-------------------------------+ |
-| | [IMG]                         | |
-| | RTX 3060 12GB                 | |
-| | Venditore: Giulia B.          | |
-| | GPU - Usato                   | |
-| | 210,00 EUR  |  Disp: 1        | |
-| | [ Vedi dettaglio ]            | |
-| +-------------------------------+ |
-+-----------------------------------+
-| Panoramica categorie (Chart)      |
-| +-------------------------------+ |
-| | [ Grafico adattato al 100% ]  | |
-| +-------------------------------+ |
-+-----------------------------------+
-| BitMarket - Progetto PWM          |
-| Contatti e Note legali            |
-+-----------------------------------+
-```
+**Mobile (meno di 768px)**
+- Barra compatta con logo, carrello e menu hamburger.
+- Ricerca e filtri disposti su righe brevi.
+- Schede prodotto su una colonna e grafico adattato alla larghezza dello schermo.
+- Footer disposto su una colonna.

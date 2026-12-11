@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "20ed96aa8e77e115",
+        "id": "f925a88eb129a36a",
         "type": "tabs",
         "children": [
           {
-            "id": "4b396545027aaa65",
+            "id": "f704b97e42555d10",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Lezione 11-SNMP e DHCP"
+              "title": "New tab"
             }
           }
         ]
@@ -203,12 +199,14 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "4b396545027aaa65",
+  "active": "f704b97e42555d10",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
+    "Intelligenza artificiale/Lezione 13-Deep learning e CNN.md",
+    "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
     "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
     "Architettura reti e internet/protocolli/Lezione 16-Sicurezza di Rete.md",
     "Architettura reti e internet/protocolli/Lezione 15-World Wide Web, HTTP, Secure Web e NTP.md",
-    "Intelligenza artificiale/Lezione 13-Deep learning e CNN.md",
     "Intelligenza artificiale/esercitazioni/CNN_complete.ipynb",
     "Intelligenza artificiale/esercitazioni/Unconfirmed 342434.crdownload",
     "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
@@ -220,7 +218,6 @@
     "Basi di dati e sistemi informativi con laboratorio/Lezione 15-Subquery e interrogazioni nidificate.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 16-Modello Entità-Relazioni Esteso EER.md",
     "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
-    "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
     "Architettura reti e internet/protocolli/images/s_slide-21.png",
     "Architettura reti e internet/protocolli/images/s_slide-03.png",
     "Architettura reti e internet/protocolli/images/w_slide-76.png",
@@ -236,7 +233,6 @@
     "Architettura reti e internet/protocolli/Unconfirmed 802673.crdownload",
     "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
     "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
-    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
     "Intelligenza artificiale/images/lezione13_p14.png",
     "Intelligenza artificiale/Mathematical_Neural_Network_Foundations_1.pdf",
     "Intelligenza artificiale/CNN_Mechanics.pdf",
