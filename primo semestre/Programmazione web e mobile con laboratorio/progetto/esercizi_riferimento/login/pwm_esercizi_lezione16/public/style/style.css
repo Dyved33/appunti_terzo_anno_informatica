@@ -1,0 +1,9 @@
+body {
+    font-family: sans-serif;
+    color: #222;
+}
+
+input {
+    display: block;
+    margin-bottom: 1em;
+}
