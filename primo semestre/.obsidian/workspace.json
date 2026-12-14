@@ -4,11 +4,25 @@
     "type": "split",
     "children": [
       {
-        "id": "f925a88eb129a36a",
+        "id": "d84cda2cba743c88",
         "type": "tabs",
         "children": [
           {
-            "id": "f704b97e42555d10",
+            "id": "6ea2335bcba78fd9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Basi di dati e sistemi informativi con laboratorio/Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF"
+            }
+          },
+          {
+            "id": "0880fa66685493ec",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -20,23 +34,8 @@
               "icon": "lucide-file",
               "title": "Proposta"
             }
-          },
-          {
-            "id": "43ab6c5fc72099bb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Basi di dati e sistemi informativi con laboratorio/cheatsheet.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "cheatsheet"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -98,7 +97,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
+    "width": 446.16015625,
     "collapsed": true
   },
   "right": {
@@ -219,9 +218,14 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "43ab6c5fc72099bb",
+  "active": "6ea2335bcba78fd9",
   "lastOpenFiles": [
+    "Basi di dati e sistemi informativi con laboratorio/cheetsheet.md",
+    "Basi di dati e sistemi informativi con laboratorio/cheatsheet.md",
+    "Basi di dati e sistemi informativi con laboratorio/esonero 2/EseciziProgettazioneConcettualeLogica.pdf",
+    "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 122443.crdownload",
     "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
+    "Basi di dati e sistemi informativi con laboratorio/Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF.md",
     "Programmazione web e mobile con laboratorio/progetto/database/utenti.sql",
     "Programmazione web e mobile con laboratorio/progetto/auth/server.js",
     "Programmazione web e mobile con laboratorio/progetto/database/prodotti.sql",
@@ -230,9 +234,7 @@
     "Programmazione web e mobile con laboratorio/progetto/auth",
     "Programmazione web e mobile con laboratorio/progetto/database",
     "Programmazione web e mobile con laboratorio/progetto/public/script",
-    "Programmazione web e mobile con laboratorio/progetto/public",
     "Programmazione web e mobile con laboratorio/progetto/NOTA.md",
-    "Programmazione web e mobile con laboratorio/progetto/esercizi_riferimento/login/pwm_esercizi_lezione16/public/style/style.css",
     "Intelligenza artificiale/Lezione 13-Deep learning e CNN.md",
     "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
     "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
@@ -240,7 +242,6 @@
     "Architettura reti e internet/protocolli/Lezione 15-World Wide Web, HTTP, Secure Web e NTP.md",
     "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
     "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-    "Basi di dati e sistemi informativi con laboratorio/Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 17-Traduzione del modello ER-EER in schemi relazionali.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 14-Progettazione concettuale e modello ER.md",
@@ -264,7 +265,6 @@
     "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
     "Architettura reti e internet/protocolli/Lezione 4-Mezzi trasmissivi wireless, data link layer e topologie di rete.md",
     "Architettura reti e internet/protocolli/Lezione 3-Standard, modello ISO OSI e mezzi trasmissivi.md",
-    "Architettura reti e internet/protocolli/Lezione 2-Elementi dell'infrastruttura, governance e modello OSI.md",
-    "Architettura reti e internet/protocolli/Lezione 1-Internetworking, il villaggio globale e la storia di Internet.md"
+    "Architettura reti e internet/protocolli/Lezione 2-Elementi dell'infrastruttura, governance e modello OSI.md"
   ]
 }
