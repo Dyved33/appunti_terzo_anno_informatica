@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "d84cda2cba743c88",
+        "id": "a3ca91c3fe7f12b6",
         "type": "tabs",
         "children": [
           {
-            "id": "0880fa66685493ec",
+            "id": "57ab2335da3f7884",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Proposta"
+              "title": "New tab"
             }
           }
         ]
@@ -204,8 +200,9 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "0880fa66685493ec",
+  "active": "57ab2335da3f7884",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/scacchi/scacchi.sql",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/scacchi/partita.txt",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/scacchi/giocatore.txt",
@@ -219,8 +216,6 @@
     "Basi di dati e sistemi informativi con laboratorio/Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF.md",
     "Basi di dati e sistemi informativi con laboratorio/cheetsheet.md",
     "Basi di dati e sistemi informativi con laboratorio/cheatsheet.md",
-    "Basi di dati e sistemi informativi con laboratorio/esonero 2/EseciziProgettazioneConcettualeLogica.pdf",
-    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
     "Programmazione web e mobile con laboratorio/progetto/NOTA.md",
     "Intelligenza artificiale/Lezione 13-Deep learning e CNN.md",
     "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
