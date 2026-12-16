@@ -1,5 +1,5 @@
-// Esercizio di riferimento: fetch dimostrativa.
-// Da fare: collegare la pagina alle API del catalogo e del carrello.
+// Esercizio di riferimento: fetch dimostrativa (chiama /api/message, che in server.js non esiste).
+// Da fare: sostituire con il caricamento del catalogo da GET /api/products.
 window.onload = function () {
     const btn = document.getElementById("sendBtn");
     const responseP = document.getElementById("response");
@@ -20,5 +20,3 @@ window.onload = function () {
     });
 
 };
-// Esercizio di riferimento: chiamata fetch dimostrativa.
-// Da integrare nel progetto: caricamento del catalogo e invio dell'ordine.
