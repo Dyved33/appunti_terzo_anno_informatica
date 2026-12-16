@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "a3ca91c3fe7f12b6",
+        "id": "fc3b07132916a41b",
         "type": "tabs",
         "children": [
           {
-            "id": "57ab2335da3f7884",
+            "id": "818d8c47354e4f1c",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -200,7 +200,7 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "57ab2335da3f7884",
+  "active": "818d8c47354e4f1c",
   "lastOpenFiles": [
     "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/scacchi/scacchi.sql",
