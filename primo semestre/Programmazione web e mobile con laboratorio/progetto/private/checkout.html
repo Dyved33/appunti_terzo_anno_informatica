@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+    Checkout: pagina protetta, servita da app.use("/private", authenticateToken, ...) in server.js.
+    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
+             [MIO] = scritto da Claude, non presente negli esercizi.
+    [CORSO] pagina nella cartella /private con CSS in ../style/: esercizio lezione 16 (private/restricted.html).
+    [CORSO] struttura header/main/footer: esercitazione 4. Menu: esercitazione 2.
+    [MIO] contenuti: riepilogo, totale, pulsante di conferma, esito.
+-->
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Checkout</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <script src="script/checkout.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="/index.html">BitMarket</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="colonna-centrata">
+
+        <h1>Checkout</h1>
+        <p>Stai acquistando come <strong id="userName"></strong>.</p>
+
+        <h2>Riepilogo</h2>
+        <!-- Righe create da checkout.js -->
+        <ul id="riepilogo"></ul>
+        <p class="prezzo">Totale: <span id="totale">0.00</span> €</p>
+
+        <button class="bottone" id="confermaBtn">Conferma ordine</button>
+
+        <!-- Esito dell'ordine (conferma o errore) -->
+        <p id="esito"></p>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
+            </ul>
+        </nav>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
+</html>

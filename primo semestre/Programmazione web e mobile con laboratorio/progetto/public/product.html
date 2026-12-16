@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+    Dettaglio prodotto.
+    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
+             [MIO] = scritto da Claude, non presente negli esercizi.
+    [CORSO] struttura header/main/footer: esercitazione 4. Menu: esercitazione 2.
+    [MIO] scheda <article id="dettaglio"> con immagine e informazioni (flex su desktop, impilate su mobile).
+-->
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Prodotto</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="script/product.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="index.html">BitMarket</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="index.html">Catalogo</a></li>
+                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <p id="messaggio"></p>
+
+        <!-- I dati vengono inseriti da product.js con textContent -->
+        <article id="dettaglio" class="dettaglio">
+            <img id="immagine" src="" alt="">
+            <div>
+                <h1 id="titolo"></h1>
+                <p><span id="categoria"></span> · <span id="condizione"></span></p>
+                <p id="descrizione"></p>
+                <p class="prezzo" id="prezzo"></p>
+                <p id="disponibilita"></p>
+                <button class="bottone" id="aggiungi">Aggiungi al carrello</button>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="index.html">Catalogo</a></li>
+                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+    Carrello.
+    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
+             [MIO] = scritto da Claude, non presente negli esercizi.
+    [CORSO] struttura header/main/footer: esercitazione 4. Menu: esercitazione 2.
+    [CORSO] tabella con intestazione <th>: esercitazione 4 (about.html, #tab1).
+    [MIO] colonne del carrello, <thead>/<tbody>, totale e link al checkout.
+-->
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Carrello</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="script/cart.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="index.html">BitMarket</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="index.html">Catalogo</a></li>
+                <li><a class="current" href="cart.html">Carrello</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Carrello</h1>
+
+        <table id="tab-carrello">
+            <thead>
+                <tr>
+                    <th>Prodotto</th>
+                    <th>Prezzo</th>
+                    <th>Quantità</th>
+                    <th>Subtotale</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <!-- Le righe vengono create da cart.js -->
+            <tbody></tbody>
+        </table>
+
+        <p class="prezzo">Totale: <span id="totale">0.00</span> €</p>
+
+        <!-- Il checkout sta nella cartella protetta: senza login il server rimanda ad account.html -->
+        <a class="bottone" href="/private/checkout.html">Procedi al checkout</a>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="index.html">Catalogo</a></li>
+                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
+</html>

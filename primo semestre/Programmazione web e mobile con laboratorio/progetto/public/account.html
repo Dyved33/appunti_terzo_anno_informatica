@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+    Area personale.
+    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
+             [MIO] = scritto da Claude, non presente negli esercizi.
+    [CORSO] struttura header/main/footer: esercitazione 4. Menu: esercitazione 2.
+    [CORSO] form di login: esercizio lezione 16 (public/index.html).
+    [CORSO] form di registrazione: esercizio 1 lezione 15 (form "Aggiungi nuovo utente").
+    [CORSO] saluto con <span id="userName"> e logout: esercizio lezione 16 (private/restricted.html).
+    [CORSO] lista <ul> riempita da JavaScript: esercizio 1 lezione 15 (lista utenti).
+    [MIO] divisione in due sezioni (accesso / profilo) mostrate o nascoste da account.js, campi della registrazione.
+-->
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Account</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="script/account.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="index.html">BitMarket</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="index.html">Catalogo</a></li>
+                <li><a href="cart.html">Carrello</a></li>
+                <li><a class="current" href="account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Il mio account</h1>
+        <p id="message"></p>
+
+        <!-- Utente NON autenticato: login e registrazione affiancati (impilati su mobile) -->
+        <div id="sezione-accesso" class="due-colonne">
+
+            <section>
+                <h2>Login</h2>
+                <form id="loginForm" class="form-account">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                    <button class="bottone" type="submit">Accedi</button>
+                </form>
+            </section>
+
+            <section>
+                <h2>Registrazione</h2>
+                <form id="registerForm" class="form-account">
+                    <label for="reg-nome">Nome utente:</label>
+                    <input type="text" id="reg-nome" required>
+                    <label for="reg-email">Email:</label>
+                    <input type="email" id="reg-email" required>
+                    <label for="reg-password">Password:</label>
+                    <input type="password" id="reg-password" required>
+                    <button class="bottone" type="submit">Registrati</button>
+                </form>
+            </section>
+
+        </div>
+
+        <!-- Utente autenticato: profilo, logout e storico ordini (nascosto finché account.js non verifica il login) -->
+        <div id="sezione-profilo" class="nascosto">
+
+            <section>
+                <h2>Ciao <span id="userName"></span></h2>
+                <button class="bottone" id="logoutBtn">Logout</button>
+            </section>
+
+            <section>
+                <h2>I miei ordini</h2>
+                <ul id="lista-ordini"></ul>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="index.html">Catalogo</a></li>
+                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
+</html>

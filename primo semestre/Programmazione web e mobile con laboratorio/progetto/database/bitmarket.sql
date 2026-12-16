@@ -1,6 +1,12 @@
 -- Database di BitMarket: utenti, prodotti, ordini e righe d'ordine.
 -- Da eseguire come root: crea il database, le tabelle e i dati di prova.
 -- Le credenziali del server (user1 / pass1) sono le stesse degli esercizi del corso.
+--
+-- Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
+--          [MIO] = scritto da Claude, non presente negli esercizi.
+-- [CORSO] CREATE TABLE con AUTO_INCREMENT, NOT NULL, UNIQUE e INSERT dei dati di prova:
+--         utenti.sql (lezione 16) e prodotti.sql (esercizio 2 lezione 15).
+-- [MIO] CREATE DATABASE, GRANT, DROP TABLE, ENUM, DEFAULT, FOREIGN KEY, tabelle ordini e righe_ordine.
 
 CREATE DATABASE IF NOT EXISTS bitmarket;
 GRANT ALL PRIVILEGES ON bitmarket.* TO 'user1'@'localhost';

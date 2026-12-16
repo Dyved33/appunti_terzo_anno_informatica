@@ -1,17 +1,96 @@
 <!DOCTYPE html>
-<!-- Esercizio di riferimento fetch; da sostituire con le pagine BitMarket. -->
+<!--
+    Home e catalogo.
+    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
+             [MIO] = scritto da Claude, non presente negli esercizi.
+    [CORSO] struttura header/main/footer: esercitazione 4 (index.html).
+    [CORSO] menu hamburger senza JavaScript (checkbox + label): esercitazione 2 (menu_responsive_dropdown).
+    [CORSO] form dei filtri con <p>, <label> e <select>: esercitazione 4 (about.html, #form1).
+    [CORSO] griglia dei prodotti: esercitazione 3 (.gallery).
+    [MIO] contenuti: testi, voci del menu, campi e opzioni dei filtri, contenitore #catalogo.
+-->
 <html lang="it">
-
 <head>
-    <meta charset="UTF-8" />
-    <title>AJAX</title>
-    <script src="script/script.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Catalogo</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="script/catalogo.js"></script>
 </head>
-
 <body>
-    <h1>Richiesta AJAX</h1>
-    <button id="sendBtn">Invia richiesta</button>
-    <p id="response"></p>
-</body>
 
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="index.html">BitMarket</a>
+            <!-- La checkbox nascosta apre e chiude il menu su schermi stretti -->
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a class="current" href="index.html">Catalogo</a></li>
+                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>PC e componenti hardware</h1>
+        <p>Nuovi, ricondizionati e usati: cerca il prodotto che ti serve e aggiungilo al carrello.</p>
+
+        <form id="filtri">
+            <p>
+                <label for="ricerca">Cerca:</label>
+                <!-- DA FARE: la ricerca testuale (nella proposta è fatta dal Web Worker, non presente negli esercizi) -->
+                <input type="text" id="ricerca" name="ricerca" placeholder="es. RTX 4070">
+            </p>
+            <p>
+                <label for="categoria">Categoria:</label>
+                <select id="categoria" name="categoria">
+                    <option value="">Tutte</option>
+                    <option value="PC Desktop">PC Desktop</option>
+                    <option value="Portatili">Portatili</option>
+                    <option value="Schede video">Schede video</option>
+                    <option value="Archiviazione">Archiviazione</option>
+                    <option value="Monitor">Monitor</option>
+                    <option value="Periferiche">Periferiche</option>
+                </select>
+            </p>
+            <p>
+                <label for="condizione">Condizione:</label>
+                <select id="condizione" name="condizione">
+                    <option value="">Tutte</option>
+                    <option value="Nuovo">Nuovo</option>
+                    <option value="Ricondizionato">Ricondizionato</option>
+                    <option value="Usato">Usato</option>
+                </select>
+            </p>
+            <p>
+                <label for="maxPrezzo">Prezzo massimo (€):</label>
+                <input type="number" id="maxPrezzo" name="maxPrezzo" min="0">
+            </p>
+            <p>
+                <input class="bottone" type="submit" value="Filtra">
+            </p>
+        </form>
+
+        <p id="messaggio"></p>
+
+        <!-- Le schede dei prodotti vengono create da catalogo.js -->
+        <div id="catalogo" class="griglia"></div>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="index.html">Catalogo</a></li>
+                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
 </html>

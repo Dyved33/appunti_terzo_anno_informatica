@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+    Pagina 404, inviata dal middleware 404 in fondo a server.js.
+    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
+             [MIO] = scritto da Claude, non presente negli esercizi.
+    [CORSO] pagina 404: esercizio 3 lezione 13 (public/404.html).
+    [MIO] aggiunti header e footer del sito e il link al catalogo.
+-->
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Pagina non trovata</title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="/index.html">BitMarket</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Pagina non trovata</h1>
+        <p><a href="/index.html">Torna al catalogo</a></p>
+    </main>
+
+    <footer>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
+</html>
