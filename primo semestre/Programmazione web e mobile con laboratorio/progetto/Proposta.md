@@ -94,7 +94,7 @@ Gli schemi sono intenzionalmente sintetici per restare leggibili nel PDF. Deskto
 
 ```text
 ┌────────────────────────┐
-│ BitMarket   ☰   Carrello│
+│ BitMarket  Carrello ☰ │
 ├────────────────────────┤
 │ Titolo e introduzione   │
 │ [ Ricerca            ] │

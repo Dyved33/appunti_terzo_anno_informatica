@@ -20,6 +20,34 @@
               "icon": "lucide-file",
               "title": "Proposta"
             }
+          },
+          {
+            "id": "7076abd9003aa618",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 15-World Wide Web, HTTP, Secure Web e NTP.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 15-World Wide Web, HTTP, Secure Web e NTP"
+            }
+          },
+          {
+            "id": "1175f8ca3877c299",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Architettura reti e internet/protocolli/Lezione 16-Sicurezza di Rete.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 16-Sicurezza di Rete"
+            }
           }
         ]
       }
@@ -206,6 +234,11 @@
   },
   "active": "818d8c47354e4f1c",
   "lastOpenFiles": [
+    "Basi di dati e sistemi informativi con laboratorio/esonero 2/soluzioni_prof.pdf",
+    "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 373718.crdownload",
+    "Architettura reti e internet/protocolli/Lezione 16-Sicurezza di Rete.md",
+    "Architettura reti e internet/protocolli/Lezione 15-World Wide Web, HTTP, Secure Web e NTP.md",
+    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
     "Architettura reti e internet/protocolli/images/sicurezza-slide-190.png",
     "Architettura reti e internet/protocolli/images/sicurezza-slide-239.png",
     "Architettura reti e internet/protocolli/images/sicurezza-slide-260.png",
@@ -221,8 +254,6 @@
     "Programmazione web e mobile con laboratorio/progetto/public/cart.html",
     "Programmazione web e mobile con laboratorio/progetto/public/account.html",
     "Programmazione web e mobile con laboratorio/progetto/public/404.html",
-    "Programmazione web e mobile con laboratorio/progetto/private/script/checkout.js",
-    "Programmazione web e mobile con laboratorio/progetto/Proposta.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 19-Normalizzazione - Qualita' della Progettazione e BCNF.md",
     "Basi di dati e sistemi informativi con laboratorio/cheetsheet.md",
     "Basi di dati e sistemi informativi con laboratorio/cheatsheet.md",
@@ -230,8 +261,6 @@
     "Intelligenza artificiale/Lezione 13-Deep learning e CNN.md",
     "Architettura reti e internet/protocolli/Lezione 11-SNMP e DHCP.md",
     "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
-    "Architettura reti e internet/protocolli/Lezione 16-Sicurezza di Rete.md",
-    "Architettura reti e internet/protocolli/Lezione 15-World Wide Web, HTTP, Secure Web e NTP.md",
     "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
     "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
     "Basi di dati e sistemi informativi con laboratorio/Lezione 18-Normalizzazione Introduzione e Dipendenze Funzionali.md",
@@ -244,7 +273,6 @@
     "Architettura reti e internet/protocolli/images/s_slide-03.png",
     "Architettura reti e internet/protocolli/images/w_slide-76.png",
     "Architettura reti e internet/protocolli/images/w_slide-71.png",
-    "Architettura reti e internet/protocolli/images/w_slide-34.png",
     "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
     "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
     "Architettura reti e internet/protocolli/Lezione 7-Protocolli di routing.md",
