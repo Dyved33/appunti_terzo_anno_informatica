@@ -215,7 +215,7 @@ Il *dropout* è una tecnica di regolarizzazione stocastica che, durante l'addest
 > 
 > La figura mostra una rete durante il training con dropout ($p=0{,}5$): i neuroni grigi contrassegnati da una $\times$ negli strati nascosti vengono disattivati insieme ai loro collegamenti, lasciando attiva una sotto-rete.
 
-## Sintesi: la sintesi matematica del deep learning
+## Componenti del deep learning
 
 Il deep learning è l'applicazione dell'algebra lineare, del calcolo e della teoria dell'ottimizzazione all'approssimazione di funzioni, basata sull'interazione tra tre componenti (più il ruolo essenziale della non-linearità):
 
@@ -228,10 +228,6 @@ Il deep learning è l'applicazione dell'algebra lineare, del calcolo e della teo
 > ![[lezione13_p14.png|500]]
 > 
 > Il diagramma collega in un ciclo i tre pilastri attorno al *Deep Learning*: *Architecture* (spazio delle funzioni), *Optimization* (navigazione tramite backpropagation) e *Regularization* (vincolo della soluzione per la generalizzazione).
-
-> [!info] In altre parole:
-> Una rete neurale è una funzione composita parametrizzata; addestrarla significa trovare i parametri che minimizzano una funzione di perdita, propagando l'errore all'indietro con la regola della catena e regolarizzando per non memorizzare i dati di addestramento.
-
 
 ## Reti neurali convoluzionali (CNN)
 
@@ -288,7 +284,7 @@ Il nucleo di una CNN è la convoluzione (più precisamente, in termini di elabor
 > [!example]
 > ![[lezione13_cnn_p05.png|500]]
 > 
-> Confronto su un input $5\times 5$ con kernel $3\times 3$: a sinistra con `Stride = 1` (*Standard Stepping*) la finestra scorre di un pixel alla volta producendo una feature map di uscita $3\times 3$; a destra con `Stride = 2` salta due pixel riducendo l'uscita a $2\times 2$.
+> Confronto su un input $5\times 5$ con kernel $3\times 3$: a sinistra con `Stride = 1` (*Standard Stepping*) la finestra scorre di un pixel alla volta producendo una feature map di uscita $3\times 3$; a destra con `Stride = 2` avanza di due pixel alla volta, riducendo l'uscita a $2\times 2$.
 
 ### Controllo dei bordi: padding
 
