@@ -2,7 +2,7 @@
 
 I due server sono già dichiarati in `opencode.json`. Nessuno dei due va avviato manualmente: OpenCode li lancia da solo quando serve.
 
-## 1. Verifica Node.js (richiesto da entrambi, deve essere >= v22)
+## 1. Verifica Node.js (richiesto da filesystem, deve essere >= v22)
 
 ```bash
 node --version   # deve essere v22 o superiore
@@ -12,7 +12,7 @@ npx --version
 
 Se hai una versione inferiore, aggiorna Node.js (es. con `nvm install 22`).
 
-## 2. filesystem — ricerca locale nel vault (sostituisce obsidian-search)
+## 2. filesystem — ricerca locale nel vault
 
 Non richiede installazione globale né avvio manuale. OpenCode lo avvia automaticamente con `npx` al primo utilizzo, puntato al vault:
 
@@ -22,15 +22,20 @@ npx -y @modelcontextprotocol/server-filesystem /home/david/appunti_terzo_anno_in
 
 **Gli amici:** sostituiscono `/home/david/appunti_terzo_anno_informatica` con il percorso del vault sul loro PC.
 
-## 3. fetch — server locale
+## 3. fetch — lettura pagine web (Python, non npm)
 
-OpenCode avvia il server tramite `npx` al primo utilizzo; non serve un'installazione globale né usare `sudo`:
+Il server fetch **non è un pacchetto npm**: è `mcp-server-fetch` su PyPI (Python). È già installato in `~/.local/bin/mcp-server-fetch` e il percorso è nella tua `PATH`. La configurazione in `opencode.json` punta già a quel percorso.
 
+Verifica:
 ```bash
-npx -y mcp-server-fetch-typescript
+which mcp-server-fetch   # deve restituire /home/david/.local/bin/mcp-server-fetch
+mcp-server-fetch --help
 ```
 
-Il comando è già configurato in `opencode.json`.
+Se manca, reinstallalo:
+```bash
+python3 -m pip install --user --break-system-packages mcp-server-fetch
+```
 
 ## Verifica finale
 

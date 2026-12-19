@@ -50,7 +50,7 @@
   "skills": [".opencode/skills"],
   "mcp": {
     "filesystem": { "type": "local", "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/home/david/appunti_terzo_anno_informatica"], "disabled": false },
-    "fetch": { "type": "local", "command": ["/home/david/.local/share/mcp-server-fetch/venv/bin/mcp-server-fetch"], "disabled": false }
+    "fetch": { "type": "local", "command": ["/home/david/.local/bin/mcp-server-fetch"], "disabled": false }
   },
   "compaction": {
     "auto": true,
