@@ -342,13 +342,58 @@ Esempio:
 
 *Definizione:* L'host spedisce la richiesta RARP a un server mediante un pacchetto broadcast in cui è evidenziato il MAC address dell'host mittente, e attende dallo stesso una risposta che include l'IP address a partire dall'indirizzo fisico trasmesso in fase di richiesta. Se la richiesta è ripetuta, rispondono anche i server secondari.
 
-> [!info] 
-> Ciò significa che se un utente non conosce il proprio indirizzo IP, ma conosce il proprio MAC address, può ricavarlo tramite questo protocollo mandando una richiesta RARP in broadcasta alla rete locale. Risponde un RARP server.
-> Oggi RARP è considerato obsoleto se confrontato con DHCP
-
 *Osservazione:* L'identificatore unico è l'indirizzo fisico della macchina.
 
 *Osservazione:* Richiesta e risposta ARP differiscono per il campo tipo della frame. Il server, nel rispondere, scambia gli indirizzi mittente/destinatario, cambia il contenuto del campo tipo e trasmette l'indirizzo IP.
+
+> [!info] In altre parole
+> ### **1. ARP (Address Resolution Protocol)**
+> 
+> #### **A cosa serve**
+> 
+> Quando un pacchetto di livello 3 (Network) deve essere incapsulato in un frame di livello 2 (Data Link, tipicamente Ethernet), è necessario inserire nell'header l'indirizzo fisico del destinatario[1]. Un host può infatti comunicare su una rete locale solo conoscendo l'indirizzo fisico (MAC address) dell'interfaccia di destinazione[1].
+> 
+> Poiché i programmi applicativi conoscono solitamente solo il nome dell'host o il suo indirizzo IP — e gli indirizzi MAC non possono essere dedotti logicamente perché preassegnati dal produttore alla scheda di rete — **ARP fornisce il servizio di risolvere la corrispondenza da indirizzo IP a indirizzo fisico**[2].
+> 
+> - **Destinatario nella stessa rete:** ARP cerca l'indirizzo fisico diretto dell'host destinatario[1].
+> - **Destinatario in un'altra rete:** ARP cerca l'indirizzo fisico del **gateway** (router) a cui inoltrare il pacchetto[1].
+> 
+> #### **Come funziona**
+> 
+> 1. **Richiesta in broadcast:** L'host mittente invia un pacchetto in **broadcast** sulla rete locale chiedendo all'host che possiede lo specifico indirizzo IP di rispondere fornendo il proprio indirizzo fisico[2].
+> 2. **Risposta e aggiornamento collettivo:** L'host destinatario risponde comunicando il proprio MAC address[2][4]. Inoltre, poiché il mittente include il proprio indirizzo fisico nella richiesta broadcast iniziale, tutti gli altri host sulla rete possono sfruttare il pacchetto per aggiornare le proprie tabelle[5].
+> 3. **Cache ARP (** **Soft State** **):** Ogni macchina mantiene una **cache ARP** in cui memorizza le associazioni già risolte per evitare di ripetere la richiesta a ogni pacchetto[5]. Questa cache funziona secondo il principio del **soft state**: siccome le associazioni possono diventare obsolete senza preavviso, ogni voce ha un timer di scadenza[5].
+> 
+> #### **Possibili criticità**
+> 
+> L'uso del broadcast (abbinato alla consegna _best-effort_ di Ethernet o a errori hardware) può causare alcuni problemi[4]:
+> 
+> - La scadenza dei timer in cache può introdurre ritardi (_jitter_), motivo per cui si effettua una **rivalidazione anticipata** degli indirizzi[4].
+> - La presenza di richieste ARP pendenti può rallentare o impattare l'operatività degli altri protocolli[4].
+> 
+> _(Nota: in_ **IPv6** _la trasmissione broadcast è stata eliminata, quindi ARP non esiste più ed è sostituito da traffico_ **multicast** _mirato tramite il Solicited-Node Multicast Address_[6]*.)*
+> 
+> ---
+> 
+> ### **2. RARP (Reverse Address Resolution Protocol)**
+> 
+> #### **A cosa serve**
+> 
+> RARP svolge esattamente la funzione opposta ad ARP: permette a un dispositivo che conosce il proprio indirizzo fisico (MAC address), ma non conosce ancora il proprio **indirizzo IP**, di ricavarlo[3][9]. Negli appunti è citato il caso tipico delle **workstation diskless** (prive di disco locale), che all'avvio devono ottenere la propria configurazione e caricare il sistema operativo da un server[4].
+> 
+> #### **Come funziona**
+> 
+> 1. **Richiesta in broadcast:** L'host invia in broadcast sulla rete locale un pacchetto RARP contenente il proprio **MAC address** come identificatore univoco[9][10].
+> 2. **Risposta del RARP Server:** Un **RARP server** presente sulla rete riceve la richiesta, consulta la propria tabella di associazione (ad esempio il file `/etc/ethers` in ambiente UNIX/NIS)[11], scambia gli indirizzi mittente/destinatario, modifica il campo _tipo_ del frame per indicare che si tratta di una risposta e restituisce all'host il relativo **indirizzo IP**[9][10]. Se la richiesta viene ripetuta senza risposta, possono intervenire anche eventuali server secondari[9].
+> 
+> #### **Limiti e obsolescenza**
+> 
+> RARP operava direttamente a livello Data Link (Ethernet) e presentava due forti limitazioni[3]:
+> 
+> - Permetteva di ottenere **solo** l'indirizzo IP (senza altri parametri di rete come gateway o DNS)[3].
+> - Richiedeva un **server dedicato su ogni singolo segmento fisico**, poiché i frame di livello 2 non possono attraversare i router[3].
+> 
+> Per questi motivi oggi RARP è considerato **obsoleto**, essendo stato superato prima da BOOTP e poi da **DHCP**
 
 ## Il protocollo ICMP
 
