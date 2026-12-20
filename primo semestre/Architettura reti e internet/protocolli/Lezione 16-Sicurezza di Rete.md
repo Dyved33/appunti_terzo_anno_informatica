@@ -29,7 +29,7 @@ La pianificazione deve mantenere un equilibrio: non tutti gli attacchi sono prob
 2. **Integrità:** le informazioni possono essere modificate solo da chi ne ha diritto.
 3. **Disponibilità:** informazioni leggibili/scrivibili quando necessario; risorse usabili solo da chi ne ha diritto.
 4. **Tracciabilità:** individuazione di chi ha invocato un'operazione.
-5. **Accountability:** misurazione di quanto viene utilizzata una risorsa (*billing*).
+5. **Accountability:** misurazione di quanto viene utilizzata una risorsa (*billing*). Si intende la capacità di tracciare univocamente le azioni di un dato utente.
 6. **Auditability:** possibilità di verificare l'efficacia dei meccanismi di sicurezza utilizzati.
 7. **Forensics:** possibilità di provare che determinati attacchi hanno avuto luogo.
 8. **Privacy:** controllo su chi, come e se può utilizzare le proprie informazioni personali.
@@ -105,12 +105,12 @@ Direttiva dell'Unione Europea per la protezione delle organizzazioni in materia 
 
 * **Virus:** l'unica difesa è un **software antivirus costantemente aggiornato**. Riferimenti: **EICAR** (`http://www.eicar.com/`) e CRA.
 * **Trojan Horse:** difesa basata sullo scaricare software con attenzione, verificandone l'integrità tramite **firma digitale** e tenendosi informati (mailing list, siti web).
-* **Hoax e catene:** tecnicamente innocui ma pericolosi perché minano la fiducia nella rete e inducono comportamenti scorretti. Le slide rimandano alle liste CIAC: `http://ciac.llnl.gov/ciac/CIACHoaxes.html` e `http://ciac.llnl.gov/ciac/CIACChainLetters.html`.
+* **Hoax e catene:** tecnicamente innocui ma pericolosi perché minano la fiducia nella rete (messaggi falsi diffusi in rete per indurre l'utente ad inoltrarli, il danno è l'intasamento della rete) e inducono comportamenti scorretti. Le slide rimandano alle liste CIAC: `http://ciac.llnl.gov/ciac/CIACHoaxes.html` e `http://ciac.llnl.gov/ciac/CIACChainLetters.html`.
 * **SPAM:** si contrasta con filtri nei *Mail User Agent*. Gli amministratori devono evitare che i propri server diventino fonte involontaria di SPAM (rischio collasso server o inserimento in liste di proscrizione/blacklist).
 * **HTTP e Sicurezza:** il WWW è il servizio più critico. Le principali esposizioni riguardano **Cookies**, **programmi esterni** e **interfacce verso database**:
   * **Cookies (RFC 2109):** introdotti con Netscape 2.0, sono stringhe ASCII inviate dal server al browser e restituite dal client a ogni accesso successivo per tracciare le scelte utente e orientare il telemarketing.
   * **eTrust:** programma della EFF (`http://www.eff.org`) per definire uno standard di privacy online (i siti conformi espongono il logo eTrust).
-  * **Interazione con database (CGI):** le *Common Gateway Interfaces* generano pagine dinamiche interrogando database tramite linguaggi come PHP 4, Perl, C, Tcl/Tk, Python; sono pericolose perché comportano l'esecuzione di programmi esterni.
+  * **Interazione con database (CGI):** le *Common Gateway Interfaces* generano pagine dinamiche (standard per il quale il server web esegue programmi esterni per generare contenuti dinamici in risposta al client) interrogando database tramite linguaggi come PHP 4, Perl, C, Tcl/Tk, Python; sono pericolose perché comportano l'esecuzione di programmi esterni.
 
 ## CIA e classificazione dei dati
 
@@ -129,7 +129,7 @@ La classificazione organizza i dati in base al valore, alla sensibilità e agli 
 >
 > La figura evidenzia gli scopi della classificazione: individuare file sensibili, proteggere dati critici, tracciare i dati regolamentati, migliorare la ricerca e identificare dati duplicati o obsoleti.
 
-Le buone pratiche indicate nelle slide sono:
+Le buone pratiche sono:
 - classificare i dati e le risorse secondo il livello di riservatezza; applicare crittografia e autenticazione a più fattori e mantenere aggiornati permessi e liste di controllo degli accessi;
 - formare regolarmente i dipendenti sulla privacy, adattando la formazione agli standard aziendali e ai dati trattati nei diversi ruoli;
 - usare controllo delle versioni, registri, checksum e funzioni hash per controllare i dati durante elaborazione, trasferimento e archiviazione; limitare le modifiche con controlli granulari degli accessi;
@@ -138,11 +138,11 @@ Le buone pratiche indicate nelle slide sono:
 
 ## Vettori e categorie di attacco
 
-Un **vettore di attacco** è il metodo usato per accedere illegalmente a una rete, a un sistema o a una struttura, oppure per impedirne il funzionamento. Le slide distinguono vettori di ingegneria sociale elettronica, ingegneria sociale fisica e vulnerabilità tecniche, per esempio configurazioni errate. La catena di eventi che segue lo sfruttamento del vettore è il percorso di attacco.
+Un **vettore di attacco** è il metodo usato per accedere illegalmente a una rete, a un sistema o a una struttura, oppure per impedirne il funzionamento. La catena di eventi che segue lo sfruttamento del vettore è il percorso di attacco.
 
 Le categorie di attacchi più comuni comprendono:
-- **Attacchi interni:** coinvolgono dipendenti, collaboratori o partner, che spesso hanno accesso a dati sensibili. Possono essere intenzionali (furto di dati, sabotaggio, divulgazione per denaro, vendetta o spionaggio industriale) oppure non intenzionali, per incuria o pigrizia, ad esempio cadendo in phishing o *vishing* o usando password banali.
-- **Malware:** software concepito per danneggiare sistemi, reti o utenti, rubare dati o interrompere le operazioni. I virus si legano a file o programmi e si propagano quando vengono condivisi o eseguiti; possono corrompere file, rubare dati e danneggiare sistemi. I ransomware cifrano i file e chiedono denaro per la chiave di decifratura, bloccando sistemi e operazioni finché non viene pagato il riscatto. I trojan si presentano come software legittimi e possono creare backdoor per rubare dati, installare altro malware o assumere il controllo del dispositivo. I worm si replicano e diffondono in rete senza interazione umana, spesso sfruttando vulnerabilità dei sistemi operativi e infettando rapidamente molti dispositivi. Le botnet sono reti di dispositivi compromessi controllati da remoto, usate anche per attacchi DDoS, che sovraccaricano i sistemi con traffico illegittimo fino a renderli indisponibili.
+- **Attacchi interni:** coinvolgono dipendenti, collaboratori o partner, che spesso hanno accesso a dati sensibili. Possono essere intenzionali (furto di dati, sabotaggio, divulgazione per denaro, vendetta o spionaggio industriale) oppure non intenzionali, per incuria o pigrizia, ad esempio cadendo in phishing (truffa per la quale l'utente si fida del messaggio dell'attaccante e rivela dati sensibili) o *vishing* (stessa cosa del phishing ma attraverso la voce) o usando password banali.
+- **Malware:** software concepito per danneggiare sistemi, reti o utenti, rubare dati o interrompere le operazioni. I virus si legano a file o programmi e si propagano quando vengono condivisi o eseguiti; possono corrompere file, rubare dati e danneggiare sistemi. I ransomware cifrano i file e chiedono denaro per la chiave di decifratura, bloccando sistemi e operazioni finché non viene pagato il riscatto. I trojan si presentano come software legittimi e possono creare backdoor per rubare dati, installare altro malware o assumere il controllo del dispositivo. I worm si replicano e diffondono in rete senza interazione umana, spesso sfruttando vulnerabilità dei sistemi operativi e infettando rapidamente molti dispositivi (con conseguenti rallentamenti, saturazione delle risorse e possibile perdita dati). Le botnet sono reti di dispositivi compromessi controllati da remoto, usate anche per attacchi DDoS, che sovraccaricano i sistemi con traffico illegittimo fino a renderli indisponibili.
 - **Ingegneria sociale:** manipola le persone per ottenere informazioni o indurle ad azioni insicure. Il *phishing* usa e-mail o messaggi ingannevoli che sembrano legittimi per indurre a cliccare link dannosi, fornire credenziali o scaricare malware; può mirare a dipendenti con account privilegiati. Le frodi inducono persone o organizzazioni a divulgare dati riservati o fare pagamenti non autorizzati, per esempio fingendosi fornitori o dirigenti. Le truffe usano false pretese e senso di urgenza o paura per ottenere dati o denaro, come nelle false chiamate di assistenza tecnica o nelle finte lotterie. Le campagne di influenza diffondono disinformazione, spesso sui social media, per manipolare l'opinione pubblica o le decisioni e destabilizzare aziende o governi.
 - **Errori di progettazione:** errori di codifica o configurazioni scorrette possono lasciare falle sfruttabili. Un esempio è la SQL injection, in cui una query inserita in un campo o modulo viene passata al database per alterarlo o prenderne il controllo.
 
@@ -156,22 +156,22 @@ La trasformazione digitale aumenta la superficie d'attacco e rende più compless
 - **Sicurezza della rete:** protegge dispositivi, software e protocolli di comunicazione, mantenendo confidenzialità, integrità e disponibilità dei dati in transito. Le slide indicano i firewall come strumento principale: possono bloccare attacchi noti e prevenire quelli ignoti lasciando passare solo ciò che è indispensabile. Richiamano anche l'aggiornamento del personale tecnico sugli attacchi emergenti e sulle buone pratiche.
 - **Sicurezza delle informazioni:** previene, identifica e corregge attacchi alle informazioni, anche non digitali. La sicurezza dei dati ne è un sottoinsieme e riguarda conservazione e trasmissione fra sistemi, database e filesystem. Gli strumenti di *data loss prevention* possono automatizzare rilevazione e classificazione.
 - **Sicurezza del cloud:** protegge informazioni, applicazioni e servizi in cloud pubblico o privato. È spesso un'estensione delle regole aziendali; la difficoltà è dare accesso sicuro da client che possono essere poco protetti. Le slide citano *Identity and Access Management* (IAM) e *Multi-Factor Authentication* (MFA) per proteggere l'accesso.
-- **Dispositivi di accesso:** laptop, desktop, smartphone e tablet sono possibili punti d'ingresso. Per i laptop usati da remoto le slide citano antivirus e autenticazione a più fattori; per i dispositivi mobili, strumenti di *Mobile Device Management* (MDM).
+- **Dispositivi di accesso:** laptop, desktop, smartphone e tablet sono possibili punti d'ingresso. Per i laptop usati da remoto antivirus e autenticazione a più fattori; per i dispositivi mobili, strumenti di *Mobile Device Management* (MDM).
 - **Sicurezza delle applicazioni:** si applica il principio *security by design*, integrando la sicurezza fin dalla progettazione, mantenendo soluzioni semplici, rispettando il GDPR e adottando misure preventive. Un *Web Application Firewall* filtra il traffico dell'applicazione e può prevenire code injection e cross-site scripting.
 - **Zero trust:** nessun sistema, interno o esterno, è considerato affidabile per default. Si controllano gli accessi a ogni risorsa e si monitora l'intero ambiente, limitando i movimenti non autorizzati; l'identità va riconfermata quando si richiede accesso a una risorsa.
-- **Sicurezza OT e IoT:** la sicurezza *Operational Technology* protegge i sistemi che controllano processi fisici, come produzione, energia e trasporti. Per l'IoT, diffuso anche in smart city, domotica e auto a guida autonoma, le slide citano autenticazione dei dispositivi, cifratura delle comunicazioni, segmentazione e monitoraggio. La convergenza fra IoT e OT dà luogo a sistemi cyber-fisici.
+- **Sicurezza OT e IoT:** la sicurezza *Operational Technology* protegge i sistemi che controllano processi fisici, come produzione, energia e trasporti. Per l'IoT, diffuso anche in smart city, domotica e auto a guida autonoma, vanno applicati autenticazione dei dispositivi, cifratura delle comunicazioni, segmentazione e monitoraggio. La convergenza fra IoT e OT dà luogo a sistemi cyber-fisici.
 
 ## MITRE ATT&CK
 
 MITRE, ente fondato nel 1958 che gestisce centri di ricerca e sviluppo finanziati dal governo statunitense per affrontare sfide tecniche complesse, ha rilasciato nel 2015 il framework **ATT&CK** (*Adversarial Tactics, Techniques, and Common Knowledge*). È una base di conoscenze e un modello del comportamento degli aggressori, costruito su osservazioni reali. Nato per documentare le tattiche, tecniche e procedure (TTP) usate dopo la compromissione di sistemi Windows, si è esteso a Linux, macOS, dispositivi mobili, cloud e sistemi industriali.
 
-Il modello distingue tattiche (obiettivi a breve termine), tecniche (mezzi per raggiungerli), tecniche secondarie più specifiche e procedure osservate, con i relativi metadati. ATT&CK non elenca tutti i vettori possibili: le slide indicano CAPEC (`https://capec.mitre.org/`) e CWE (`https://cwe.mitre.org/`) come riferimenti più adatti ai pattern di attacco e alle debolezze comuni del software.
+Il modello distingue tattiche (obiettivi a breve termine), tecniche (mezzi per raggiungerli), tecniche secondarie più specifiche e procedure osservate, con i relativi metadati. ATT&CK non elenca tutti i vettori possibili: CAPEC (`https://capec.mitre.org/`) e CWE (`https://cwe.mitre.org/`) sono riferimenti più adatti ai pattern di attacco e alle debolezze comuni del software.
 
 Il **MITRE Cyber Analytics Repository (CAR)** (`https://car.mitre.org/`) raccoglie strumenti di analisi basati su ATT&CK. Per ciascuno documenta ipotesi, dominio operativo (host, rete o processo), tecniche e strategie collegate, glossario, pseudocodice (con implementazioni per Splunk ed EQL) e test. CAR include anche un modello dei dati osservabili e sensori per raccoglierli. I gruppi ATT&CK (`https://attack.mitre.org/groups`) sono cluster di attività monitorati con nomi comuni: organizzazioni diverse possono attribuire nomi differenti ad attività simili e le loro definizioni possono sovrapporsi solo in parte.
 
 ## IDS/IPS e framework NIST
 
-I sistemi **IDS** (*Intrusion Detection System*) e **IPS** (*Intrusion Protection System* nella slide introduttiva; *Intrusion Prevention System* nella slide su SNORT) aiutano a identificare o prevenire intrusioni. Le slide citano SNORT (`https://snort.org/`), soluzione open source con servizi aggiuntivi di Cisco e Talos, e SURICATA (`https://suricata.io/`), sistema di *Network Security Monitoring* sostenuto da OISF che analizza traffico Web, SSL/TLS e DNS.
+I sistemi **IDS** (*Intrusion Detection System*) e **IPS** (*Intrusion Prevention System*) aiutano a identificare o prevenire intrusioni. Le slide citano SNORT (`https://snort.org/`), soluzione open source con servizi aggiuntivi di Cisco e Talos, e SURICATA (`https://suricata.io/`), sistema di *Network Security Monitoring* sostenuto da OISF che analizza traffico Web, SSL/TLS e DNS.
 
 Il **NIST Cybersecurity Framework** è organizzato in cinque funzioni:
 - **Identify:** conoscere risorse, rischi e minacce; comprende gestione degli asset, valutazione e strategia del rischio, identità e controllo degli accessi, politiche, condivisione di informazioni sulle minacce e rilevamento di anomalie.
@@ -203,7 +203,7 @@ Un filtro di pacchetti analizza le intestazioni e decide il destino dei pacchett
 
 Le regole possono controllare intestazioni IP (indirizzo sorgente e destinazione, protocollo, flag e opzioni come *source routing* e frammentazione) e TCP/UDP (porte sorgente e destinazione e flag TCP). Le azioni illustrate sono `ACCEPT` e `DROP`: quest'ultimo scarta il pacchetto senza avvisare il mittente oppure lo rifiuta con una risposta, per esempio *host unreachable*.
 
-Il filtro può agire sul traffico in ingresso, per proteggere il sistema locale usando anche l'interfaccia da cui arriva il pacchetto, o in uscita, per gestire il traffico generato localmente. La tabella `filter` ha tre catene:
+Il filtro può agire sul traffico in ingresso, per proteggere il sistema locale usando anche l'interfaccia da cui arriva il pacchetto, o in uscita, per gestire il traffico generato localmente. La tabella `filter` ha tre catene (liste di regole):
 - `INPUT`: pacchetti destinati al sistema locale;
 - `OUTPUT`: pacchetti generati dai processi locali;
 - `FORWARD`: pacchetti inoltrati fra interfacce.
@@ -229,28 +229,24 @@ iptables -A FORWARD -p tcp --syn -m limit 1/s -j ACCEPT
 iptables -A FORWARD -p icmp --icmp-type echo-request -m limit 1/s -j ACCEPT
 ```
 
+> [!info] In altre parole
+> Le **catene** sono sequenze di regole attraverso cui il kernel fa passare i pacchetti per decidere cosa farne.
+> 
+> Le tre catene principali sono:
+> 
+> - **INPUT**: gestisce i pacchetti destinati al computer locale.
+>     
+> - **FORWARD**: gestisce i pacchetti che devono attraversare il computer per raggiungere un'altra macchina o interfaccia. Richiede che il forwarding sia attivo.
+>     
+> - **OUTPUT**: gestisce i pacchetti generati da processi locali prima che vengano inviati in rete.
+>     
+> 
+> Ogni catena contiene regole che verificano determinate **condizioni** (es. indirizzo IP, porta, protocollo) e applicano un'**azione** (es. ACCEPT, DROP, REJECT).
+> 
+> **In sintesi:** le catene stabiliscono il percorso di valutazione dei pacchetti, mentre le regole definiscono quali pacchetti accettare, scartare o inoltrare.
+
 ## Audit e sistemi automatici
 
 L'**audit** controlla e analizza la gestione e l'amministrazione dei sistemi. I log delle attività del sistema operativo, delle applicazioni e degli utenti sono la fonte primaria per rilevare attacchi e intrusioni. Devono contenere dati sufficienti a stabilire quando è avvenuto un evento e chi lo ha causato; la granularità dipende dal livello di sicurezza richiesto e dallo spazio disponibile. Un'azione eseguita da un utente a un'ora insolita può essere un segnale d'allarme. L'efficacia dell'audit dipende dai dati raccolti e dalla precisione dell'analisi; l'amministratore deve verificare che la registrazione sia configurata correttamente.
 
 Software specializzati possono analizzare i dati di audit e identificare intrusioni durante o dopo un attacco. Alcuni riconoscono attacchi noti; altri individuano attività anomale. Le slide indicano come possibile evoluzione l'uso di metodi di analisi, comprese reti neurali, per inferire anomalie nell'attività dei sistemi e nelle modifiche ai file.
-
-## Capitolo finale dal libro: Network Security Essentials
-
-Il capitolo 1 di *Network Security Essentials* (William Stallings, 6ª edizione, 2017) distingue meglio alcuni obiettivi e metodi della sicurezza.
-
-*Integrità dei dati* significa che dati e programmi sono modificati solo nei modi autorizzati; *integrità del sistema* significa che il sistema continua a svolgere la funzione prevista senza manipolazioni non autorizzate. Il libro separa inoltre la riservatezza dei dati dalla *privacy*, che riguarda il controllo delle persone su quali informazioni che le riguardano siano raccolte, conservate e divulgate. Aggiunge *autenticità* (verificare che identità, messaggio e origine siano genuini) e *accountability* (ricondurre un'azione in modo univoco a chi l'ha compiuta, anche tramite registri utili per indagini forensi).
-
-Il libro distingue gli attacchi in:
-- **Passivi:** osservano comunicazioni per leggere i contenuti o ricavare informazioni dai flussi di traffico. Sono difficili da rilevare; la difesa punta soprattutto a prevenirli, per esempio con la cifratura.
-- **Attivi:** alterano i dati o creano flussi falsi. Comprendono impersonificazione (*masquerade*), ripetizione (*replay*), modifica dei messaggi e negazione del servizio. Sono difficili da prevenire in assoluto; la difesa mira a rilevarli e a ripristinare il servizio.
-
-Nell'architettura X.800, un **servizio di sicurezza** applica una politica di sicurezza per proteggere risorse o trasferimenti; un **meccanismo** realizza uno o più servizi. X.800 raccoglie cinque categorie e quattordici servizi specifici. Tra questi, il libro distingue l'autenticazione dell'entità comunicante dall'autenticazione dell'origine dei dati; l'integrità può riguardare una connessione o un singolo blocco; il non-ripudio può fornire prova dell'origine o della ricezione. Fra i meccanismi specifici cita cifratura, firma digitale, controllo degli accessi, verifica d'integrità, scambio di autenticazione, inserimento di traffico per ostacolare l'analisi dei flussi, controllo del routing e notarizzazione tramite terza parte fidata. I meccanismi pervasivi comprendono funzionalità fidate, etichette di sicurezza, rilevamento degli eventi, audit trail e recupero.
-
-I principi di progettazione sicura indicati dal libro sono: mantenere i meccanismi semplici (*economy of mechanism*); negare l'accesso per impostazione predefinita (*fail-safe defaults*); verificare ogni accesso (*complete mediation*); rendere aperto il progetto del meccanismo, mantenendo segrete le chiavi; richiedere privilegi distinti quando opportuno (*separation of privilege*); assegnare solo i permessi necessari (*least privilege*); ridurre i meccanismi condivisi; rendere le misure comprensibili e utilizzabili; isolare componenti e privilegi; incapsulare i dati; organizzare i controlli in moduli aggiornabili; applicare più livelli di difesa (*layering*); fare in modo che il sistema si comporti come gli utenti si aspettano (*least astonishment*).
-
-La **superficie d'attacco** è l'insieme delle vulnerabilità raggiungibili e sfruttabili. Può essere di rete (protocolli, porte e servizi esposti), software (codice di applicazioni, utility e sistemi operativi) o umana (errori, ingegneria sociale e personale fidato). Ridurla aiuta a stabilire le priorità di verifica e rafforzamento; insieme alla difesa a più livelli riduce il rischio.
-
-Un **albero di attacco** rappresenta in forma gerarchica un obiettivo come radice e i possibili sotto-obiettivi e modi per raggiungerlo come rami e foglie. Un nodo AND richiede tutti i sotto-obiettivi, un nodo OR ne richiede almeno uno; i rami possono indicare difficoltà o costo. L'albero aiuta a individuare vulnerabilità e a scegliere contromisure.
-
-Nel modello generale di sicurezza di rete, mittente e destinatario comunicano attraverso un canale e un protocollo; una trasformazione di sicurezza protegge il messaggio usando informazioni segrete, per esempio una chiave. Una terza parte fidata può distribuire tali informazioni o arbitrare controversie. Il progetto deve quindi definire la trasformazione, generare il segreto, distribuirlo in modo sicuro e specificare il protocollo con cui le parti lo usano.
