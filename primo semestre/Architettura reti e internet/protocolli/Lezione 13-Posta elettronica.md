@@ -1,4 +1,4 @@
-# Posta elettronica
++# Posta elettronica
 
 ## Architettura del servizio e componenti
 
@@ -100,7 +100,7 @@ La struttura originaria di un messaggio email (RFC 822, aggiornato da RFC 5322) 
 - **Autenticazione forte del mittente:** credenziali verificate o certificati digitali per impedire lo spoofing dell'identità.
 
 *Flusso di trasmissione e ricevute:*
-1. **Accettazione:** il mittente invia il messaggio al proprio provider PEC. Il provider valida l'identità e rilascia la *ricevuta di accettazione* (firmata digitalmente dal gestore in formato testo e XML), che attesta data, ora e destinatari.
+1. **Accettazione:** il mittente invia il messaggio al proprio provider PEC. Il provider valida l'identità e rilascia la *ricevuta di accettazione* (firmata digitalmente dal gestore in formato testo e XML), che attesta data, ora e destinatario.
 2. **Busta di trasporto:** il provider del mittente incapsula il messaggio originale, gli allegati e i metadati di spedizione all'interno di una *busta di trasporto* firmata digitalmente con la propria chiave privata per garantirne l'integrità.
 3. **Inoltro tra gestori:** la busta di trasporto viene trasferita in modo sicuro al provider PEC del destinatario.
 4. **Consegna:** il provider del destinatario deposita la busta di trasporto nella casella dell'utente e genera istantaneamente la *ricevuta di avvenuta consegna*.

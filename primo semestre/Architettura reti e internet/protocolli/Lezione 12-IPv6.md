@@ -7,7 +7,7 @@
 Le motivazioni storiche e architetturali che hanno guidato la nascita di IPv6 includono:
 
 - **Esaurimento dello spazio di indirizzamento IPv4:** l'indirizzamento a 32 bit ($2^{32} \approx 4.3 \times 10^9$ indirizzi) è risultato insufficiente a fronte della crescita globale di Internet, degli apparati mobili e dell'Internet of Things.
-- **Limiti architetturali del [[Lezione 11-SNMP e DHCP#Network Address Translation (NAT)|NAT]]:** l'uso massiccio del NAT ha introdotto pesante carico computazionale sui router, la violazione del principio *end-to-end* originale della rete, l'impossibilità di raggiungere direttamente nodi interni e forti complicazioni per protocolli server, peer-to-peer e comunicazioni cifrate punto-punto.
+- **Limiti architetturali del [[Lezione 11-SNMP, DHCP e NAT#Network Address Translation (NAT)|NAT]]:** l'uso massiccio del NAT ha introdotto pesante carico computazionale sui router, la violazione del principio *end-to-end* originale della rete, l'impossibilità di raggiungere direttamente nodi interni e forti complicazioni per protocolli server, peer-to-peer e comunicazioni cifrate punto-punto.
 - **Spazio di indirizzamento a 128 bit:**
   - $2^{128} \approx 3.4 \times 10^{38}$ indirizzi teorici (circa $10^{30}$ indirizzi per ciascun abitante del pianeta).
   - Ripristino della vera connettività globale diretta: nessun host necessita di essere nascosto dietro NAT; ogni dispositivo possiede un indirizzo pubblico univoco e può agire sia da client che da server.
@@ -255,8 +255,6 @@ Poiché la transizione globale da IPv4 a IPv6 non può avvenire con un passaggio
 - **Ottimizzazione del routing globale:**
   - Tabella BGP8 limitata strutturalmente a una singola voce per ASN (circa 175.000 voci contro le oltre 900.000 attuali di BGP4), con prefisso minimo `/16`.
   - Protocolli BGP8, OSPF8 e IS-IS8 basati su una metrica a 32 bit determinata da 7 parametri telemetrici: RTT, perdita pacchetti, finestra di congestione TCP, stabilità della sessione, capacità del link, policy economica e distanza geografica.
-
-*Osservazione:* in quanto documento *draft-thain-ipv8-00*, si tratta di una bozza individuale sperimentale e non di uno standard adottato o ratificato dall'IETF.
 
 ## Confronto sinottico finale: IPv4 vs IPv6
 

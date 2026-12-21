@@ -102,6 +102,10 @@ Quando un client richiede la risoluzione di un nome non presente nella memoria c
 - **Risoluzione ricorsiva:** il server DNS interrogato si fa interamente carico della risoluzione per conto del client. Se non possiede l'informazione, contatta a catena gli altri server fino a ottenere la risposta definitiva, restituendola al richiedente.
 - **Risoluzione iterativa:** se il server interrogato non è autoritativo per la zona, restituisce al chiamante l'indirizzo del server DNS gerarchicamente più vicino (un *referral*), delegando al client o al resolver locale il compito di effettuare l'interrogazione successiva.
 
+> [!info] In altre parole
+> - **Risoluzione ricorsiva ("ci pensa il server"):** Il server DNS interrogato si fa **interamente carico della ricerca** per conto del client[1]. Se non conosce la risposta, contatta a catena gli altri server (partendo dai _Root Name Server_ fino al server autoritativo del dominio) finché non ottiene il risultato definitivo da restituire al richiedente[1][2].
+> - **Risoluzione iterativa ("ti indico il prossimo server"):** Se il server interrogato non è autoritativo per quella zona, non prosegue la ricerca ma restituisce l'indirizzo del **server DNS gerarchicamente più vicino** (_referral_)[1]. Spetta quindi al client (o al resolver locale) inviare l'interrogazione successiva al server indicato
+
 <div style="display: flex; justify-content: center;">
   <img src="images/slide-dns-13.png" width="500">
 </div>
@@ -166,7 +170,7 @@ teseo.unipg.it is 141.250.1.7
 ```
 
 > [!warning] Attenzione:
-> Se l'host ottiene i parametri di rete via [[Lezione 11-SNMP e DHCP#Protocollo DHCP|DHCP]], il file `/etc/resolv.conf` viene sovrascritto a ogni rinnovo o connessione con i parametri inviati dal server DHCP.
+> Se l'host ottiene i parametri di rete via [[Lezione 11-SNMP, DHCP e NAT#Protocollo DHCP|DHCP]], il file `/etc/resolv.conf` viene sovrascritto a ogni rinnovo o connessione con i parametri inviati dal server DHCP.
 
 Altri file di controllo del client includono `/etc/host.conf` e `/etc/nsswitch.conf`, che definiscono l'ordine di precedenza tra risoluzione statica (`files`) e dinamica (`dns`).
 

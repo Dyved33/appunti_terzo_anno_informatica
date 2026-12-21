@@ -1,6 +1,6 @@
 # SNMP, DHCP e NAT
 
-## Protocollo SNMP
+## Protocollo SNMP (Simple Network Management Protocol)
 
 *Definizione:* protocollo applicativo standard per il monitoraggio e la gestione di nodi, apparati di rete (router, switch, hub, access point), server e stampanti in un ambiente TCP/IP.
 
@@ -159,6 +159,23 @@ SNMP definisce 7 tipi di messaggi per svolgere queste funzioni: 6 di query ed 1 
 ## Strumenti di gestione: Nagios
 
 Nagios è un sistema di supervisione open source ampiamente utilizzato che si integra nativamente con SNMP. Sfrutta architetture a plugin per inviare interrogazioni SNMP ad agenti remoti, aggregare gli allarmi, generare notifiche automatiche (email/SMS) ed esporre cruscotti web interattivi sullo stato dell'infrastruttura.
+
+> [!info] In altre parole
+> **SNMP (** **Simple Network Management Protocol** **)** è il protocollo applicativo standard per il monitoraggio e la gestione remota di nodi, apparati di rete (router, switch, access point), server e stampanti in ambiente TCP/IP[1]. Consente agli amministratori di controllare lo stato di salute dei dispositivi, raccogliere statistiche, modificare parametri operativi e ricevere notifiche tempestive di guasti o anomalie[1].
+> 
+> ### **1. Architettura (5 elementi cardine)**
+> 
+> - **Agent (** **Managed Nodes** **):** processo demone su ciascun apparato gestito che raccoglie lo stato locale e risponde alle richieste sulla porta **UDP 161**[2].
+> - **Manager (** **Network Management Station – NMS** **):** stazione di controllo centrale che interroga gli agenti, elabora allarmi e invia comandi di configurazione[2].
+> - **MIB (** **Management Information Base** **):** archivio concettuale contenente tutte le variabili e gli oggetti gestibili del dispositivo[2][3].
+> - **Protocollo SNMP:** formalizza i messaggi di interrogazione, risposta e allarme asincrono[2].
+> - **SMI (** **Structure of Management Information** **):** stabilisce le regole di denominazione, tipizzazione e codifica delle variabili nella MIB[2][4].
+> 
+> ### **2. Modello dei dati: SMI, ASN.1, OID e MIB**
+> 
+> - **Codifica (ASN.1 e BER):** La SMI utilizza un sottoinsieme dello standard **ASN.1** (tipi come `INTEGER`, `BIT STRING`, `OCTET STRING`, `NULL`, `OBJECT IDENTIFIER`) e la codifica binaria **BER** (_Basic Encoding Rules_), basata su identificatore, lunghezza e campo dati[4].
+> - **Albero degli OID (** **Object Identifier** **):** Ogni risorsa è identificata univocamente da un cammino gerarchico numerico con prefisso canonico **1.3.6.1.2.1** (`iso.org.dod.internet.mgmt.mib-2`), aggiungendo `.0` per le istanze scalari[3][7].
+> - **Gruppi MIB:** La MIB II (RFC 1213) definisce 175 oggetti suddivisi in categorie (tra cui `system`, `interfaces`, `ip`, `icmp`, `tcp`, `udp`, `egp`, `transmission`, `snmp`)[8][9]. Tutti i comandi di gestione sono espressi come operazioni di lettura o scrittura su queste variabili (ad esempio, impostare a `0` il contatore di spegnimento per riavviare un apparato)[9][10].
 
 ---
 

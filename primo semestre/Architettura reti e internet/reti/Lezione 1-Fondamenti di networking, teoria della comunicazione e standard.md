@@ -86,7 +86,7 @@ Formulato originariamente da Claude Shannon dei Bell Laboratories e da Warren We
 
 **Il teorema di Nyquist-Shannon.** La velocità di trasmissione è limitata da due fattori indipendenti: il **teorema di Nyquist** fissa il massimo numero di simboli trasmissibili al secondo in una banda di larghezza $B$, e con $M$ livelli di ampiezza la velocità è $2B \log_2 M$; il **teorema di Shannon** fissa il limite dovuto al rumore, $C = B \log_2 (1 + S/N)$ con $S/N$ il rapporto segnale/rumore, in bit al secondo.
 
-**Campionamento e quantizzazione.** Per trasformare un segnale analogico in numeri si campiona il segnale a una frequenza almeno doppia della sua frequenza massima (criterio di Nyquist), si quantizza ogni campione in uno dei $2^b$ livelli di un quantizzatore a $b$ bit e infine si codificano i livelli in bit. La quantizzazione introduce un errore tanto più piccolo quanti più bit si usano, a fronte di una velocità in bit proporzionale a $b$.
+**Campionamento e quantizzazione.** Per trasformare un segnale analogico in numeri si campiona (cioè si converte un segnale continuo nel tempo in un segnale discreto misurandone l'ampiezza a intervalli temporali regolari) il segnale a una frequenza almeno doppia della sua frequenza massima (criterio di Nyquist), si quantizza  (approssimare le ampiezze continue dei campioni a un numero finito di livelli discreti) ogni campione in uno dei $2^b$ livelli di un quantizzatore a $b$ bit e infine si codificano i livelli in bit. La quantizzazione introduce un errore tanto più piccolo quanti più bit si usano, a fronte di una velocità in bit proporzionale a $b$.
 
 **Multiplexing.** Su un singolo mezzo ad alta capacità si trasmettono più comunicazioni indipendenti dividendone la capacità:
 
@@ -290,5 +290,4 @@ Ciascun livello elabora e scambia una propria specifica unità di dati denominat
      - **Livello 2 (Data Link):** acquisisce la trama, verifica l'integrità (CRC) e decapsula il pacchetto di rete rimuovendo header e trailer di livello 2.
      - **Livello 3 (Network):** esamina l'indirizzo IP di destinazione nell'header del pacchetto, consulta la propria tabella di instradamento (*routing table*), seleziona l'interfaccia di uscita ottimale (*forwarding*) e re-incapsula il pacchetto in una nuova trama di livello 2 adatta al link successivo.
    - I nodi intermedi sono **del tutto trasparenti rispetto ai livelli 4-7**: non ispezionano né modificano i dati di trasporto o di applicazione, garantendo la netta separazione tra il trasporto dati dell'utente e l'infrastruttura di instradamento.
-
 

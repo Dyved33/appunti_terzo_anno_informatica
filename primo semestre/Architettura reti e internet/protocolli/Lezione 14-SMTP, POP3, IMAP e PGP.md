@@ -16,6 +16,31 @@ Una volta attivato il canale trasmissivo, l'SMTP-sender invia il comando MAIL in
 
 L'argomento del comando MAIL indica chi manda il mail (crea un reverse-path implementando una return route, sulla quale verranno istradati eventuali messaggi di errore). L'argomento del comando RCPT indica invece chi è il destinatario del mail (crea un forward-path implementando una source route). Quando un messaggio è inviato a più utenti, viene inviata una sola copia per tutti i destinatari di uno stesso host. I comandi di mail hanno una sintassi rigida, così come i codici di errore.
 
+> [!info] In altre parole
+> ### **1. Trasporto e indipendenza dalla rete**
+> 
+> - **Protocollo su TCP:** Opera al livello applicativo appoggiandosi a TCP. I server ricevono normalmente sulla **porta 25**, mentre i client usano la **porta 587** (_submission_) per inviare i messaggi.
+> - **Indipendenza dal tipo di rete:** SMTP riesce a funzionare su reti diverse perché dialoga attraverso un ambiente di comunicazione tra processi (**IPCE**, _Interprocess Communication Environment_), rendendo il trasferimento indipendente dall'infrastruttura sottostante.
+> 
+> ### **2. Come avviene il dialogo tra trasmettitore e ricevente**
+> 
+> - **Canale bidirezionale:** Quando un utente invia un'email, si apre un canale bidirezionale tra l'**SMTP-sender** (chi trasmette) e l'**SMTP-receiver** (chi riceve, che può essere il server finale oppure un server intermedio).
+> - **Dialogo passo-passo (bloccante):** I comandi e le risposte hanno una sintassi rigida. Il _sender_ invia **un comando alla volta** e attende la **risposta numerica a tre cifre** del _receiver_ prima di poter proseguire.
+> 
+> ### **3. La sequenza dei comandi principali**
+> 
+> 1. **MAIL** **(Chi invia):** Specifica il mittente e definisce un **reverse-path** (una _return route_), cioè il percorso di ritorno su cui verranno eventualmente inviati i messaggi di errore. Se il server ricevente è pronto a ricevere posta, risponde `OK`.
+> 2. **RCPT** **/** **RCPT TO** **(Chi riceve):** Specifica il destinatario e definisce il **forward-path** (una _source route_).
+> 
+> - Se il destinatario non è valido o non è accettato, il server rifiuta **solo quel destinatario**, senza interrompere l'intera sessione.
+> - Si possono inviare **più comandi** **RCPT TO** **consecutivi** per indicare più destinatari prima di passare al testo dell'email.
+> 
+> 3. **DATA** **(Il contenuto):** Trasmette il corpo del messaggio e lo chiude con una sequenza speciale di terminazione. Se i dati vengono interpretati correttamente, il _receiver_ conferma con `OK`.
+> 
+> ### **4. Ottimizzazione per più destinatari**
+> 
+> - Se lo stesso messaggio è indirizzato a più utenti che si trovano sullo **stesso host**, SMTP invia **una sola copia** dell'email per tutti loro invece di trasmetterla più volte.
+
 ### Comandi SMTP
 
 | Comando | Sintassi |
@@ -422,7 +447,7 @@ S: a005 OK SUMEX-AIM.Stanford.EDU Interim Mail Access Protocol Service logout
 
 ## Posta elettronica privata
 
-Per molte applicazioni è necessario garantire a priori la segretezza dei messaggi di posta elettronica. La crittografia e i certificati digitali consentono di fornire questa possibilità. Vecchi norme restrittive sulla possibilità di esportare algoritmi di crittografia stanno progressivamente venendo meno.
+Per molte applicazioni è necessario garantire a priori la segretezza dei messaggi di posta elettronica. La crittografia e i certificati digitali consentono di fornire questa possibilità. Vecchie norme restrittive sulla possibilità di esportare algoritmi di crittografia stanno progressivamente venendo meno.
 
 **GnuPG** è il prodotto Open Source che permette di gestire la crittografia nei messaggi e la firma digitale. Storicamente il prodotto che per primo ha dato una importante risposta alla domanda di applicativi per posta elettronica cifrata è stato Pretty Good Privacy (PGP).
 
@@ -469,7 +494,7 @@ PGP si basa su una coppia di chiavi, denominate pubblica e privata. La chiave pr
 **Invio del messaggio:**
 - PGP sintetizza il messaggio con MD5
 - PGP crea una session key, una chiave privata che ha validità per la sola sessione (one-time-only secret key) dato da un numero generato in maniera random (es. in base al movimento del mouse)
-- Il testo in chiaro viene cifrato usando la session key con un algoritmo di cifratura a chiave privata
+- Il testo in chiaro viene cifrato usando la session key con un algoritmo di cifratura a chiave simmettrica
 - La session key viene a sua volta crittografata usando la chiave pubblica del destinatario e aggiunta al testo cifrato in trasmissione verso il destinatario
 
 **Ricezione del messaggio:**

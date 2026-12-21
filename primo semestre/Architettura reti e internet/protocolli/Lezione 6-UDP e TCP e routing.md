@@ -3,7 +3,7 @@
 ## User Datagram Protocol (UDP)
 
 *Definizione:* UDP è un protocollo di trasporto molto semplice, di trasmissione e ricezione di datagram, che offre due servizi all'IP:
-- **Multiplexing:** permette la condivisione su un host dei datagram IP che provengono da diversi host
+- **Multiplexing:** permette la condivisione su un host dei datagram IP che provengono da diversi host (identifica cioè il processo in esecuzione in base alla porta alla quale possono mandare datagrammi molteplici host)
 - **Controllo dell'errore sui dati**
 
 UDP conosce il metodo per distinguere tra le diverse applicazioni che vengono eseguite sull'host.
@@ -315,6 +315,21 @@ Nel nuovo schema non veniva supportato il *Partial Core*: pacchetti destinati a 
 L'architettura del Core routing assume un insieme di router centralizzati che contengono le informazioni su tutte le possibili destinazioni di Internet. I sistemi di Core funzionano bene per delle Internet che abbiano un singolo backbone amministrato centralmente. Se la topologia della rete viene estesa a più backbone il routing diventa complesso; se si tenta di dividere l'architettura in modo tale che tutti i router usino una default route si introducono potenziali routing loop.
 
 La soluzione adottata è il *Core Routing*, dove i router del Core System conoscono le destinazioni di tutte le reti. Un meccanismo consente ai router di contattare i Core router per conoscere le informazioni di routing e apprendere gli aggiornamenti automaticamente. Due sono gli algoritmi utilizzati per distribuire gli aggiornamenti di routing: *Distance-vector* e *Link-state*.
+
+> [!info] In altre parole
+> Il **Core routing** è un'architettura di instradamento pensata per reti (come l'Internet originale) basate su un **singolo backbone amministrato centralmente**[1][2]. L'idea di fondo è concentrare la conoscenza completa della rete in un nucleo centrale di apparati[1][2].
+> 
+> ### **Come funziona**
+> 
+> - **Router centrali (Core System):** Un insieme di router centralizzati conosce e conserva le informazioni su **tutte** le possibili destinazioni di rete[1][2].
+> - **Router periferici:** I router esterni al nucleo conoscono soltanto le reti locali a cui sono direttamente collegati e si affidano ai core router come punto centrale per inoltrare il resto del traffico[1][3].
+> - **Aggiornamento delle rotte:** Un apposito meccanismo permette ai router di contattare i core router per ricevere le informazioni di routing e apprendere gli aggiornamenti in modo automatico, utilizzando algoritmi di tipo **Distance-vector** o **Link-state**[2].
+> 
+> ### **Quali problemi risolve**
+> 
+> - **Evita pacchetti intrappolati e** **routing loop** **:** Quando i router hanno solo informazioni parziali e si affidano interamente a una _default route_, si possono generare inconsistenze, potenziali **routing loop**[2][3], oppure pacchetti destinati a reti inesistenti che continuano a girare nella rete fino allo scadere del TTL[1][4]. Avendo dei core router che conoscono l'intera mappa delle destinazioni, si elimina questa incertezza all'interno di un'infrastruttura a dorsale unica[1][2].
+> 
+> _(Limiti: sebbene risolva questi problemi su piccola scala, l'architettura_ **non scala** _al crescere del traffico e degli ISP con dorsali indipendenti, perché i core router diventano un_ **collo di bottiglia** _e non permettono scorciatoie dirette tra reti periferiche_[2][4]*.)*
 
 ### Algoritmo Distance-vector
 

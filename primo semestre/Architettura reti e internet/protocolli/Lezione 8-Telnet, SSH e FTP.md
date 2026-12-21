@@ -143,7 +143,7 @@ Nel trasferimento dati, il ruolo di chi effettua la connessione TCP si inverte a
 - **Modalità attiva (Active Mode):**
   1. Il client apre una porta locale non privilegiata $N$ per la connessione dati e invia al server sulla connessione di controllo il comando `PORT IP,p1,p2` specificando il proprio indirizzo e la porta $N = p1 \times 256 + p2$.
   2. Il server dà inizio alla connessione dati partendo dalla porta TCP 20 verso la porta $N$ indicata dal client.
-  3. *Limite:* se il client si trova dietro un firewall o un router [[Lezione 11-SNMP e DHCP#Network Address Translation (NAT)|NAT]], la connessione in ingresso avviata dal server verso la porta interna del client viene respinta o bloccata.
+  3. *Limite:* se il client si trova dietro un firewall o un router [[Lezione 11-SNMP, DHCP e NAT#Network Address Translation (NAT)|NAT]], la connessione in ingresso avviata dal server verso la porta interna del client viene respinta o bloccata.
 
 <div style="display: flex; justify-content: center;">
   <img src="images/slide-telnet-17.png" width="500">
@@ -295,3 +295,9 @@ Funzionalità che consente di incapsulare e instradare qualsiasi connessione TCP
 - **Local port forwarding (`-L`):** il client SSH apre una porta locale e inoltra tutto il traffico ricevuto verso una specifica porta dell'host remoto passando per il tunnel SSH.
 - **Remote port forwarding (`-R`):** il server SSH apre una porta remota e inoltra le connessioni in ingresso verso una porta accessibile dal client.
 - **Dynamic port forwarding (`-D`):** configura il client SSH come server proxy SOCKS locale, consentendo a browser e applicazioni di instradare dinamicamente qualsiasi traffico TCP attraverso la macchina remota.
+
+> [!info] In parole semplici
+> - **Local (** **-L** **) – "Dal mio PC verso il server":** Apri una porta **sul tuo PC** per raggiungere un servizio che si trova sulla rete del server remoto.
+> - **Remote (** **-R** **) – "Dal server verso il mio PC":** Apri una porta **sul server remoto** per permettere a chi sta dall'altra parte di raggiungere un servizio che si trova sul tuo PC (o nella tua rete).
+> - **Dynamic (** **-D** **) – "Tutto il traffico tramite proxy":** Invece di collegare una sola porta specifica, crei un **proxy locale** che fa passare attraverso il server remoto tutto il traffico delle tue applicazioni (come il browser).
+

@@ -379,7 +379,7 @@ Esempio:
 > 
 > #### **A cosa serve**
 > 
-> RARP svolge esattamente la funzione opposta ad ARP: permette a un dispositivo che conosce il proprio indirizzo fisico (MAC address), ma non conosce ancora il proprio **indirizzo IP**, di ricavarlo[3][9]. Negli appunti è citato il caso tipico delle **workstation diskless** (prive di disco locale), che all'avvio devono ottenere la propria configurazione e caricare il sistema operativo da un server[4].
+> RARP svolge esattamente la funzione opposta ad ARP: permette a un dispositivo che conosce il proprio indirizzo fisico (MAC address), ma non conosce ancora il proprio **indirizzo IP**, di ricavarlo[3][9].
 > 
 > #### **Come funziona**
 > 

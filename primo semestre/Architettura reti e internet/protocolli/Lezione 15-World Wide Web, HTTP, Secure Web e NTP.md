@@ -125,6 +125,17 @@ Una **pagina dinamica** è un documento HTML generato da un'**Applicazione Web**
 * **Application Mapping:** il web server usa l'estensione del file richiesto (es. `.php`, `.py`, `.jsp`, `.aspx`) e una lista di *application mapping* per scegliere l'application server corretto; se l'estensione non è mappata, il file torna al browser senza elaborazione.
 * **Round Trip e Variabili di Sessione:** il ciclo lato server da *HTTP request* a *HTTP response* è detto **round trip**. Al termine, l'applicazione termina e disalloca i dati; poiché HTTP è *stateless*, si usano **variabili di sessione** per conservare i dati tra connessioni successive.
 
+> [!info] In altre parole
+> - **Come il Web Server gestisce le richieste (Architetture):**
+> 	- **Prefork (più "pesante"):** Per ogni utente che chiede una pagina, il server crea un **processo** separato. Per non perdere tempo a crearlo ogni volta da zero, tiene già pronti alcuni processi di riserva (_pool_).
+> 	- **Threaded (più "leggero"):** Invece di avviare un processo intero per ogni richiesta, usa un **thread** (un "sotto-processo" molto più leggero), risparmiando memoria e lavoro al server.
+> - **Come capisce se deve elaborare un file (Application Mapping):**
+> 	- Il web server controlla l'estensione del file richiesto (ad esempio `.php` o `.py`) e guarda in una tabella di abbinamenti a quale **application server** passarlo per eseguirlo.
+> 	- Se l'estensione non è in quella lista, il server non lo elabora affatto e lo invia direttamente al browser così com'è.
+> - **Cosa succede tra una pagina e l'altra (Round Trip e Sessione):**
+> 	- Un **round trip** è il singolo giro completo sul server: arriva una richiesta, viene elaborata e parte la risposta.
+> 	- Appena risponde, l'applicazione sul server "dimentica" tutto e libera i dati dalla memoria. Poiché HTTP non ricorda le connessioni precedenti (_stateless_), si usano le **variabili di sessione** per tenere in memoria le informazioni dell'utente da una pagina all'altra.
+
 ### Esempi di scripting server-side: CGI e PHP
 
 **1. CGI (Common Gateway Interface) in C:** richiede la compilazione del sorgente `prova.c` nell'eseguibile `prova.cgi` richiamato dal form HTML (`ACTION="./prova.cgi" METHOD="post"`).
@@ -261,6 +272,8 @@ Protocollo standard IETF (RFC 2246, RFC 5246) che opera sopra il livello Transpo
 > [!info] Descrizione immagine (Slide 173)
 > Schema dello **Stack TCP/IP con TLS**: mostra il livello `SSL/TLS` posizionato tra il livello *Application* (SNMP, HTTP, NNTP) e il livello *Transport* (TCP), sopra *Internet* (IP) e *Network Interface*.
 
+> [!info] Differenza tra SSL e TLS
+> La logica di fondo è la stessa: **handshake** (negoziare versione, cipher suite e certificati) → **scambio di chiavi** (generare un segreto condiviso) → **crittografia simmetrica** per i dati. ⁠ Le differenze sono nei dettagli.
 
 ## Network Time Protocol (NTP)
 
