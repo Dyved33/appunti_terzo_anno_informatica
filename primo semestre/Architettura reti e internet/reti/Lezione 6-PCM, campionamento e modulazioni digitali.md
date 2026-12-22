@@ -184,3 +184,10 @@ Riassumendo:
 
 - un valore EVM% di 0,10 (10%) rappresenta un segnale peggiore rispetto ad un altro con EVM% di 0,05 (5%);
 - un valore EVM di −10 dB rappresenta un segnale peggiore rispetto ad un altro con EVM di −20 dB.
+
+> [!info] In poche parole
+> - **Diagramma a costellazione (piano I= In-fase Q= Quadratura):** (Indicano i due segnali modulati in cui viene suddiviso il segnale digitale trasmesso utilizzano due portanti della stessa frequenza **sfasate di 90°** tra loro, proprietà che permette ai due segnali di viaggiare insieme senza interferire l'uno con l'altro) È una "mappa" su un piano cartesiano (con due assi indipendenti, **I** e **Q**) che mostra tutte le posizioni ideali in cui dovrebbe cadere il segnale per rappresentare i diversi bit. L'insieme di questi punti perfetti forma una figura chiamata appunto _costellazione_.
+> - **Vettore errore:** Nella realtà, a causa di rumore e disturbi sul canale, il segnale ricevuto non colpisce mai il bersaglio esatto, ma cade un po' spostato, formando una "nuvola" intorno al punto teorico. Il **vettore errore** è semplicemente la distanza (con direzione) tra il punto ideale dove il segnale _doveva_ trovarsi e il punto reale dove è _arrivato_.
+> - **EVM (** **Error Vector Magnitude** **):** È il voto complessivo alla qualità della trasmissione, calcolato facendo una media della grandezza di tutti questi errori:
+> - **In percentuale (%):** indica quanto pesa l'errore rispetto al segnale. **Più è bassa, meglio è** (un'EVM alta significa segnale sporco).
+> - **In decibel (dB):** confronta la potenza dell'errore con quella del segnale ideale. Poiché nei sistemi funzionanti l'errore è molto più piccolo del segnale utile, il risultato è un numero negativo: quindi **più il valore è negativo, migliore è la qualità**

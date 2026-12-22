@@ -44,6 +44,12 @@ Per evitare le enormi complicazioni che sarebbero necessarie per ottenere una fa
 
 *Definizione:* nella modulazione a spostamento di fase differenziale, in sigla DPSK, si fa corrispondere ai due livelli binari rispettivamente nessuna variazione di fase o variazione di $180^\circ$ rispetto alla segnalazione precedente. Il problema di individuare il valore della prima cifra ricevuta è facilmente risolto dall'invio di una sequenza prestabilita prima della comunicazione vera e propria.
 
+> [!info] In altre parole
+> Nella **DPSK** (_Differential Phase-Shift Keying_) i bit non vengono rappresentati dalla fase "in sé" dell'onda, ma dal **cambiamento (salto) di fase rispetto al simbolo subito precedente**12:
+> 
+> - **Nel caso binario (2 livelli):** un bit significa _"mantieni la stessa fase di prima"_ (nessuna variazione, $0^\circ$), mentre l'altro bit significa _"ribalta la fase rispetto a prima"_ (variazione di $180^\circ$)2. _(Lo stesso principio vale anche con più bit, ad esempio nella 4-DPSK con salti di_ $0^\circ$_,_ $90^\circ$_,_ $180^\circ$ _o_ $-90^\circ$3_.)_
+> - **Il problema del primo bit:** il primissimo simbolo trasmesso non ha nessun simbolo precedente con cui essere confrontato. Per risolverlo, prima dei dati veri e propri si invia una **sequenza iniziale prestabilita** che fornisce al ricevitore il punto di partenza su cui basare i confronti successivi2.
+
 Naturalmente un segnale DPSK, avendo lo stesso andamento di un segnale PSK, conserva le stesse caratteristiche spettrali di quest'ultimo. Quindi (nel caso a 4 fasi) si può associare la codifica dei due bit come segue:
 
 - $00 =$ nessun salto di fase ($0^\circ$)
@@ -98,6 +104,18 @@ Il primo diagramma temporale rappresenta la codifica 0010 0011. Il primo quadrib
   <img src="images/parte_7-slide-13.png" width="500" alt="Immagine" />
   <p>Schema della modulazione 64-QAM.</p>
 </div>
+
+> [!info] In altre parole
+> In pratica, la **QAM** (_Quadrature Amplitude Modulation_) serve a **inviare molti bit in un colpo solo** combinando due tecniche insieme: invece di modificare solo l'ampiezza (ASK) _oppure_ solo la fase (PSK), le modifica **entrambe contemporaneamente**.
+> 
+> Ecco i tre concetti del brano spiegati in modo semplice:
+> 
+> 1. **Perché si chiama "in quadratura" (QAM):** Come abbiamo visto per gli assi **I** e **Q**, puoi ottenere lo stesso risultato prendendo due onde identiche ma **sfasate di** $90^\circ$ (seno e coseno, cioè ortogonali tra loro), modulandole in ampiezza separatamente e poi sommandole. In questo modo crei una griglia di punti diversi sul piano IQ, permettendo una codifica multilivello molto veloce.
+> 2. **Come funziona la 16-QAM:** "16 livelli" significa poter rappresentare **4 bit per ogni simbolo** (un _quadribit_, dato che $2^4 = 16$). Secondo lo standard V.29 descritto nel testo, i 4 bit si dividono i compiti così:
+>     - **Gli ultimi 3 bit** decidono il **salto di fase** usando la logica **8-DPSK** (cioè $2^3 = 8$ possibili fasi).
+>     - **Il primo bit** decide l'**ampiezza** del segnale (2 possibili livelli, per lo 0 o per l'1).
+>     - Risultato: $8 \text{ fasi} \times 2 \text{ ampiezze} = 16 \text{ combinazioni possibili}$. Per questo negli esempi delle slide due _quadribit_ possono avere la stessa fase ma ampiezza diversa, oppure cambiare sia ampiezza che fase.
+> 3. **Come funziona la 64-QAM:** È lo stesso principio portato a 64 combinazioni, ma qui il testo lo descrive usando l'altro punto di vista (quello degli assi I e Q): si prendono **due modulazioni PAM** (che variano l'ampiezza a più livelli) e le si applica alle due portanti ortogonali **seno e coseno**. È la modulazione usata nell'**ADSL**.
 
 ## Codifica Trellis
 

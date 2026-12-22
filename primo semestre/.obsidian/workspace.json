@@ -8,48 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "ece89538d0037b8a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 6-PCM, campionamento e modulazioni digitali"
-            }
-          },
-          {
-            "id": "eb932201ca3d744e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 7-EVM, modulazioni digitali e limiti di trasmissione"
-            }
-          },
-          {
-            "id": "260cddc01cb9bb1f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori"
-            }
-          },
-          {
             "id": "305730ae5b470b92",
             "type": "leaf",
             "state": {
@@ -77,8 +35,7 @@
               "title": "Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -261,8 +218,9 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "c668d67ac566c3d2",
+  "active": "305730ae5b470b92",
   "lastOpenFiles": [
+    "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
     "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
     "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
     "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
@@ -290,7 +248,6 @@
     "Architettura reti e internet/protocolli/Lezione 1-Internetworking, il villaggio globale e la storia di Internet.md",
     "Architettura reti e internet/pull protocolli.pdf",
     "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
-    "Architettura reti e internet/Domande primo esonero.md",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/soluzioni_prof.pdf",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/Unconfirmed 373718.crdownload",
     "Architettura reti e internet/protocolli/images/sicurezza-slide-190.png",

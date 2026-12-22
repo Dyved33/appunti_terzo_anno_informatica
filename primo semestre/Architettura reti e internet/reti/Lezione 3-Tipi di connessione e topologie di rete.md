@@ -157,5 +157,3 @@ La topologia di una rete è la configurazione geometrica dei collegamenti fra i 
   </div>
 </div>
 
-
-

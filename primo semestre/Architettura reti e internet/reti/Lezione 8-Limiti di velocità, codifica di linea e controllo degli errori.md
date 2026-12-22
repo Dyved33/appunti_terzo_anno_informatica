@@ -52,6 +52,20 @@ I dispositivi si temporizzano secondo un segnale di clock che dal trasmettitore 
 
 Vi sono varie alternative per la propagazione del segnale di temporizzazione: ad esempio, inviando su linee separate il segnale di clock e il messaggio (soluzione sconsigliata), oppure ricavando il clock in base al segnale ricevuto, oppure ancora ricavando il clock in base a un circuito di aggancio di fase, chiamato PLL (Phase-Locked Loop; si tratta della soluzione più usata). Una delle tecniche di sincronizzazione è il codice bipolare alternato chiamato AMI (Alternate Mark Inversion).
 
+> [!info] In altre parole
+> La differenza principale sta nel **come trasmettitore e ricevitore si tengono a tempo**:
+> 
+> - **Trasmissione asincrona (a caratteri singoli, senza clock comune):**
+>     - Non c'è un segnale di clock che scandisce il ritmo. Quando non passano dati, la linea resta in riposo (_idle_) inviando continuamente `1`.
+>     - Ogni carattere viene "incorniciato" da uno **start-bit** all'inizio (che sveglia e risincronizza il ricevitore) e da uno **stop-bit** alla fine (che rimette il ricevitore a riposo se non arrivano altri dati).
+>     - **Quando conviene:** È ideale per trasmissioni **irregolari** (es. digitazione da tastiera), ma è poco efficiente perché i bit di start e stop rappresentano un peso fisso del **30%** sui bit effettivamente trasmessi.
+> - **Trasmissione sincrona (a blocchi continui, con clock comune):**
+>     - I caratteri vengono impacchettati in blocchi e spediti in fila senza pause (_back-to-back_).
+>     - Il ricevitore (_slave_) si sincronizza sul clock del trasmettitore (_master_) su due livelli:
+>         1. **Sincronismo di bit:** per leggere correttamente i singoli `0` e `1` dal flusso ricevuto (trama).
+>         2. **Sincronismo di carattere:** per capire dove inizia e finisce ogni carattere nel flusso continuo, grazie a caratteri speciali (**SYN**) inviati all'inizio di ogni blocco.
+>     - **Come si trasmette il clock:** Evitando di usare un filo separato (soluzione sconsigliata), lo si ricava direttamente dal segnale ricevuto, nella maggior parte dei casi usando un circuito **PLL** (_Phase-Locked Loop_) oppure codifiche come l'**AMI** (_Alternate Mark Inversion_).
+
 ## Codifica di canale (encoding)
 
 Esistono varie tecniche di codifica utilizzate per la sincronizzazione; le più comuni sono NRZ, RZ, Manchester e AMI.
@@ -197,3 +211,14 @@ Si potranno quindi avere 3 casi (dove r è il numero dei bit aggiuntivi):
 - con L ≤ r: verranno rilevati tutti gli errori nella raffica;
 - con L = r + 1: l'errore non viene rilevato con probabilità pari a 1/2⁽ʳ⁻¹⁾;
 - con L > r + 1: l'errore non viene rilevato con probabilità pari a 1/2ʳ.
+
+> [!info] In altre parole
+> - **VRC (Controllo di ridondanza verticale)**
+>     - **Come funziona:** Aggiunge **1 solo bit** in fondo a ogni unità dati per fare in modo che il numero totale di `1` sia sempre pari (_controllo di parità_) o sempre dispari (_controllo di disparità_).
+>     - **Il limite:** È facilissimo da implementare, ma se lungo la linea si invertono **2 bit** (o un numero pari di bit), i conti tornano comunque e l'errore non viene scoperto.
+> - **LRC (Controllo di ridondanza longitudinale)**
+>     - **Come funziona:** È un **VRC a due dimensioni** (come una griglia). Oltre al bit di parità su ogni singola riga (unità dati), aggiunge in fondo al blocco un'intera "riga" extra che calcola la parità anche per ogni **colonna**.
+>     - **Il limite:** Rileva molti più errori multipli e a raffica (_burst_), ma può essere ingannato se due byte vengono scambiati tra loro (_trasposizione_).
+> - **CRC (Controllo di ridondanza ciclica)**
+>     - **Come funziona:** È il metodo più potente e lavora sui singoli bit. Mittente e ricevitore si accordano su un codice fisso chiamato **polinomio generatore** $G(x)$ (di grado $r$). Il mittente tratta il messaggio come un polinomio, aggiunge $r$ zeri in fondo, lo divide (in aritmetica modulo 2) per $G(x)$ e attacca il **resto** $R(x)$ ottenuto alla fine del messaggio come _checksum_. Il ricevitore ripete la divisione: se il resto è zero, non ci sono errori.
+>     - **Perché è così affidabile:** Scegliendo bene $G(x)$ (con termine noto $1$, fattore $(x+1)$ e un grado $r$ elevato, es. $r = 16$ in HDLC), il CRC garantisce di rilevare **tutti** gli errori a 1 bit, tutti gli errori dispari e **tutte le raffiche di errori (****burst****) di lunghezza** $L \le r$. Solo per raffiche più lunghe di $r$ bit resta una probabilità minima che l'errore sfugga ($1/2^{r-1}$ se $L = r+1$ e $1/2^r$ se $L > r+1$).

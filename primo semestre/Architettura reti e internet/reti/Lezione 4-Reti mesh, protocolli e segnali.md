@@ -162,4 +162,3 @@ Si può aggiungere che per un segnale elettrico si può anche parlare di spettro
 
 La larghezza di banda è l'intervallo delle frequenze contenute in un segnale composto. Se un segnale trasmette da 300 Hz a 3400 Hz, la sua larghezza di banda sarà 3400 − 300 = 3100 Hz.
 
-
