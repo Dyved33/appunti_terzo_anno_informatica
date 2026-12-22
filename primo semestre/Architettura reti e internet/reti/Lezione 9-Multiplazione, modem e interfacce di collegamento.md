@@ -200,6 +200,13 @@ Le velocità teoriche ottenibili (ADSL1) sono dell'ordine degli 8 Mbit/s dalla r
 
 Inizialmente questa tecnologia non era totalmente standardizzata e ogni costruttore proponeva la propria variante. Le linee guida sono dettate dallo standard ANSI T1.413 Issue 1, categorie 1 e 2 (comprensiva di codifica di Trellis e cancellazione d'eco). Lo standard ANSI T1.413 Issue 2 risolve le ambiguità della Issue 1 ammettendo la sola modulazione DMT, ed aggiunge la modalità di adattamento di rateo e la connessione a livello *internetworking* con reti ATM. L'ATM Forum ha riconosciuto ADSL come protocollo di livello 1 su doppino di rame UTP.
 
+> [!info] In altre parole
+> - **Suddivisione in 3 bande:** Divide il doppino in tre zone: una banda bassa (fino a 4 kHz) per la fonia (**POTS**), una banda media per l'**upstream** (invio) e una banda alta per il **downstream** (ricezione), da cui il termine _asimmetrica_[2].
+> - **Modulazione DMT e 64-QAM:** Lo standard di riferimento (**ANSI T1.413 Issue 2**) adotta la tecnica **DMT** (_Discrete MultiTone_), che suddivide lo spettro tra **26 kHz e 1,1 MHz** in **256 sottoportanti** distanti 4,3125 kHz l'una dall'altra[1][3]. Su questi canali viene utilizzata la modulazione **64-QAM**[4].
+> - **Velocità:** In ADSL1 le velocità teoriche arrivano a **8 Mbit/s** in downstream e **800 kbit/s** in upstream, anche se su doppini datati o di bassa qualità possono scendere intorno a 1,5 Mbit/s e 256 kbit/s[2].
+> - **Qualità (SNR):** Su ADSL classica la stabilità dipende dal rapporto segnale/rumore (**SNR**): fino a **6 dB** la linea è assente o intermittente, tra **16–20 dB** è pulita e oltre **28 dB** è eccellente[5].
+> - **Apparato in centrale (DSLAM):** Nelle centrali telefoniche gli accessi ADSL degli utenti vengono raccolti e multiplati verso la rete di trasporto dal **DSLAM**, un apparato che opera come uno switch di livello 2 OSI[6].
+
 ## Interfacce di collegamento
 
 ### Interfaccia Centronics (parallela)
