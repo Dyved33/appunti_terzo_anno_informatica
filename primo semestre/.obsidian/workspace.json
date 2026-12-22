@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "fc3b07132916a41b",
+        "id": "61eea3a5c333efc8",
         "type": "tabs",
         "children": [
           {
-            "id": "c668d67ac566c3d2",
+            "id": "a261258ddcb28905",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga"
+              "title": "New tab"
             }
           }
         ]
@@ -204,13 +200,15 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "c668d67ac566c3d2",
+  "active": "a261258ddcb28905",
   "lastOpenFiles": [
-    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
     "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
+    "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
+    "Architettura reti e internet/protocolli/Lezione 11-SNMP, DHCP e NAT.md",
+    "Architettura reti e internet/reti/Lezione 9-Multiplazione, modem e interfacce di collegamento.md",
     "Architettura reti e internet/reti/Lezione 8-Limiti di velocità, codifica di linea e controllo degli errori.md",
-    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
     "Architettura reti e internet/reti/Lezione 6-PCM, campionamento e modulazioni digitali.md",
+    "Architettura reti e internet/reti/Lezione 7-EVM, modulazioni digitali e limiti di trasmissione.md",
     "Architettura reti e internet/reti/Lezione 5-Serie di Fourier, filtri e modulazione.md",
     "Architettura reti e internet/reti/Lezione 4-Reti mesh, protocolli e segnali.md",
     "Architettura reti e internet/reti/Lezione 3-Tipi di connessione e topologie di rete.md",
@@ -221,8 +219,6 @@
     "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
     "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
     "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
-    "Architettura reti e internet/protocolli/Lezione 11-SNMP, DHCP e NAT.md",
-    "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
     "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
     "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
     "Architettura reti e internet/protocolli/Lezione 7-Protocolli di routing.md",

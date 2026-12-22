@@ -1,3 +1,4 @@
+
 # EVM, modulazioni digitali e limiti di trasmissione
 
 Il teorema di Nyquist-Shannon e il multiplexing (FDM, TDM, WDM, CDM) sono già stati introdotti in [[Lezione 1-Fondamenti di networking, teoria della comunicazione e standard|Lezione 1]]. La codifica PCM e le modulazioni digitali di base sono state trattate in [[Lezione 6-PCM, campionamento e modulazioni digitali|Lezione 6]].
