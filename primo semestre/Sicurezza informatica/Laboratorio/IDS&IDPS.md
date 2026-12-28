@@ -50,7 +50,15 @@ Bilanciamento tra falsi positivi e falsi negativi nella configurazione IDPS.
 > [!warning] Falsi positivi e falsi negativi
 > - **Falso positivo:** un evento legittimo segnalato come minaccia.
 > - **Falso negativo:** una minaccia reale non rilevata.
-> Se abbassiamo la soglia di rilevamento, possono aumentare i falsi positivi. Un falso positivo in modalità IPS può portare al blocco di traffico legittimo.
+> Se abbassiamo la soglia di rilevamento, possono aumentare i falsi positivi. Un falso positivo in modalità IPS può portare al blocco di traffico legittimo (cfr. anche la *base-rate fallacy* in [[Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS#Complementi dal libro di testo|Lezione 4]]).
+
+**Tecniche di detection tuning:**
+
+- **Threshold Tuning:** definizione dei limiti tra comportamento normale e anomalo (es. tentativi max di login).
+- **Filtri (blacklist e whitelist):** gestione host autorizzati/bloccati, regole ICMP/URL e blacklist dinamiche in real-time.
+- **Notifiche (alert settings):** personalizzazione della priorità degli alert, gestione delle disabilitazioni e filtri.
+- **Ispezione codice:** accesso diretto al codice di rilevamento dell'IDPS per analizzare e modificare la logica di identificazione degli alert.
+- **Reazione automatica (IPS):** personalizzazione delle azioni automatiche di prevenzione e risposta attiva per ciascuna tipologia di minaccia rilevata.
 ## Raccomandazioni IDPS
 Linee guida per la protezione dei sistemi di rilevamento e la scelta delle architetture:
 
@@ -113,15 +121,6 @@ Architettura dei moduli principali e rete di gestione dedicata:
 ### Rete di comunicazione e isolamento dell'architettura
 - **Management network:** la comunicazione tra componenti avviene su una rete dedicata tramite la management interface.
 - **Isolamento di sicurezza:** i sensori non possono far passare traffico verso altre reti, isolando e proteggendo completamente l'IDPS dalla rete principale.
-
-## Detection Tuning
-Configurazione ed ottimizzazione dei parametri di rilevamento dell'IDS:
-
-- **Threshold Tuning:** definizione dei limiti tra comportamento normale e anomalo (es. tentativi max di login).
-- **Filtri:** blacklist & whitelist. Gestione host autorizzati/bloccati, regole ICMP/URL e blacklist dinamiche in real-time.
-- **Notifiche:** alert settings. Personalizzazione della priorità degli alert, gestione delle disabilitazioni e filtri.
-- **Ispezione codice:** accesso diretto al codice di rilevamento dell'IDPS per analizzare e modificare la logica di identificazione degli alert a piacimento.
-- **Reazione automatica:** risposte & prevenzione (IPS). Customizzazione delle azioni automatiche di prevenzione e risposta attiva per ciascuna specifica tipologia di minaccia rilevata.
 
 ## Tipi di IDS
 Classificazione dei sistemi di rilevamento delle intrusioni:

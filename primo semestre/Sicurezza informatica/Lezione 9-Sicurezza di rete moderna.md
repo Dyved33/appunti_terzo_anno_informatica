@@ -1,7 +1,5 @@
 # Sicurezza di rete moderna
 
-Questa lezione raccoglie i contenuti del modulo 1 del materiale didattico sulla sicurezza della posta elettronica. L'obiettivo è capire come si autentica un dominio mittente, come si firma l'integrità di un messaggio e come si allineano i due mondi attraverso DMARC, con i loro limiti.
-
 ## Perché la posta è un caso difficile
 SMTP nasce come infrastruttura di consegna federata: il nome visibile del mittente non prova l'origine. Le minacce tipiche sono lo spoofing del dominio, il phishing, la modifica in transito, la compromissione di un account, l'inoltro e l'abuso del recapito.
 
@@ -15,11 +13,11 @@ L'identità usata per il recapito non è necessariamente quella che il destinata
 ## MIME e contenuti multiparte
 Il corpo testuale, l'HTML e gli allegati viaggiano in strutture MIME; alcune trasformazioni impattano le firme. L'header MIME definisce Content-Type, encoding e boundary per le parti del corpo. Un rischio pratico è che banner, disclaimer e footer inseriti da gateway possano cambiare il body e invalidare DKIM. Un messaggio con allegato cifrato non rende automaticamente protetti header, metadati e caselle.
 
-## Firma digitale del messaggio
-La firma digitale prova il possesso della chiave privata associata al firmatario e l'integrità del dato firmato. Il mittente calcola un digest e lo firma con una chiave privata: il digest non è cifratura del contenuto. Il destinatario usa la chiave pubblica e controlla il digest; serve una base attendibile per associare chiave e identità. La firma non garantisce riservatezza: client compromessi e chiavi rubate possono emettere firme formalmente valide.
+## Firma digitale e cifratura del contenuto
+Per i meccanismi di base di firma digitale e cifratura ibrida cfr. [[Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi#La crittografia simmetrica e asimmetrica|Lezione 1]]. Nel contesto email valgono due limiti operativi:
 
-## Cifratura del contenuto (busta digitale ibrida)
-La cifratura del contenuto usa solitamente una chiave simmetrica casuale protetta tramite crittografia asimmetrica. Il client cifra il messaggio con una chiave simmetrica di sessione e un algoritmo autenticato appropriato. La chiave di sessione viene incapsulata o cifrata per il destinatario mediante la sua chiave pubblica. Occorre verificare correttamente la chiave pubblica del destinatario: altrimenti è possibile cifrare per l'avversario.
+- **Firma digitale:** il digest firmato prova possesso della chiave privata e integrità del dato, ma non garantisce riservatezza; serve una base attendibile per associare chiave e identità, e client compromessi o chiavi rubate possono comunque produrre firme formalmente valide.
+- **Cifratura (busta digitale ibrida):** il messaggio è cifrato con una chiave simmetrica di sessione (algoritmo autenticato) a sua volta cifrata con la chiave pubblica del destinatario. Se la chiave pubblica del destinatario non viene verificata correttamente, si rischia di cifrare il messaggio per l'avversario.
 
 ## PGP e S/MIME
 PGP e S/MIME rimangono modelli utili di firma e cifratura end-to-end, ma non risolvono da soli la falsificazione dei domini. OpenPGP è un ecosistema basato su chiavi e certificazioni proprie; gestione delle chiavi e usabilità sono parte del problema. S/MIME usa certificati X.509 e fiducia tramite PKI, frequente in ambienti gestiti, organizzazioni e caselle aziendali. SPF, DKIM e DMARC affrontano problemi distinti: conservare schemi crittografici, trust model e limiti, senza dedicare molte ore ai vecchi formati di pacchetto.
@@ -81,6 +79,8 @@ Una mail correttamente autenticata può essere fraudolenta: SPF, DKIM e DMARC no
 
 ## DNS e autenticazione: fiducia nella risposta
 SPF e DKIM assumono che i dati DNS recuperati siano corretti: il protocollo e il deployment DNS contano. Il ricevente interroga resolver e cache; indisponibilità DNS e risposte incoerenti possono modificare le valutazioni. Quando utilizzato correttamente, DNSSEC aggiunge autenticità ai dati DNS, ma non sostituisce SPF, DKIM o DMARC. È importante distinguere una policy che fallisce da un errore temporaneo di interrogazione, registrando il codice diagnostico.
+
+*Osservazione:* identità del dominio, integrità del messaggio e confidenzialità sono garanzie distinte; saper leggere un header email e i record TXT DNS è più rilevante che ripetere definizioni senza interpretazione.
 
 ## TLS 1.3, QUIC e HTTP/3
 
@@ -189,8 +189,4 @@ Il rate limiting tutela la disponibilità con quote dimensionate per identità, 
 
 **Verifiche del modulo:** analizzare dati BGP/RPKI pubblici in sola lettura e spiegare perché `Valid` non certifica l'AS_PATH; controllare un gruppo TLS ibrido solo se il client lo supporta; su una API demo che ascolta esclusivamente su `127.0.0.1`, confrontare l'accesso autorizzato e quello altrui (200 e 403) usando identità simulate, non autenticazione reale. Eseguire solo richieste documentate e limitate; osservare un 429 e distinguere il controllo di disponibilità dall'autorizzazione. L'audit conclusivo collega minaccia, protocollo, evidenza e limite residuo nei tre livelli: routing, crittografia e applicazione.
 
-## Sintesi
-Identità del dominio, integrità del messaggio e confidenzialità sono garanzie differenti. SPF controlla il server, DKIM firma, DMARC allinea al From, ARC preserva le valutazioni degli intermediari. Forwarder, deleghe, account compromessi e domini imitativi rendono necessaria una difesa multilivello. Saper leggere un header e i TXT DNS è più rilevante che ripetere definizioni senza interpretazione.
-
-> [!todo] Contenuto del pptx da trascrivere
-> Il materiale `Network_Security_UniPG_2026_150_slide_aggiuntive.pptx` (152 slide) contiene 5 moduli di cui solo il Modulo 1 (E-MAIL SECURITY, slide 4-32) è trasposto nella nota. Mancano: Modulo 2 TLS 1.3 & QUIC (slide 34-62), Modulo 3 IPSEC & WIREGUARD (slide 64-92), Modulo 4 ZERO TRUST & SASE (slide 94-122), Modulo 5 ROUTING·PQC·API (slide 124-152). Il contenuto testuale delle slide non è leggibile in questo ambiente (contenuto in immagini, nessun OCR/docling/tesseract disponibile). L'utente chiede che tutto il contenuto testuale del pptx sia riportato nella nota.
+> [!todo] Verificare su `Network_Security_UniPG_2026_150_slide_aggiuntive.pptx` che tutti i dettagli dei moduli 2–5 siano stati trascritti senza omissioni (il file pptx non è presente nella cartella).

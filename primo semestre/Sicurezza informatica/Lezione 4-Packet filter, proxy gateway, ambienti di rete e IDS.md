@@ -143,13 +143,32 @@ Dislocato in punti strategici della rete, monitora i pacchetti in transito anali
 *Punti negativi:*
 - incapacità tipica di riassemblare e correlare firme di attacco distribuite o frammentate su più pacchetti TCP/IP distinti;
 - necessità di collegarsi a switch dotati di funzionalità di *port mirroring*;
-- le interfacce configurate in *promiscuous mode* (indispensabili per catturare tutto il traffico) sono facilmente individuabili in rete e possono essere rese bersaglio di attacchi DoS mediante invio massiccio di traffico inutile per saturarne la capacità di analisi.
+- le interfacce configurate in *promiscuous mode* (indispensabili per catturare tutto il traffico) sono facilmente individuabili in rete e possono essere rese bersaglio di attacchi DoS mediante invio massiccio di traffico inutile per saturarne la capacità di analisi;
+- i NIDS sono spesso essi stessi oggetto diretto dell'attacco (DoS) che dovrebbero monitorare.
 
 ## Complementi dal libro di testo
 
-Il libro approfondisce il rilevamento delle intrusioni e alcune varianti architetturali dei firewall. Le tecniche di rilevamento si dividono in due famiglie. La *statistical anomaly detection* raccoglie dati sul comportamento normale degli utenti e costruisce un profilo statistico: un'attività che devia dal profilo viene segnalata. Le metriche includono contatori, gauge (misure puntuali), interval timer e utilizzo delle risorse; i test spaziano da media e deviazione standard all'analisi multivariata, ai processi di Markov, alle serie temporali e ai test operazionali. La *rule-based detection* confronta invece il comportamento osservato con regole che descrivono attacchi noti (identificazione tramite signature o penetrazione) oppure comportamenti anomali.
+Il Capitolo 11 del libro (*Intruders*) approfondisce le classi di intrusi, le tecniche di rilevamento delle intrusioni e la gestione delle password (per il *bastion host* e le relative configurazioni cfr. [[Lezione 3-Firewall#Bastion host|Lezione 3]] e [[Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS#Configurazioni dei firewall|Lezione 5]]).
 
-Il *distributed intrusion detection* si basa su un gestore centrale e su più agenti locali (HIDS o NIDS) che gli inviano le segnalazioni. Gli *honeypot* sono sistemi esca, senza valore produttivo, progettati per attirare gli attaccanti lontano dai sistemi critici: qualsiasi interazione con essi è sospetta e possono essere collocati fuori dal firewall esterno (per individuare attacchi esterni), in DMZ (protetta dal firewall interno) o all'interno (per individuare attacchi interni, con il rischio che, se compromessi, vengano usati per attaccare la rete interna).
+**Classi di intrusi (Anderson):**
 
-Il *bastion host* è una piattaforma irrobustita individuata dall'amministratore come punto critico, su cui ospitare un gateway applicativo; esegue una versione sicura del SO, solo i servizi necessari, proxy indipendenti l'uno dall'altro e richiede autenticazione aggiuntiva agli utenti. Le configurazioni con bastion host sono il single bastion inline/T e il double bastion inline/T, con una DMZ tra due bastion firewall.
+- **Masquerader:** individuo non autorizzato (tipicamente esterno) che supera i controlli di accesso per sfruttare l'account di un utente legittimo.
+- **Misfeasor:** utente legittimo (tipicamente interno) che accede a dati o risorse non autorizzate oppure abusa dei privilegi concessi.
+- **Clandestine user:** attaccante (interno o esterno) che ottiene controllo da supervisore sul sistema per eludere controlli di accesso e sopprimere l'auditing.
+
+**Tecniche di rilevamento:**
+
+- **Statistical anomaly detection:** raccoglie dati sul comportamento normale degli utenti e costruisce un profilo statistico; ogni deviazione significativa viene segnalata. Usa metriche come contatori, *gauge* (misure puntuali), *interval timer* e utilizzo delle risorse, valutate con media e deviazione standard, analisi multivariata, processi di Markov, serie temporali o test operazionali.
+- **Rule-based detection:** confronta il comportamento osservato con regole che descrivono attacchi noti (*signature* / penetrazione) oppure comportamenti anomali.
+
+**Base-rate fallacy:** negli IDS, se il numero reale di intrusioni è molto piccolo rispetto al numero di operazioni legittime, anche un sistema con ottima accuratezza produce un tasso elevato di falsi allarmi rispetto ai veri positivi. Questo rende molto difficile ottenere contemporaneamente un alto tasso di rilevamento e un basso numero di falsi positivi.
+
+**IDS distribuiti, IDMEF e honeypot:** un *distributed intrusion detection system* combina un gestore centrale con agenti locali (HIDS/NIDS); per l'interoperabilità, l'IETF ha definito il formato XML **IDMEF** (RFC 4765/4766) e il protocollo di scambio sicuro **IDXP** (RFC 4767). Gli **honeypot** sono sistemi esca privi di valore produttivo pensati per attirare gli attaccanti lontano dai sistemi critici: ogni interazione con essi è sospetta. Possono essere posizionati fuori dal firewall esterno (per rilevare attacchi esterni), in DMZ (protetti dal firewall interno) o nella rete interna (per rilevare attaccanti interni, col rischio che se compromessi vengano usati come base d'attacco interna).
+
+**Gestione delle password (Cap. 11.3):** le principali minacce sono attacchi offline/online di forza bruta e a dizionario (mitigati da *account lockout*, tipicamente max 5 tentativi), attacchi con password popolari, indovinamento mirato, *workstation hijacking* (mitigato da logout automatico per inattività), errori utente (password scritte, condivise o predefinite), riutilizzo su più sistemi e *electronic monitoring* su rete. Per proteggere il file delle password si usa lo schema UNIX con **hash lento e salt**: il *salt* (valore casuale salvato in chiaro accanto all'hash) impedisce l'uso di tabelle precomputate e fa sì che due utenti con la stessa password abbiano hash diversi, mentre la lentezza della funzione hash rallenta il cracking offline. Le strategie per ottenere password robuste sono quattro:
+
+1. **User education:** linee guida agli utenti (poco efficace da sola su larga scala).
+2. **Computer-generated passwords:** password generate dal sistema (difficili da ricordare, spingono gli utenti a scriverle).
+3. **Reactive password checking:** il sistema esegue periodicamente un password cracker sulle password esistenti e fa cambiare quelle deboli (lascia finestre di vulnerabilità e richiede molta CPU).
+4. **Proactive password checking:** controlla la robustezza al momento della scelta della password, bloccando quelle deboli (implementabile in modo compatto ed efficiente tramite **Bloom filter**, una struttura dati probabilistica che verifica l'appartenenza a un dizionario di password vietate con pochissima memoria).
 

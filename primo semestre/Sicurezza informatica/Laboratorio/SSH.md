@@ -167,9 +167,13 @@ Si può usare per esporre sia servizi in locale (sulla nostra stessa macchina) c
 ### Remote port forwarding con Ngrok
 Dato che non abbiamo un server interfacciato con l'esterno, se vogliamo testare l'utilità del remote port forwarding usiamo **ngrok**.
 
-Ngrok è un servizio di remote port forwarding che ci assegna temporaneamente un dominio pubblico e ce lo forwarda a una porta sulla nostra macchina remota.
+Ngrok è un servizio di remote port forwarding che ci assegna temporaneamente un dominio pubblico e ce lo forwarda a una porta sulla nostra macchina remota:
 
-Con questo comando stiamo dicendo a ngrok di forwardare traffico HTTP alla nostra port 456 locale. Quindi ad esempio eseguiamo un server HTTP (una pagina web semplice) e facciamola girare sulla port 456 locale. Ngrok ci darà un link per contattarlo da rete esterna.
+```sh
+ngrok http 456
+```
+
+Con questo comando stiamo dicendo a ngrok di forwardare traffico HTTP alla nostra porta 456 locale. Quindi ad esempio eseguiamo un server HTTP (una pagina web semplice) e facciamolo girare sulla porta 456 locale. Ngrok ci darà un link per contattarlo da rete esterna.
 
 
 

@@ -4,17 +4,245 @@
     "type": "split",
     "children": [
       {
-        "id": "61eea3a5c333efc8",
+        "id": "2a10255ee4d3fff0",
         "type": "tabs",
         "children": [
           {
-            "id": "a261258ddcb28905",
+            "id": "7e628ba71c07f0ca",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi"
+            }
+          },
+          {
+            "id": "50c850533c8d7e5f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi"
+            }
+          },
+          {
+            "id": "94a59c0ac97ad62e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 3-Firewall.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 3-Firewall"
+            }
+          },
+          {
+            "id": "50650d0a714d7594",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS"
+            }
+          },
+          {
+            "id": "b1945907a896f13f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS"
+            }
+          },
+          {
+            "id": "cd2b9628647ac6ec",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 6-Posta elettronica.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 6-Posta elettronica"
+            }
+          },
+          {
+            "id": "e5e3d5bbf32f1e54",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 7-PGP, DNSSEC e autenticazione del dominio.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 7-PGP, DNSSEC e autenticazione del dominio"
+            }
+          },
+          {
+            "id": "a58576046f3954c8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 8-IP Security.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 8-IP Security"
+            }
+          },
+          {
+            "id": "48f8ef014aee7d2d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lezione 9-Sicurezza di rete moderna"
+            }
+          },
+          {
+            "id": "6284dc8c8d09b497",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Approfondimento chiavi SSH private e pubbliche.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Approfondimento chiavi SSH private e pubbliche"
+            }
+          },
+          {
+            "id": "a9f9a0b4443bd573",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Aggiunte dal libro.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Aggiunte dal libro"
+            }
+          },
+          {
+            "id": "57bb10ed675eb1d9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "IDS&IDPS"
+            }
+          },
+          {
+            "id": "fb5610fa1e2e6e5f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Laboratorio/SSH.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "SSH"
+            }
+          },
+          {
+            "id": "39ba000990d0ff3c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Laboratorio/Wireshark.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Wireshark"
             }
           }
         ]
@@ -200,8 +428,23 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "a261258ddcb28905",
+  "active": "7e628ba71c07f0ca",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/progetto/client/js",
+    "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
+    "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
+    "Sicurezza informatica/Laboratorio/Wireshark.md",
+    "Sicurezza informatica/Laboratorio/SSH.md",
+    "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
+    "Sicurezza informatica/Aggiunte dal libro.md",
+    "Sicurezza informatica/Approfondimento chiavi SSH private e pubbliche.md",
+    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
+    "Sicurezza informatica/Lezione 8-IP Security.md",
+    "Sicurezza informatica/Lezione 7-PGP, DNSSEC e autenticazione del dominio.md",
+    "Sicurezza informatica/Lezione 6-Posta elettronica.md",
+    "Sicurezza informatica/Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS.md",
+    "Sicurezza informatica/Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS.md",
+    "Sicurezza informatica/Lezione 3-Firewall.md",
     "Architettura reti e internet/reti/Lezione 10-Interfacce di trasmissione e reti di accesso a banda larga.md",
     "Architettura reti e internet/protocolli/Lezione 10-NIS e NFS.md",
     "Architettura reti e internet/protocolli/Lezione 11-SNMP, DHCP e NAT.md",
@@ -213,21 +456,6 @@
     "Architettura reti e internet/reti/Lezione 4-Reti mesh, protocolli e segnali.md",
     "Architettura reti e internet/reti/Lezione 3-Tipi di connessione e topologie di rete.md",
     "Architettura reti e internet/reti/Lezione 2-Codifica dei dati, flussi trasmissivi e valutazione delle prestazioni.md",
-    "Architettura reti e internet/reti/Lezione 1-Fondamenti di networking, teoria della comunicazione e standard.md",
-    "Architettura reti e internet/protocolli/Lezione 16-Sicurezza di Rete.md",
-    "Architettura reti e internet/protocolli/Lezione 15-World Wide Web, HTTP, Secure Web e NTP.md",
-    "Architettura reti e internet/protocolli/Lezione 14-SMTP, POP3, IMAP e PGP.md",
-    "Architettura reti e internet/protocolli/Lezione 13-Posta elettronica.md",
-    "Architettura reti e internet/protocolli/Lezione 12-IPv6.md",
-    "Architettura reti e internet/protocolli/Lezione 9-DNS.md",
-    "Architettura reti e internet/protocolli/Lezione 8-Telnet, SSH e FTP.md",
-    "Architettura reti e internet/protocolli/Lezione 7-Protocolli di routing.md",
-    "Architettura reti e internet/protocolli/Lezione 6-UDP e TCP e routing.md",
-    "Architettura reti e internet/protocolli/Lezione 5-Internet Protocol, indirizzamento IPv4, subnetting e protocolli di supporto (ARP, ICMP, IGMP).md",
-    "Architettura reti e internet/protocolli/Lezione 4-Mezzi trasmissivi wireless, data link layer e topologie di rete.md",
-    "Architettura reti e internet/protocolli/Lezione 3-Standard, modello ISO OSI e mezzi trasmissivi.md",
-    "Architettura reti e internet/protocolli/Lezione 2-Elementi dell'infrastruttura, governance e modello OSI.md",
-    "Architettura reti e internet/protocolli/Lezione 1-Internetworking, il villaggio globale e la storia di Internet.md",
     "Architettura reti e internet/pull protocolli.pdf",
     "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/soluzioni_prof.pdf",

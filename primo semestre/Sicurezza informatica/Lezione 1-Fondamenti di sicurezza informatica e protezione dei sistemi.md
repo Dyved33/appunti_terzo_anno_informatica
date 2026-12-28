@@ -24,7 +24,7 @@ In altri termini un computer è sicuro quando esegue fedelmente e unicamente ci�
 
 ## Le proprietà di sicurezza
 
-La sicurezza informatica si articola storicamente attorno alla **Triade CIA**, a cui la moderna teoria della sicurezza affianca ulteriori dimensioni critiche.
+La sicurezza informatica si articola storicamente attorno alla **Triade CIA**
 
 **Triade CIA:**
 
@@ -141,7 +141,7 @@ Le violazioni si classificano in due grandi famiglie: **attacchi passivi**, che 
 | :--- | :--- | :--- |
 | Attacco passivo | ascolto del traffico, analisi del traffico | cifratura dei canali, TLS |
 | Attacco attivo | inserimento o alterazione di messaggi | integrità con hash e firma digitale |
-| Attacco a testo noto | ricostruzione della chiave da testo cifrato e noto | crittografia autenticata (AEAD), non ECB con chiave corta |
+| Attacco a testo noto (*known-plaintext*) | l'attaccante dispone di coppie testo in chiaro/testo cifrato per risalire alla chiave o sfruttare blocchi ripetuti | cifrari robusti con chiavi lunghe (AES $\ge 128$ bit) in modalità con IV/nonce casuale (es. AEAD, evitando ECB) |
 | Forza bruta su password | tentativi esaustivi su tutte le combinazioni | password lunghe, salt, limitazione dei tentativi, MFA |
 | Phishing e ingegneria sociale | furto di credenziali tramite fiducia umana | formazione, verifica del dominio, MFA |
 | Malware | virus, worm, trojan, ransomware, rootkit | antivirus, aggiornamenti, backup, principio del minimo privilegio |

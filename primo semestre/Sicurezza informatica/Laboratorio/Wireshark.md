@@ -73,7 +73,7 @@ Esempio: `ip.addr == 192.168.1.10`
 > - `http.request.method == "POST"` — solo richieste POST
 > - `tcp.flags.syn == 1 and tcp.flags.ack == 0` — solo pacchetti SYN (inizio connessione)
 > - `dns.flags.response == 0` — solo query DNS (non risposte)
-> - `frame.len > 1500` — frame jumbo / frammentati
+> - `frame.len > 1500` — frame jumbo o superiori ai 1500 byte della MTU Ethernet standard (per filtrare pacchetti IPv4 effettivamente frammentati usare `ip.flags.mf == 1 || ip.frag_offset > 0`)
 
 ### Capture Filter (BPF syntax)
 
@@ -132,6 +132,4 @@ Wireshark può decifrare TLS se hai le chiavi:
 > [!warning] Limiti decifratura
 > - Cifrari con *Forward Secrecy* (DHE, ECDHE) **non** decifrabili con sola chiave privata server → serve *sslkeys.log* client.
 > - TLS 1.3 usa solo (EC)DHE → chiave privata server **mai** sufficiente.
-
-## Sintesi
 

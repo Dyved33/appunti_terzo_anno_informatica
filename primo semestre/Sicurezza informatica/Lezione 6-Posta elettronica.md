@@ -83,8 +83,8 @@ Nella pratica, l'autenticazione è fornita tramite firma digitale: si usa più c
 **Compressione:** S/MIME offre la possibilità di comprimere un messaggio, risparmiando spazio in trasmissione e archiviazione. La compressione può essere applicata in qualsiasi ordine rispetto a firma e cifratura, con le linee guida RFC 5751: la compressione di dati binari cifrati è scoraggiata (non comprimerebbero significativamente), mentre i dati cifrati in Base64 potrebbero trarne beneficio; se si usa un algoritmo di compressione lossy con firma, occorre comprimere prima e firmare dopo.
 
 **Content type S/MIME:**
-- *envelopedData:* si genera una chiave di sessione pseudorandom per un algoritmo simmetrico (RC2/40 o triple DES), per ogni destinatario si cifrava la chiave di sessione con la chiave pubblica RSA del destinatario, si prepara un blocco *RecipientInfo* con l'identificatore del certificato della chiave pubblica del destinatario, si cifrava il contenuto del messaggio con la chiave di sessione.
-- *signedData:* si seleziona un algoritmo di digest del messaggio (SHA o MD5), si calcola il digest del contenuto da firmare, si cifra il digest con la chiave privata del firmatario e si prepara un blocco *SignerInfo* che contiene il certificato della chiave pubblica del firmatario, l'identificatore dell'algoritmo di digest, l'identificatore dell'algoritmo usato per cifrare il digest e il digest cifrato.
+- *envelopedData:* si genera una chiave di sessione pseudorandom per un algoritmo simmetrico (nelle specifiche storiche RC2/40 o triple DES, oggi sostituiti da AES), per ogni destinatario si cifra la chiave di sessione con la chiave pubblica RSA del destinatario, si prepara un blocco *RecipientInfo* con l'identificatore del certificato della chiave pubblica del destinatario e si cifra il contenuto del messaggio con la chiave di sessione.
+- *signedData:* si seleziona un algoritmo di digest del messaggio (storicamente SHA-1 o MD5, oggi SHA-256 o superiore), si calcola il digest del contenuto da firmare, si cifra il digest con la chiave privata del firmatario e si prepara un blocco *SignerInfo* che contiene il certificato della chiave pubblica del firmatario, l'identificatore dell'algoritmo di digest, l'identificatore dell'algoritmo usato per cifrare il digest e il digest cifrato.
 
 I content type sono definiti nella RFC 5652 (*Cryptographic Message Syntax*): *Data* (il contenuto MIME interno, che può essere incapsulato in SignedData, EnvelopedData o CompressedData), *SignedData*, *EnvelopedData* e *CompressedData* (per la compressione).
 
@@ -96,7 +96,7 @@ Il flusso illustrato è: il mittente firma e poi cifra il messaggio; il destinat
 
 **Certificato S/MIME:** associa l'indirizzo email del titolare a una coppia di chiavi pubblica/privata. Viene rilasciato da un ente certificatore dopo aver verificato l'identità del richiedente. La chiave privata resta sul client del mittente (concetto analogo alle *chiavi SSH private e pubbliche* [[Approfondimento chiavi SSH private e pubbliche|chiavi SSH]]); la chiave pubblica (nel certificato) viene distribuita ai destinatari.
 
-La gestione delle chiavi S/MIME richiede all'utente di: generare coppie di chiavi (Diffie-Hellman, DSS e, preferibilmente, RSA con lunghezza 768-1024 bit, mai inferiore a 512 bit), registrare la propria chiave presso una CA per ottenere un certificato X.509, e mantenere un elenco locale di certificati per verificare le firme in ingresso e cifrare i messaggi in uscita.
+La gestione delle chiavi S/MIME richiede all'utente di: generare coppie di chiavi (Diffie-Hellman, DSS o RSA — le vecchie specifiche/slide citano lunghezze RSA di 768-1024 bit e mai sotto 512 bit, valori oggi superati e sostituiti da almeno 2048 bit), registrare la propria chiave presso una CA per ottenere un certificato X.509, e mantenere un elenco locale di certificati per verificare le firme in ingresso e cifrare i messaggi in uscita.
 
 **Servizi S/MIME avanzati (RFC 2634):** oltre a digital signature e message encryption, S/MIME offre compressione e servizi avanzati come le ricevute firmate (*signed receipts*, prova di consegna), le etichette di sicurezza (*security labels*, informazioni sulla sensibilità del contenuto per il controllo degli accessi), il *secure mailing list* (una mailing list agent applica la cifratura per destinatario) e i *signing certificates* (legano il certificato del mittente alla firma tramite l'attributo signing certificate).
 
@@ -137,20 +137,10 @@ La RFC 4686 (*E-mail Threats*) distingue tre livelli di minaccia: finanziariamen
 
 Si richiede a un ente certificatore (CA) fornendo i propri dati e l'indirizzo email da certificare. La CA verifica l'identità del richiedente e rilascia un certificato che associa l'email a una coppia di chiavi pubblica/privata. La chiave privata viene installata sul client di posta del titolare (o su *ssh-agent*/portachiavi di sistema); il certificato con la chiave pubblica viene condiviso con i destinatari per verificare le firme e cifrare i messaggi diretti.
 
-Esistono certificati S/MIME gratuiti, per esempio tramite il portale di Actalis (`extrassl.actalis.it`).
+Esistono certificati S/MIME gratuiti, per esempio tramite il portale di Actalis (`extrassl.actalis.it`). Per la procedura passo passo di importazione e configurazione nel client di posta cfr. [[Lezione 7-PGP, DNSSEC e autenticazione del dominio#Installare S/MIME in Thunderbird|Installare S/MIME in Thunderbird (Lezione 7)]].
 
 > [!warning] Attenzione: non confondere S/MIME con PEC. S/MIME protegge il contenuto del messaggio (firma e cifratura), PEC certifica l'avvenuta consegna con valore legale.
 
 ## Complementi dal libro di testo
 
-Il capitolo 8 del libro di testo (*Electronic Mail Security*) copre gli stessi argomenti di questa lezione: l'architettura della posta Internet (RFC 5598, con il mondo utente e il mondo di trasferimento), i formati MIME, le minacce alla posta e le mitigazioni, S/MIME e PGP. Gran parte di questo contenuto è già presente negli appunti sopra, quindi qui si riporta solo ciò che il libro aggiunge o precisa rispetto a quanto già detto.
-
-Per quanto riguarda S/MIME, il libro sottolinea che si basa sulla *Cryptographic Message Syntax* (RFC 5652) e che SP 800-177 raccomanda l'uso di S/MIME piuttosto che di PGP, per la maggiore fiducia nel sistema CA di verifica delle chiavi pubbliche. PGP offre funzionalità equivalenti (firma e cifratura) ma si differenzia per la certificazione delle chiavi (web of trust invece delle CA) e per la distribuzione delle chiavi: questi aspetti sono trattati nel dettaglio nella lezione successiva.
-
-> [!info] Sintesi:
-> - Il messaggio di posta segue la catena MUA -> MSA -> MTA -> MDA -> MUA (SMTP per il trasferimento).
-> - MIME estende RFC 5322 con cinque campi di header e transfer encoding per contenuti non testuali.
-> - S/MIME aggiunge firma digitale e cifratura con certificati X.509 rilasciati da una CA (Cryptographic Message Syntax, RFC 5652).
-> - PEC è il sistema italiano con valore legale di ricevuta di consegna, senza cifratura end-to-end necessaria.
-> - DKIM firma il messaggio a nome del dominio con chiave pubblica nel DNS (RFC 6376).
-> - Il libro raccomanda S/MIME su PGP (SP 800-177) per la fiducia nel sistema CA; PGP usa invece il web of trust.
+Il Capitolo 8 del libro (*Electronic Mail Security*) precisa che S/MIME si basa sulla *Cryptographic Message Syntax* (RFC 5652) e che la guida NIST **SP 800-177** raccomanda S/MIME rispetto a PGP per la maggiore fiducia offerta dal sistema delle CA nella verifica delle chiavi pubbliche. PGP fornisce funzionalità equivalenti ma differisce nella certificazione (*web of trust*) e nella distribuzione delle chiavi (trattati in [[Lezione 7-PGP, DNSSEC e autenticazione del dominio#Pretty Good Privacy (PGP)|Lezione 7]]).

@@ -129,29 +129,34 @@ Un'email in entrata è considerata "DMARC Aligned" se il nome di dominio dell'in
 > [!info] In altre parole:
 > SPF verifica che il messaggio provenga da un IP autorizzato per il dominio (controlla la busta SMTP, `MAIL FROM`). DKIM verifica che il messaggio sia firmato dal dominio (controlla la firma crittografica e l'integrità del corpo). DMARC sta sopra entrambi: richiede che il dominio visibile nell'intestazione `From` sia allineato con almeno uno dei due, e aggiunge un sistema di report per monitorare l'efficacia delle policy.
 
-## Argomenti del capitolo 8
-
-Il capitolo 8 del libro di testo (*Electronic Mail Security*) copre l'architettura della posta Internet, i formati MIME, le minacce e le mitigazioni, S/MIME, Pretty Good Privacy (PGP), DNS, DNSSEC, DANE, SPF, DKIM e DMARC. S/MIME e PGP offrono funzionalità essenzialmente equivalenti e si differenziano per certificazione e distribuzione delle chiavi. DNSSEC protegge i record DNS con firme digitali (RRSIG, DNSKEY, DS, NSEC/NSEC3), DANE vincola i certificati X.509 ai nomi DNS senza bisogno di una CA, SPF autorizza gli IP di invio dei messaggi, DKIM firma crittograficamente i messaggi a livello di dominio e DMARC allinea il dominio `From` con SPF/DKIM aggiungendo un sistema di report. Tutte queste estensioni provvedono alla protezione dei trasferimenti su Internet con dati firmati con chiavi pubbliche e all'autenticazione dei messaggi tra name server e resolver.
-
-## Estensioni di sicurezza del DNS
-
-Le estensioni di sicurezza del DNS proteggono i trasferimenti su Internet firmando i dati con chiavi pubbliche: i record DNSSEC sono DNSKEY (chiave pubblica di zona), RRSIG (firma crittografica), DS (Delegation Signer per la catena di autenticazione) e NSEC/NSEC3 (denial-of-existence). La PKI distribuisce chiavi pubbliche per altri protocolli di sicurezza e diversi tipi di certificati.
-
 ## Complementi dal libro di testo
 
-Il capitolo 8 del libro di testo (*Electronic Mail Security*) dedica ampio spazio proprio agli argomenti di questa lezione: PGP, DNSSEC, DANE, SPF, DKIM e DMARC. Di seguito si riporta ciò che il libro aggiunge rispetto a quanto già presente negli appunti sopra.
+Il Capitolo 8 del libro di testo (*Electronic Mail Security*) approfondisce alcuni dettagli tecnici rispetto agli appunti sopra.
 
-**PGP e il web of trust:** PGP, creato da Phil Zimmerman nel 1991 e oggi standardizzato come OpenPGP (RFC 4880), offre le stesse funzionalità di S/MIME (firma e cifratura) ma si differenzia in due punti. Per la certificazione delle chiavi, S/MIME usa certificati X.509 rilasciati da Certification Authority, mentre in PGP gli utenti firmano le chiavi pubbliche dei contatti che conoscono personalmente, costruendo una rete di fiducia decentralizzata chiamata *web of trust*. Per la distribuzione, PGP non allega la chiave pubblica del mittente a ogni messaggio: il destinatario deve ottenerla separatamente, per esempio dai *key server* pubblici, che però non fanno alcun controllo (non c'è *vetting*), quindi spetta al web of trust decidere se fidarsi di una chiave. Per questo SP 800-177 raccomanda S/MIME piuttosto che PGP, per la maggiore fiducia nel sistema CA di verifica delle chiavi pubbliche.
+**PGP e il web of trust:** PGP, oggi standardizzato come **OpenPGP** (RFC 4880), non allega la chiave pubblica del mittente a ogni messaggio come fa S/MIME: il destinatario deve recuperarla separatamente, per esempio dai *key server* pubblici, che però non svolgono alcun controllo di identità (*vetting*). Spetta quindi al *web of trust* decidere se fidarsi di una chiave. Per questo la guida NIST **SP 800-177** raccomanda S/MIME piuttosto che PGP, vista la maggiore fiducia nel sistema delle CA.
 
-**DNSSEC:** il libro ricorda che il DNS si compone di quattro elementi — *domain name space*, database, name server e resolver — e che gli MTA lo usano per trovare il server MX del destinatario. DNSSEC protegge i record DNS con firme digitali (RRSIG, DNSKEY, DS, NSEC/NSEC3, CDNSKEY/CDS; RFC 4033-4035), firmando l'intero RRSet anziché i singoli record.
+**DANE e record TLSA:** il record **TLSA** (RFC 6698) definisce quattro *usage models*:
 
-**DANE:** DANE (RFC 6698) vincola i certificati X.509 ai nomi DNS usando il record TLSA, che definisce quattro *usage models*: PKIX-TA (si fida di una CA specifica per autenticare il certificato del servizio), PKIX-EE (si fida di un certificato entità specifico), DANE-TA (il dominio dichiara una propria CA come trust anchor) e DANE-EE (il dominio emette certificati senza coinvolgere una CA esterna). Il campo Selector indica se confrontare l'intero certificato o solo la chiave pubblica, mentre il Matching Type specifica se il confronto è esatto o tramite hash SHA-256/SHA-512. DANE si usa con SMTP su STARTTLS per impedire il downgrade della connessione cifrata, e per S/MIME tramite il record SMIMEA, che associa i certificati ai nomi di dominio.
+- `PKIX-TA`: si fida di una CA specifica per autenticare il certificato del servizio;
+- `PKIX-EE`: si fida di un certificato entità finale specifico;
+- `DANE-TA`: il dominio dichiara una propria CA come *trust anchor*;
+- `DANE-EE`: il dominio autentica il proprio certificato senza coinvolgere alcuna CA esterna.
 
-**SPF, DKIM e DMARC:** SPF (RFC 7208) permette a un dominio di dichiarare, tramite un record TXT DNS, quali IP sono autorizzati a inviare posta per suo conto; il destinatario controlla il record e applica tre regole: se non c'è nessun record SPF si accetta, se il record ha errori di formattazione si accetta, altrimenti si usano i meccanismi e i modificatori del record per decidere. DKIM (RFC 6376) firma crittograficamente il messaggio a nome del dominio firmatario, pubblicando la chiave pubblica nel DNS. DMARC (RFC 7489) sta sopra SPF e DKIM: standardizza come il destinatario esegue l'autenticazione, richiede che il dominio `From` dell'intestazione (RFC 5322) sia allineato con il dominio firmato da DKIM o con il dominio autenticato da SPF, e aggiunge un sistema di report perché SPF e DKIM da soli non dicono al mittente se le sue policy funzionano né se un messaggio senza firma DKIM è autentico o contraffatto.
+Il campo *Selector* indica se confrontare l'intero certificato o solo la chiave pubblica; il *Matching Type* specifica se il confronto è esatto o tramite hash SHA-256/SHA-512. DANE si usa con SMTP su STARTTLS per impedire attacchi di downgrade della connessione cifrata, e con S/MIME tramite il record **SMIMEA**, che associa i certificati ai nomi di dominio.
 
-> [!info] Sintesi:
-> - PGP offre firma e cifratura come S/MIME ma usa il web of trust per certificare le chiavi e key server senza vetting per distribuirle.
-> - DNSSEC firma gli RRSet DNS (RRSIG, DNSKEY, DS, NSEC/NSEC3) per garantire autenticità e integrità dei record.
-> - DANE (TLSA) lega certificati X.509 ai nomi DNS con quattro usage models, evitando il downgrade su STARTTLS.
-> - SPF (record TXT) dichiara gli IP autorizzati a inviare posta per un dominio; DKIM (RFC 6376) firma il messaggio a livello di dominio.
-> - DMARC (RFC 7489) allinea il dominio From con SPF/DKIM e aggiunge un sistema di report sull'efficacia delle policy.
+**Regole di valutazione SPF:** quando un server riceve un messaggio e interroga il DNS per SPF (RFC 7208), applica tre regole: se non esiste alcun record SPF accetta il messaggio; se il record ha errori di formattazione lo accetta; altrimenti applica i meccanismi e i modificatori dichiarati nel record.
+
+**DMARC — motivazione, report e tag del record TXT (Tabella 8.8):** SPF e DKIM da soli non permettono al destinatario di sapere se un dominio li adotta (per esempio se un messaggio senza firma DKIM è legittimo o falsificato), né forniscono feedback al mittente sull'efficacia delle policy. DMARC (RFC 7489) colma entrambe le lacune con due tipi di report: **report aggregati** (periodici, statistiche su successi e fallimenti) e **report forensi** (su singoli fallimenti). La policy è pubblicata in un record TXT DNS come coppie `tag=valore` separate da `;`:
+
+| Tag | Obbligatorio | Significato e valori |
+|---|---|---|
+| `v=` | Sì (primo elemento) | Versione del protocollo, sempre `DMARC1`. |
+| `p=` | Sì | Policy per il dominio: `none` (solo monitoraggio), `quarantine` (tratta come sospetto), `reject` (rifiuta, preferibilmente in fase SMTP). |
+| `sp=` | No (default `none`) | Policy per i sottodomini (`none`, `quarantine`, `reject`). |
+| `aspf=` | No (default `r`) | Allineamento SPF: `r` (*relaxed*, dominio organizzativo) oppure `s` (*strict*, corrispondenza esatta tra `From` e `MAIL FROM`/`HELO`). |
+| `adkim=` | No (default `r`) | Allineamento DKIM: `r` (*relaxed*) oppure `s` (*strict*, corrispondenza esatta tra `From` e tag `d=` di DKIM). |
+| `rua=` | No | Elenco di URI (`mailto:...`) a cui inviare i report aggregati. |
+| `ruf=` | No (richiede `fo=`) | Elenco di URI (`mailto:...`) a cui inviare i report forensi sui singoli fallimenti. |
+| `fo=` | No (ignorato senza `ruf=`) | Condizioni per generare report di fallimento: `0` (tutti i meccanismi falliscono l'allineamento), `1` (almeno un meccanismo fallisce), `d` (fallimento DKIM), `s` (fallimento SPF); combinabili. |
+| `ri=` | No (default `86400`) | Intervallo richiesto in secondi per l'invio dei report aggregati. |
+| `pct=` | No (default `100`) | Percentuale dei messaggi a cui applicare la policy, per un'adozione graduale. |

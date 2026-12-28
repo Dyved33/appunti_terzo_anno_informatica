@@ -416,10 +416,7 @@ S: 221 hamburger.edu closing connection
 ```
 
 > [!warning] La porta 25 e il problema dell'open relay e del mail spoofing:
-> Poiché originariamente i server SMTP non richiedevano alcuna autenticazione e consentivano a chiunque di dichiarare qualsiasi mittente nel comando `MAIL FROM:`, i server configurati in modalità **open relay** sono stati massicciamente sfruttati per l'invio indiscriminato di **spam e phishing**. I moderni sistemi applicano protocolli di autenticazione e reputazione del mittente:
-> - **SPF (Sender Policy Framework):** record DNS che autorizza specifici indirizzi IP all'invio di email per quel dominio.
-> - **DKIM (DomainKeys Identified Mail):** firma crittografica a chiave pubblica apposta nell'header dell'email.
-> - **DMARC:** policy che definisce le azioni da intraprendere, per esempio scarto o quarantena, qualora i controlli SPF o DKIM falliscano.
+> Poiché originariamente i server SMTP non richiedevano alcuna autenticazione e consentivano a chiunque di dichiarare qualsiasi mittente nel comando `MAIL FROM:`, i server configurati in modalità **open relay** sono stati massicciamente sfruttati per **spam e phishing**. I moderni sistemi contrastano il problema con **SPF**, **DKIM** e **DMARC** (trattati in dettaglio in [[Lezione 6-Posta elettronica#DKIM|Lezione 6]], [[Lezione 7-PGP, DNSSEC e autenticazione del dominio#SPF|Lezione 7]] e [[Lezione 9-Sicurezza di rete moderna|Lezione 9]]).
 
 **Formato dei messaggi: RFC 822 e standard MIME.** Il messaggio è composto da:
 
@@ -635,6 +632,6 @@ L'unità massima di trasmissione (**MTU**) è la massima quantità di dati che u
 
 ## Complementi dal libro di testo
 
-Il libro di testo (Stallings, *Network Security Essentials*) non tratta l'architettura di rete di base di questa lezione (stack TCP/IP, livelli, protocolli), ma si concentra sugli aspetti di sicurezza. I concetti del suo primo capitolo — servizi di sicurezza secondo l'architettura OSI X.800, meccanismi di sicurezza e attacchi passivi e attivi — si applicano comunque a ogni livello della pila: authentication, access control, data confidentiality, data integrity, nonrepudiation e availability sono servizi che ogni strato può fornire, e i meccanismi (encipherment, digital signature, access control, authentication exchange ecc.) sono gli strumenti per realizzarli. I protocolli visti finora possono quindi essere letti anche in termini di quali servizi di sicurezza offrono nativamente e di quali meccanismi servirebbe aggiungere per proteggerli. Per esempio, IPsec può fornire confidentiality e integrity al livello di rete, TLS al livello di trasporto, S/MIME e PGP al livello applicativo; il meccanismo di encipherment è quello usato in tutti i casi, eventualmente combinato con firme digitali per autenticazione e integrità.
+Stallings (*Network Security Essentials*, Cap. 1) applica i servizi e i meccanismi dell'architettura OSI X.800 ai diversi livelli della pila: **IPsec** fornisce riservatezza e integrità al livello di rete, **TLS** al livello di trasporto, **S/MIME** e **PGP** al livello applicativo (combinando *encipherment* e firme digitali a seconda dei servizi richiesti).
 
 

@@ -20,11 +20,7 @@ L'IDS notifica (ed in alcuni casi previene) l'accesso a sistemi di rete e intera
 - **Nell'interior protected network:** è l'ultima rete prima dei sistemi più sensibili: la sonda vede il traffico esterno già filtrato e quello interno, e intercetta la propagazione laterale fra server;
 - **Nell'external DMZ network:** si beccano tutti i pacchetti che arrivano da fuori, al primo controllo; in compenso non si vede il traffico interno.
 
-*Svantaggi:*
-- non riescono a riassemblare signature distribuite su più pacchetti;
-- necessitano switch con *port mirroring*;
-- le interfacce in *promiscuous mode* sono facilmente localizzabili e attaccabili con grossi quantitativi di traffico inutile;
-- sono spesso essi stessi oggetto dell'attacco che dovrebbero monitorare (DoS).
+*Svantaggi dei NIDS:* cfr. [[Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS#Network-based IDS (NIDS)|Lezione 4]] (frammentazione delle signature, port mirroring, promiscuous mode esposto a DoS).
 
 ## Ambienti di rete: DNS
 
@@ -188,8 +184,10 @@ L'HMAC è $HMAC_{K^+}(M) = H[(K^+ \oplus opad) \cdot H[(K^+ \oplus ipad) \cdot M
 
 **Header TLS:**
 - *content type* (8 bit): il protocollo di livello superiore che processa il frammento;
-- *major version* e *minor version* (8 bit ciascuna): 3 e 1 per TLS 1.2;
+- *major version* e *minor version* (8 bit ciascuna): 3 e 1 nel libro (che parla di TLSv2);
 - *compressed length* (16 bit).
+
+> [!todo] Versione nell'header TLS: il libro riporta major=3 e minor=1, ma secondo RFC 5246 la coppia (3,1) identifica TLS 1.0 mentre TLS 1.2 usa (3,3). Verificare quale valore vuole il docente all'esame.
 
 I content type definiti sono quattro: change_cipher_spec, alert, handshake, application_data.
 
@@ -237,7 +235,9 @@ Il master secret nasce dal pre-master secret (48 byte) e dai due random con la p
 
 Dal master secret e dai random si deriva il *key block*: le chiavi e i segreti di scrittura usati dai due lati.
 
-**Heartbeat (opzionale):** verifica che il peer sia ancora vivo e genera traffico nelle connessioni inattive, così un firewall non le chiude; è definito in un RFC separato (RFC 6250, 2012).
+**Heartbeat (opzionale):** verifica che il peer sia ancora vivo e genera traffico nelle connessioni inattive, così un firewall non le chiude; è definito in un RFC separato (RFC 6250 nel libro, 2012).
+
+> [!todo] Numero RFC Heartbeat: il libro riporta RFC 6250, ma l'estensione TLS/DTLS Heartbeat è definita in RFC 6520 (da cui nacque la vulnerabilità *Heartbleed* in OpenSSL per mancato controllo della lunghezza del payload). Verificare con il docente.
 
 ## SSH
 
@@ -254,6 +254,39 @@ SSH1 forniva il login remoto sicuro al posto di telnet; SSH2 ne corregge i difet
 
 ## Complementi dal libro di testo
 
-Il libro tratta i firewall e il TLS nei suoi capitoli dedicati. Per quanto riguarda i firewall, ribadisce che il loro compito è controllare il traffico tra reti con livelli di sicurezza diversi, costituendo l'ultima linea di difesa perimetrale e non una protezione delle singole macchine. La difesa perimetrale concentra gli ingressi in un unico punto e si basa su una politica default deny o default permit. Per il TLS, il libro descrive il record protocol (che frammenta, comprime, applica il MAC e cifra con una chiave simmetrica, aggiungendo un header) e l'handshake, che autentica le parti e negozia il master secret: sono gli stessi meccanismi su cui si basa la protezione delle connessioni qui trattata. Il libro descrive anche le topologie con bastion host — screened host single-homed, dual-homed (bastion con due interfacce) e screened subnet (due router con subnet isolata) — e sottolinea che il TLS è alla base di HTTPS sulla porta 443.
+Il Capitolo 6 (*Transport-Level Security*) integra la lezione con gli attacchi a SSL/TLS, l'evoluzione verso TLS 1.3, il funzionamento di HTTPS e l'architettura dettagliata di SSH2 (cfr. anche [[Laboratorio/SSH|Laboratorio SSH]] e [[Lezione 9-Sicurezza di rete moderna#TLS 1.3, QUIC e HTTP/3|Lezione 9]]).
+
+**Attacchi a SSL/TLS (Cap. 6.2):** il libro li raggruppa in quattro categorie:
+
+- **Attacchi all'handshake:** sfruttano formattazione e implementazione della cifratura RSA (a partire dall'attacco di Bleichenbacher del 1998 e sue varianti successive).
+- **Attacchi al record protocol e ai dati applicativi:** per esempio **BEAST** (2011, attacco *chosen-plaintext* sulla modalità CBC di TLS 1.0) e **CRIME** (2012, sfrutta il rapporto di compressione quando TLS comprime i dati per recuperare cookie di sessione segreti ed eseguire *session hijacking*).
+- **Attacchi alla PKI:** errori implementativi nella validazione dei certificati X.509 nelle librerie TLS (OpenSSL, GnuTLS, cURL, ecc.).
+- **Altri attacchi (DoS):** sovraccarico computazionale del server tramite richieste continue di handshake o di rinegoziazione, sfruttando il fatto che l'handshake pesa più sul server che sul client.
+
+**Confronto TLS 1.2 vs TLS 1.3:**
+
+| Aspetto | TLS 1.2 (questa lezione) | TLS 1.3 (Lezione 9) |
+|---|---|---|
+| Scambio chiavi | RSA statico, DH fisso, DHE/ECDHE, DH anonimo | Solo **DHE / ECDHE** (Forward Secrecy obbligatoria; rimosso RSA statico) |
+| Cifrari e integrità | CBC + HMAC (MAC-then-Encrypt), RC4, 3DES, AEAD | Solo **AEAD** (AES-GCM, ChaCha20-Poly1305); rimossi CBC, RC4, 3DES |
+| Compressione e rinegoziazione | Supportate (compressione default null per CRIME) | Rimosse completamente (anche *Change Cipher Spec* e MD5/SHA-224 nelle firme) |
+| Latenza handshake | Tipicamente 2-RTT | **1-RTT** (con `key_share` nel ClientHello) e modalità 0-RTT (con rischi anti-replay) |
+| Certificato del server | Inviato in chiaro durante l'handshake | Cifrato dopo il `ServerHello` |
+
+**HTTPS (Cap. 6.3, RFC 2818):** combina HTTP e TLS sulla porta **443**. Cifra URL della risorsa richiesta, contenuto del documento, campi dei form, cookie e intestazioni HTTP. Gestisce tre livelli di connessione (HTTP → TLS sessione/connessioni → TCP):
+
+- **Apertura:** il client apre la connessione TCP, avvia l'handshake TLS con `ClientHello` e solo al termine dell'handshake invia la prima richiesta HTTP come `application_data` TLS.
+- **Chiusura e truncation attack:** in HTTP si indica `Connection: close`, mentre a livello TLS ciascuna parte deve inviare l'alert **`close_notify`** prima di chiudere il socket TCP. Se un lato chiude dopo aver inviato il proprio `close_notify` senza attendere quello del peer si ha una *incomplete close* (accettabile solo se l'applicazione sa di aver già ricevuto tutti i dati HTTP). Se invece la connessione TCP cade senza `close_notify` né `Connection: close`, può trattarsi di un **truncation attack** (un attaccante chiude forzatamente TCP per troncare i dati): il client HTTPS deve emettere un avviso di sicurezza.
+
+**SSH2 in dettaglio (Cap. 6.4, RFC 4251–4254):**
+
+1. **Transport Layer Protocol (formazione pacchetto e scambio chiavi):**
+   - *Formazione del pacchetto:* payload (eventualmente compresso con `none` o `zlib`) → aggiunta di `packet_length`, `padding_length` e *random padding* (multiplo della dimensione del blocco o di 8 byte) → calcolo del **MAC** sull'intero pacchetto più un *sequence number* implicito a 32 bit (non trasmesso) → cifratura di tutto tranne il MAC.
+   - *Scambio iniziale:* (1) scambio delle stringhe di identificazione (`SSH-protoversion-softwareversion`, es. `SSH-2.0-...`); (2) `SSH_MSG_KEXINIT` per negoziare scambio chiavi, cifrario, MAC e compressione (si sceglie il primo algoritmo della lista del client supportato dal server); (3) **scambio chiavi Diffie-Hellman**: il client invia $e = g^x \bmod p$, il server calcola $f = g^y \bmod p$, la chiave condivisa $K = e^y \bmod p$ e l'hash di sessione $H = \text{hash}(V_C \| V_S \| I_C \| I_S \| K_S \| e \| f \| K)$, firma $H$ con la propria chiave host privata ottenendo $s$ e invia $(K_S \| f \| s)$ al client. Il client verifica la chiave host $K_S$ (tramite database locale o CA), ricalcola $K$ e $H$ e verifica la firma $s$: così il server è autenticato e $H$ diventa il `session_id` fisso della connessione (immutato anche dopo rekey); (4) scambio di `SSH_MSG_NEWKEYS` e derivazione delle 6 chiavi/IV da $K$, $H$, `session_id` e le lettere `A`–`F` (IV C→S, IV S→C, cifratura C→S, cifratura S→C, MAC C→S, MAC S→C); (5) `SSH_MSG_SERVICE_REQUEST` per avviare User Authentication o Connection Protocol.
+2. **User Authentication Protocol:** il client invia `SSH_MSG_USERAUTH_REQUEST` (tipo 50, inizialmente con metodo `none`); il server risponde con `SSH_MSG_USERAUTH_FAILURE` (51, contenente la lista dei metodi accettati e il booleano `partial success`) oppure `SSH_MSG_USERAUTH_SUCCESS` (52). I tre metodi standard sono:
+   - `publickey`: il client invia la chiave pubblica e una firma prodotta con la chiave privata;
+   - `password`: password inviata dentro il tunnel cifrato del Transport Layer;
+   - `hostbased`: autentica l'host client tramite la sua chiave privata host, fidandosi che l'host abbia autenticato l'utente.
+3. **Connection Protocol:** eseguito sopra il tunnel autenticato, gestisce il multiplexing di più canali logici con controllo di flusso a finestra (`SSH_MSG_CHANNEL_OPEN`, `OPEN_CONFIRMATION`, `CHANNEL_DATA`, `CHANNEL_CLOSE`). Supporta quattro tipi di canale: `session` (shell/comandi/SFTP), `x11` (GUI remota), `direct-tcpip` (*local port forwarding*) e `forwarded-tcpip` (*remote port forwarding*). Il *port forwarding* (tunneling SSH) converte qualsiasi connessione TCP insicura in un flusso cifrato attraverso il tunnel SSH (cfr. esempi e comandi in [[Laboratorio/SSH#Port forwarding|Laboratorio SSH]]).
 
 
