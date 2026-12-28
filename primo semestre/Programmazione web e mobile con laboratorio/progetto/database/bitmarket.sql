@@ -1,13 +1,3 @@
--- Database di BitMarket: utenti, prodotti, ordini e righe d'ordine.
--- Da eseguire come root: crea il database, le tabelle e i dati di prova.
--- Le credenziali del server (user1 / pass1) sono le stesse degli esercizi del corso.
---
--- Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
---          [MIO] = scritto da Claude, non presente negli esercizi.
--- [CORSO] CREATE TABLE con AUTO_INCREMENT, NOT NULL, UNIQUE e INSERT dei dati di prova:
---         utenti.sql (lezione 16) e prodotti.sql (esercizio 2 lezione 15).
--- [MIO] CREATE DATABASE, GRANT, DROP TABLE, ENUM, DEFAULT, FOREIGN KEY, tabelle ordini e righe_ordine.
-
 CREATE DATABASE IF NOT EXISTS bitmarket;
 GRANT ALL PRIVILEGES ON bitmarket.* TO 'user1'@'localhost';
 USE bitmarket;
@@ -22,8 +12,6 @@ CREATE TABLE utenti (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome_utente VARCHAR(50) NOT NULL UNIQUE,
   email VARCHAR(255) NOT NULL UNIQUE,
-  -- Password in chiaro come nell'esercizio della lezione 16.
-  -- La proposta prevede password_hash con scrypt: da decidere.
   password VARCHAR(255) NOT NULL,
   data_registrazione DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -52,7 +40,7 @@ CREATE TABLE righe_ordine (
   ordine_id INT NOT NULL,
   prodotto_id INT NOT NULL,
   quantita INT NOT NULL,
-  prezzo_unitario DECIMAL(10, 2) NOT NULL, -- prezzo al momento dell'acquisto
+  prezzo_unitario DECIMAL(10, 2) NOT NULL, 
   FOREIGN KEY (ordine_id) REFERENCES ordini(id),
   FOREIGN KEY (prodotto_id) REFERENCES prodotti(id)
 );
@@ -63,7 +51,7 @@ INSERT INTO utenti (nome_utente, email, password) VALUES
 ('luigi', 'luigi.bianchi@example.com', 'pass22'),
 ('anna', 'anna.verdi@example.com', 'pass33');
 
--- Prodotti di prova (le immagini vanno messe in public/images/)
+-- Prodotti di prova (le immagini sono in public/images/)
 INSERT INTO prodotti (titolo, categoria, condizione, descrizione, prezzo, immagine, scorta) VALUES
 ('PC Desktop Gaming Ryzen 5', 'PC Desktop', 'Nuovo', 'Ryzen 5 7600, 32 GB RAM, SSD 1 TB, RTX 4060.', 1099.00, 'images/pc-gaming.jpg', 3),
 ('Notebook ThinkPad T14', 'Portatili', 'Ricondizionato', 'Intel i5, 16 GB RAM, SSD 512 GB, schermo 14".', 549.00, 'images/thinkpad.jpg', 5),

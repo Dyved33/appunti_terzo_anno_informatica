@@ -1,20 +1,17 @@
-// Area personale (account.html).
-//
-// Legenda dei commenti:
-//   [CORSO] = codice preso da un esercizio del corso (indicato), con nomi adattati a BitMarket
-//   [MIO]   = scritto da Claude, non presente negli esercizi
+
+// gestisce sia accesso sia il profilo (rimane nascosto finché la sessione non risulta valida)
 
 window.onload = async function () {
 
     const message = document.getElementById("message");
-
-    // [CORSO] lezione 16 (private_script.js): richiesta a /api/userinfo e nome utente.
-    // [MIO] se l'utente è loggato chiamo mostraProfilo invece di scrivere solo il nome
+    
     try {
         const userRes = await fetch("/api/userinfo", {
             credentials: "include"
         });
+
         const userData = await userRes.json();
+
         if (userData.success) {
             mostraProfilo(userData.nome);
         }
@@ -23,9 +20,6 @@ window.onload = async function () {
         console.error("Errore nel controllo del login:", err);
     }
 
-
-    // [CORSO] lezione 16 (public/script/script.js): login.
-    // [MIO] dopo il login ricarico account.html invece di andare a restricted.html
     const loginForm = document.getElementById("loginForm");
 
     loginForm.addEventListener("submit", async function (e) {
@@ -48,6 +42,7 @@ window.onload = async function () {
 
             if (data.success) {
                 message.textContent = "Login effettuato con successo!";
+                // ricaricando account.html, il controllo /api/userinfo in onload passa e mostra il profilo
                 window.location.href = "/account.html";
             }
             else {
@@ -59,9 +54,6 @@ window.onload = async function () {
         }
     });
 
-
-    // [CORSO] lezione 15, esercizio 1 (script.js, form "Aggiungi utente"): invio con fetch POST e reset del form.
-    // [MIO] campi della registrazione, URL /api/register, messaggio nella pagina invece di alert
     const registerForm = document.getElementById("registerForm");
 
     registerForm.addEventListener("submit", async (event) => {
@@ -79,9 +71,12 @@ window.onload = async function () {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(userData)
             });
+
             const data = await response.json();
+
             message.textContent = data.message;
-            if (data.success) {
+
+            if (data.success) {// svuota i campi solo se la registrazione è andata a buon fine
                 registerForm.reset();
             }
         }
@@ -91,11 +86,11 @@ window.onload = async function () {
         }
     });
 
+    // Chiama POST /api/logout inviando il cookie; il server lo cancella con clearCookie
+    // e il client torna alla pagina principale del catalogo.
+    const button = document.getElementById("logoutButton");
 
-    // [CORSO] lezione 16 (private_script.js): logout
-    const btn = document.getElementById("logoutBtn");
-
-    btn.addEventListener("click", async function logout() {
+    button.addEventListener("click", async function logout() {
         try {
             const res = await fetch("/api/logout", {
                 method: "POST",
@@ -114,9 +109,7 @@ window.onload = async function () {
 
 };
 
-
-// [MIO] nasconde i form, mostra il profilo e carica lo storico ordini
-// (classList.add come in esercitazione 4, script1.js)
+// scambia la classe CSS "nascosto" tra le due sezioni della pagina
 function mostraProfilo(nome) {
     document.getElementById("sezione-accesso").classList.add("nascosto");
     document.getElementById("sezione-profilo").classList.remove("nascosto");
@@ -124,9 +117,6 @@ function mostraProfilo(nome) {
     caricaOrdini();
 }
 
-
-// [CORSO] lezione 15, esercizio 1 (bottone "Lista utenti"): fetch e lista con createElement("li").
-// [MIO] URL /api/orders, testo di ogni ordine, messaggio se non ci sono ordini
 async function caricaOrdini() {
     const lista = document.getElementById("lista-ordini");
 
@@ -134,10 +124,13 @@ async function caricaOrdini() {
         const response = await fetch("/api/orders", {
             credentials: "include"
         });
+
         if (!response.ok) {
             throw new Error("Errore nel recupero degli ordini");
         }
+
         const data = await response.json();
+        
         lista.textContent = "";
 
         if (data.ordini.length == 0) {

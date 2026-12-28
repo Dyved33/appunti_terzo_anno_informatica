@@ -1,14 +1,4 @@
 <!DOCTYPE html>
-<!--
-    Home e catalogo.
-    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
-             [MIO] = scritto da Claude, non presente negli esercizi.
-    [CORSO] struttura header/main/footer: esercitazione 4 (index.html).
-    [CORSO] menu hamburger senza JavaScript (checkbox + label): esercitazione 2 (menu_responsive_dropdown).
-    [CORSO] form dei filtri con <p>, <label> e <select>: esercitazione 4 (about.html, #form1).
-    [CORSO] griglia dei prodotti: esercitazione 3 (.gallery).
-    [MIO] contenuti: testi, voci del menu, campi e opzioni dei filtri, contenitore #catalogo.
--->
 <html lang="it">
 <head>
     <meta charset="utf-8">
@@ -22,8 +12,7 @@
     <header>
         <nav class="navbar">
             <a class="logo" href="index.html">BitMarket</a>
-            <!-- La checkbox nascosta apre e chiude il menu su schermi stretti -->
-            <input type="checkbox" id="menu-toggle">
+            <input type="checkbox" id="menu-toggle"><!--checkbox nascosta selezionabile-->
             <label for="menu-toggle" class="menu-icon">&#9776;</label>
             <ul class="menu">
                 <li><a class="current" href="index.html">Catalogo</a></li>
@@ -36,7 +25,7 @@
     <main>
 
         <h1>PC e componenti hardware</h1>
-        <p>Nuovi, ricondizionati e usati: cerca il prodotto che ti serve e aggiungilo al carrello.</p>
+        <p>Nuovi, ricondizionati e usati: cerca il prodotto che ti serve e aggiungilo al carrello!</p>
 
         <form id="filtri">
             <p>

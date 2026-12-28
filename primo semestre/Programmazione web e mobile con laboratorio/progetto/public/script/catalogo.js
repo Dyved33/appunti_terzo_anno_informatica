@@ -1,26 +1,20 @@
-// Catalogo (index.html).
-//
-// Legenda dei commenti:
-//   [CORSO] = codice preso da un esercizio del corso (indicato), con nomi adattati a BitMarket
-//   [MIO]   = scritto da Claude, non presente negli esercizi
-
-// [CORSO] esempio_form lezione 14: window.onload, submit del form con preventDefault
 window.onload = function () {
 
     const form = document.getElementById("filtri");
 
-    // [MIO] al caricamento mostro tutto il catalogo
-    caricaProdotti("/api/products");
+    
+    caricaProdotti("/api/products");// al caricamento mostro tutto il catalogo
 
+    // Intercetta l'invio del form filtri per fare una richiesta AJAX al posto del submit HTML standard
     form.addEventListener("submit", (event) => {
-        event.preventDefault();
+        event.preventDefault(); // impedisce il ricaricamento della pagina
 
         const categoria = document.getElementById("categoria").value;
         const condizione = document.getElementById("condizione").value;
         const maxPrezzo = document.getElementById("maxPrezzo").value;
 
-        // [MIO] costruisco l'URL con i soli filtri compilati
-        // (il server li legge con req.query, come nell'esercizio 2 della lezione 15)
+        // costruisco l'URL con i filtri compilati
+        // i campi vuoti non vengono aggiunti così il server non applica la relativa clausola AND.
         let url = "/api/products?";
         if (categoria !== "") {
             url += "categoria=" + categoria + "&";
@@ -39,21 +33,21 @@ window.onload = function () {
 
 };
 
-
-// [CORSO] lezione 15, esercizio 1 (bottone "Lista utenti"): fetch, controllo response.ok,
-//         svuotamento della lista e forEach con createElement/appendChild.
-// [MIO] messaggi per catalogo vuoto ed errore, uso di creaScheda
 async function caricaProdotti(url) {
     const catalogo = document.getElementById("catalogo");
     const messaggio = document.getElementById("messaggio");
 
     try {
         const response = await fetch(url);
+
         if (!response.ok) {
+            // Forza il salto nel catch per risposte HTTP di errore 
             throw new Error("Errore nel recupero dei prodotti");
         }
+
         const data = await response.json();
 
+        // ripulisce i risultati precedenti
         catalogo.textContent = "";
         messaggio.textContent = "";
 
@@ -62,6 +56,7 @@ async function caricaProdotti(url) {
             return;
         }
 
+        // Crea e inserisce nel DOM una scheda per ogni prodotto restituito
         data.prodotti.forEach(prodotto => {
             catalogo.appendChild(creaScheda(prodotto));
         });
@@ -72,10 +67,6 @@ async function caricaProdotti(url) {
     }
 }
 
-
-// [MIO] crea la scheda di un prodotto.
-// Stesso metodo di script3.js dell'esercitazione 4 (createElement, textContent, appendChild);
-// textContent e non innerHTML per evitare XSS (lezione 9). classList.add: esercitazione 4 (script1.js)
 function creaScheda(prodotto) {
     const scheda = document.createElement("article");
     scheda.classList.add("scheda");

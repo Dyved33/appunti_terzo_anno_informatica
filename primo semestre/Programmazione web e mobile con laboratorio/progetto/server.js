@@ -1,8 +1,3 @@
-// Server unico di BitMarket.
-//
-// Legenda dei commenti:
-//   [CORSO] = codice preso da un esercizio del corso (indicato), con nomi e percorsi adattati a BitMarket
-//   [MIO]   = scritto da Claude, non presente negli esercizi
 const express = require("express");
 const mysql = require("mysql2");
 const cookieParser = require("cookie-parser");
@@ -11,10 +6,10 @@ const jwt = require("jsonwebtoken");
 const app = express();
 const PORT = 3000;
 
-// [CORSO] lezione 16 (login)
+// Chiave simmetrica usata da jwt.sign (al login) e jwt.verify (nei middleware di controllo)
 const JWT_SECRET = "mia_chiave_super_segreta";
 
-// [CORSO] lezione 13, esercizio 2: middleware che logga metodo, URL e durata della richiesta
+// middleware che logga metodo, URL e durata della richiesta
 app.use((req, res, next) => {
     const start = Date.now();
     res.on("finish", () => {
@@ -24,33 +19,28 @@ app.use((req, res, next) => {
     next();
 });
 
-// [CORSO] lezioni 14 e 16: body JSON e lettura dei cookie
-app.use(express.json());
-app.use(cookieParser());
+app.use(express.json());// converte il body JSON delle richieste POST in oggetto JavaScript
+app.use(cookieParser());// popola req.cookies
 
-// [CORSO] lezione 13, esercizio 3: pagine pubbliche (index, product, cart, account)
-app.use(express.static(__dirname + "/public"));
+app.use(express.static(__dirname + "/public"));// non serve autenticazione
 
-// [CORSO] lezione 15, esercizio 1 (server_pool.js): pool di connessioni.
-// [MIO] nome del database cambiato da mio_db a bitmarket
 const pool = mysql.createPool({
     host: "localhost",
     user: "user1",
     password: "pass1",
     database: "bitmarket",
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
+    waitForConnections: true,// mette in coda le richieste 
+    connectionLimit: 10,//max connessioni mantenute
+    queueLimit: 0// nessun limite alla lunghezza della coda
 });
 
-// [CORSO] lezione 16: middleware di autenticazione JWT per le PAGINE protette.
-// [MIO] il redirect va ad account.html invece che a index.html
 function authenticateToken(req, res, next) {
     const token = req.cookies.token;
 
     if (!token) {
         return res.redirect(302, "/account.html");
     }
+
     try {
         const payload = jwt.verify(token, JWT_SECRET);
         req.user = payload;
@@ -61,8 +51,6 @@ function authenticateToken(req, res, next) {
     }
 }
 
-// [MIO] variante di authenticateToken per le API: invece del redirect risponde 401 in JSON,
-// così lo script del client può controllare lo stato (come private_script.js della lezione 16)
 function authenticateApi(req, res, next) {
     const token = req.cookies.token;
 
@@ -85,19 +73,18 @@ function authenticateApi(req, res, next) {
     }
 }
 
-// [CORSO] lezione 16: cartella protetta (qui contiene checkout.html)
+//se passa authenticateToken allora si può accedere al contenuto della cartella private
 app.use("/private", authenticateToken, express.static(__dirname + "/private"));
 
 
 // ==================== Prodotti ====================
 
-// [CORSO] lezione 15, esercizio 2: lettura dei prodotti con filtri dalla query string.
-// [MIO] colonne e filtri adattati allo schema BitMarket (condizione, scorta > 0);
-// [MIO] pool.promise().execute al posto di getConnection, come nel login della lezione 16
 app.get("/api/products", async (req, res) => {
 
-    const { categoria, condizione, maxPrezzo } = req.query;
-    let query = "SELECT id, titolo, categoria, condizione, prezzo, immagine, scorta FROM prodotti WHERE scorta > 0";
+    const { categoria, condizione, maxPrezzo } = req.query;//parametri nell'url dopo ?
+    
+    let query = "SELECT id, titolo, categoria, condizione, prezzo, immagine, scorta FROM prodotti WHERE scorta > 0";// solo gli articoli con almeno 1 unità disponibile
+    
     const params = [];
 
     if (categoria !== undefined) {
@@ -111,7 +98,9 @@ app.get("/api/products", async (req, res) => {
     }
 
     if (maxPrezzo !== undefined) {
+        // converto in numero e ignoro valori non numerici (parametri query = stringhe)
         const prezzo = parseFloat(maxPrezzo);
+
         if (!isNaN(prezzo)) {
             query += " AND prezzo <= ?";
             params.push(prezzo);
@@ -119,6 +108,7 @@ app.get("/api/products", async (req, res) => {
     }
 
     try {
+        // execute() restituisce una coppia [righe, metadatiColonne]
         const [righe, colonne] = await pool.promise().execute(query, params);
         res.json({
             success: true,
@@ -134,12 +124,12 @@ app.get("/api/products", async (req, res) => {
     }
 });
 
-// [MIO] dettaglio di un prodotto.
-// Usa req.params (lezione 13, esercizio 1) e parseInt/isNaN (lezione 15, esercizio 2)
+// seleziona anche "descrizione" e non filtra scorta > 0 così la pagina prodotto può mostrare comunque lo stato "Esaurito".
 app.get("/api/products/:id", async (req, res) => {
     const id = parseInt(req.params.id);
 
-    if (isNaN(id) || id <= 0) { // Bad Request
+    // Rifiuta ID non numerici, zero o negativi prima di interrogare il DB
+    if (isNaN(id) || id <= 0) { 
         return res.status(400).json({
             success: false,
             message: "ID del prodotto non valido"
@@ -151,7 +141,7 @@ app.get("/api/products/:id", async (req, res) => {
     try {
         const [righe, colonne] = await pool.promise().execute(query, [id]);
 
-        if (righe.length == 0) { // Not Found
+        if (righe.length == 0) { 
             return res.status(404).json({
                 success: false,
                 message: "Prodotto non trovato"
@@ -175,8 +165,6 @@ app.get("/api/products/:id", async (req, res) => {
 
 // ==================== Utenti ====================
 
-// [CORSO] lezione 15, esercizio 1 (/add-user in server_pool.js): inserimento di un utente.
-// [MIO] campi adattati (nome_utente, email, password) e messaggio per email o nome già usati
 app.post("/api/register", async (req, res) => {
     const { nome_utente, email, password } = req.body;
 
@@ -191,6 +179,7 @@ app.post("/api/register", async (req, res) => {
 
     try {
         await pool.promise().execute(query, [nome_utente, email, password]);
+
         return res.json({
             success: true,
             message: "Registrazione completata, ora puoi accedere."
@@ -198,7 +187,7 @@ app.post("/api/register", async (req, res) => {
     }
     catch (err) {
         console.error("Errore nell'inserimento:", err);
-        // [MIO] ER_DUP_ENTRY è il codice di errore di MySQL per un valore UNIQUE ripetuto
+        // ER_DUP_ENTRY è il codice di errore di MySQL per un valore UNIQUE ripetuto
         if (err.code == "ER_DUP_ENTRY") {
             return res.status(409).json({ // Conflict
                 success: false,
@@ -212,8 +201,6 @@ app.post("/api/register", async (req, res) => {
     }
 });
 
-// [CORSO] lezione 16: login con controllo nel DB, firma del JWT e cookie HttpOnly.
-// [MIO] colonna nome -> nome_utente
 app.post("/api/login", async (req, res) => {
     const { email, password } = req.body;
 
@@ -238,17 +225,23 @@ app.post("/api/login", async (req, res) => {
 
         const user = righe[0];
 
+        // Dati inclusi nel token (visibili decodificando il JWT, quindi niente password)
         const payload = {
             userId: user.id,
             userName: user.nome_utente,
         };
 
+        // Firma con algoritmo HMAC-SHA256 e scadenza dopo 1 ora
         const token = jwt.sign(payload, JWT_SECRET, {
             algorithm: "HS256",
             expiresIn: "1h"
         });
 
-        // Imposto il cookie
+        // Imposto il cookie nel browser:
+        // - httpOnly: non leggibile da JavaScript (document.cookie), protegge da XSS
+        // - secure: inviato solo su HTTPS (e su localhost nei browser moderni)
+        // - maxAge: 3600000 ms = 1 ora, allineato a expiresIn del JWT
+        // - sameSite "Strict": non inviato in richieste cross-site, protegge da CSRF
         res.cookie("token", token, {
             httpOnly: true,
             secure: true,
@@ -272,7 +265,7 @@ app.post("/api/login", async (req, res) => {
 
 });
 
-// [CORSO] lezione 16: logout (cancella il cookie). [MIO] authenticateApi al posto di authenticateToken
+// Rimuove il cookie "token" dal browser terminando la sessione lato client
 app.post("/api/logout", authenticateApi, (req, res) => {
     res.clearCookie("token");
     res.json({
@@ -281,7 +274,7 @@ app.post("/api/logout", authenticateApi, (req, res) => {
     });
 });
 
-// [CORSO] lezione 16: dati dell'utente loggato. [MIO] authenticateApi al posto di authenticateToken
+// Non interroga il DB: restituisce direttamente userName già estratto e verificato da authenticateApi in req.user
 app.get("/api/userinfo", authenticateApi, (req, res) => {
     res.json({
         success: true,
@@ -292,7 +285,7 @@ app.get("/api/userinfo", authenticateApi, (req, res) => {
 
 // ==================== Ordini ====================
 
-// [MIO] storico ordini dell'utente loggato. Schema della query come /users (lezione 15, esercizio 1)
+// Usa req.user.userId (dal JWT) così ogni utente può leggere solo i propri ordini, dal più recente
 app.get("/api/orders", authenticateApi, async (req, res) => {
     const query = "SELECT id, data_ordine, totale FROM ordini WHERE utente_id = ? ORDER BY data_ordine DESC";
 
@@ -313,29 +306,32 @@ app.get("/api/orders", authenticateApi, async (req, res) => {
 });
 
 // Checkout in una transazione.
-// [CORSO] lezione 15, esercizio 1 (server_transaction.js): getConnection, beginTransaction,
-//         commit, rollback e release nel finally.
-// [MIO] le query dentro la transazione (controllo scorte, INSERT di ordine e righe, UPDATE delle scorte)
+// Garantisce atomicità: o vanno a buon fine tutti i controlli, gli inserimenti e gli aggiornamenti di scorta,
+// oppure il rollback annulla tutto lasciando il DB coerente.
 app.post("/api/checkout", authenticateApi, async (req, res) => {
 
-    // [MIO] il client manda solo [{ id, quantita }, ...]: prezzi e scorte si leggono dal database
+    // il client manda solo [{ id, quantita }, ...]: prezzi e scorte si leggono dal database
+    // (mai fidarsi di prezzi o totali inviati dal browser, che potrebbero essere modificati)
     const { articoli } = req.body;
 
     if (!articoli || articoli.length == 0) { // Bad Request
         return res.status(400).json({ success: false, message: "Il carrello è vuoto" });
     }
 
-    // [MIO] connection dichiarata fuori dal try, così se getConnection fallisce
+    // connection dichiarata fuori dal try, così se getConnection fallisce
     // (es. MySQL spento) l'errore finisce nel catch invece di bloccare la richiesta
     let connection;
-    // [MIO] messaggio da mostrare all'utente se un articolo non è disponibile
+    // messaggio da mostrare all'utente se un articolo non è disponibile
+    // (viene sovrascritto prima di fare throw nei controlli applicativi)
     let messaggioErrore = "Errore durante la conferma dell'ordine";
 
     try {
+        // Riserva una singola connessione dedicata dal pool: tutte le query della transazione
+        // devono passare sulla stessa connessione, non su connessioni diverse del pool
         connection = await pool.promise().getConnection();
         await connection.beginTransaction();
 
-        // [MIO] 1. controllo ogni articolo e calcolo il totale con i prezzi del database
+        //  1. controllo ogni articolo e calcolo il totale con i prezzi del database
         let totale = 0;
         const prezzi = [];
         for (let i = 0; i < articoli.length; i++) {
@@ -356,14 +352,16 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
             totale += prezzi[i] * articoli[i].quantita;
         }
 
-        // [MIO] 2. salvo l'ordine. insertId (non negli esercizi) è l'id della riga appena inserita
+        //  2. salvo l'ordine. insertId (non negli esercizi) è l'id della riga appena inserita
+        // (generato dall'AUTO_INCREMENT di MySQL) e serve come chiave esterna in righe_ordine
         const [risultato] = await connection.execute(
             "INSERT INTO ordini (utente_id, totale) VALUES (?, ?)",
             [req.user.userId, totale]
         );
         const ordineId = risultato.insertId;
 
-        // [MIO] 3. salvo le righe dell'ordine e scalo le scorte
+        // 3. salvo le righe dell'ordine e scalo le scorte
+        // Salvo prezzo_unitario nella riga così lo storico rimane corretto anche se in futuro cambia il listino
         for (let i = 0; i < articoli.length; i++) {
             await connection.execute(
                 "INSERT INTO righe_ordine (ordine_id, prodotto_id, quantita, prezzo_unitario) VALUES (?, ?, ?, ?)",
@@ -375,6 +373,7 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
             );
         }
 
+        // Tutto riuscito: rende permanenti gli INSERT e gli UPDATE della transazione
         await connection.commit();
         console.log("Transazione completata con successo");
         return res.json({
@@ -384,6 +383,7 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
         });
     }
     catch (err) {
+        // Se fallisce un controllo o una query, annulla tutte le operazioni eseguite nella transazione
         if (connection) {
             await connection.rollback();
         }
@@ -394,19 +394,20 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
         });
     }
     finally {
+        // Restituisce sempre la connessione al pool (sia dopo commit che dopo rollback),
+        // altrimenti il pool esaurirebbe le 10 connessioni disponibili
         if (connection) {
             connection.release();
         }
     }
 });
 
-
-// [CORSO] lezione 13, esercizio 3: middleware 404, sempre in fondo dopo tutte le route
+// gestione di qualunque richiesta che non ha trovato corrispondenza nei file statici o nelle API sopra
 app.use((req, res) => {
     res.status(404).sendFile(__dirname + "/public/404.html");
 });
 
-// [CORSO] lezione 13, esercizio 2
+// Avvia il server HTTP in ascolto sulla porta configurata
 app.listen(PORT, () => {
     console.log(`Server in ascolto su http://localhost:${PORT}`);
 });

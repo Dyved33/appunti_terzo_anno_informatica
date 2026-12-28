@@ -1,39 +1,31 @@
-// Dettaglio prodotto (product.html).
-//
-// Legenda dei commenti:
-//   [CORSO] = codice preso da un esercizio del corso (indicato), con nomi adattati a BitMarket
-//   [MIO]   = scritto da Claude, non presente negli esercizi
-//
-// [CORSO] esempio_fetch lezione 14: fetch, res.json(), scrittura con textContent, try/catch.
-// [MIO] tutto il resto del file: lettura dei campi del prodotto, gestione di 400/404, esaurito.
-
-window.onload = async function () {
+window.onload = async function () { 
 
     const messaggio = document.getElementById("messaggio");
     const dettaglio = document.getElementById("dettaglio");
 
     // DA FARE: leggere l'ID dall'URL (product.html?id=3).
-    // Nella proposta si usa URLSearchParams, che non è negli esercizi.
+    // Nella proposta si usa URLSearchParams
     const id = null;
 
-    if (id === null) {
+    if (id === null) { //se manca l'ID si "aggiunge" la classe nascosto a dettaglio e mostra il messaggio
         dettaglio.classList.add("nascosto");
         messaggio.textContent = "Prodotto non specificato.";
         return;
     }
 
     try {
-        const res = await fetch("/api/products/" + id);
-        const data = await res.json();
+        const res = await fetch("/api/products/" + id);//richiesta HTTP al server con costruzione dinamica dell'URL
+        const data = await res.json();// prende la risposta e la converte da json 
 
-        // Il server risponde 400 se l'ID non è valido e 404 se il prodotto non esiste
-        if (!res.ok) {
+        if (!res.ok) {// ovvero se il server risponde con 400 (ID non valido) o con 404 (il prodotto non esiste)
             dettaglio.classList.add("nascosto");
             messaggio.textContent = data.message;
             return;
         }
 
+        // popola tutti gli elementi della scheda usando textContent (sicuro contro XSS)
         const prodotto = data.prodotto;
+
         document.getElementById("immagine").src = prodotto.immagine;
         document.getElementById("immagine").alt = prodotto.titolo;
         document.getElementById("titolo").textContent = prodotto.titolo;
@@ -42,16 +34,18 @@ window.onload = async function () {
         document.getElementById("descrizione").textContent = prodotto.descrizione;
         document.getElementById("prezzo").textContent = prodotto.prezzo + " €";
 
+        // se la scorta è 0 il prodotto resta consultabile ma non acquistabile
         const bottone = document.getElementById("aggiungi");
+
         if (prodotto.scorta > 0) {
             document.getElementById("disponibilita").textContent = "Disponibili: " + prodotto.scorta;
         }
         else {
             document.getElementById("disponibilita").textContent = "Esaurito";
-            // Nascondo il pulsante: gli articoli esauriti non si possono aggiungere
-            bottone.classList.add("nascosto");
+            bottone.classList.add("nascosto"); // nascondendo il pulsante gli articoli esauriti non si possono aggiungere
         }
 
+        // Listener sul pulsante di aggiunta al carrello
         bottone.addEventListener("click", () => {
             // DA FARE: salvare { id, quantita } nel carrello.
             // Nella proposta il carrello sta in localStorage, che non è negli esercizi.

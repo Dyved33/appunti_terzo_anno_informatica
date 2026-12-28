@@ -1,13 +1,4 @@
-/*
-    Foglio di stile unico di BitMarket, collegato da tutte le pagine.
-
-    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
-             [MIO] = scritto da Claude, non presente negli esercizi.
-    In tutte le sezioni [CORSO] i colori sono stati sostituiti con quelli della proposta.
-*/
-
 /* ---------- Palette ---------- */
-/* [CORSO] variabili in :root ed esercitazione 4; [MIO] valori = palette della proposta */
 :root {
     --sfondo: #F4F6F9;
     --superficie: #FFFFFF;
@@ -27,15 +18,12 @@ body {
     color: var(--testo);
 }
 
-/* [MIO] classe usata da JavaScript per mostrare/nascondere sezioni */
+/*classe per nasconde oggetti*/
 .nascosto {
     display: none;
 }
 
-
 /* ---------- Header e menu ---------- */
-/* [CORSO] esercitazione 2 (menu_responsive_dropdown), senza il sottomenu a tendina.
-   [MIO] .navbar in flex con il logo a sinistra e regole di .logo */
 .navbar {
     background-color: var(--primario);
     color: var(--superficie);
@@ -87,7 +75,6 @@ body {
 
 
 /* ---------- Contenuto principale ---------- */
-/* [MIO] margini di main (come #container in esercitazione 4), .prezzo monospace, .bottone */
 main {
     margin: 2em 10%;
 }
@@ -113,9 +100,7 @@ main {
     background-color: var(--primario-scuro);
 }
 
-
 /* ---------- Filtri del catalogo ---------- */
-/* [CORSO] esercitazione 4 (#form1: flex con wrap, input e select, :focus). [MIO] flex: 1 e box-sizing */
 #filtri {
     margin: 2em 0;
     display: flex;
@@ -145,8 +130,6 @@ main {
 
 
 /* ---------- Griglia del catalogo ---------- */
-/* [CORSO] esercitazione 3 (.gallery con grid-template-columns, img con object-fit: cover).
-   [MIO] bordo e sfondo delle schede, altezza fissa delle immagini */
 .griglia {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -167,7 +150,6 @@ main {
 
 
 /* ---------- Dettaglio prodotto ---------- */
-/* [MIO] immagine e informazioni affiancate con flex */
 .dettaglio {
     display: flex;
     gap: 2em;
@@ -183,7 +165,6 @@ main {
 
 
 /* ---------- Tabella del carrello ---------- */
-/* [CORSO] esercitazione 4 (table, tr:nth-child(even), th, td) */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -208,21 +189,18 @@ td {
 
 
 /* ---------- Account: login e registrazione affiancati ---------- */
-/* [MIO] .due-colonne in flex */
-.due-colonne {
+.col-flex {
     display: flex;
     gap: 2em;
 }
 
-.due-colonne section {
+.col-flex section {
     flex: 1;
     background-color: var(--superficie);
     border: 1px solid var(--bordo);
     padding: 1em 2em 2em;
 }
 
-/* [CORSO] input uno sotto l'altro: style.css degli esercizi delle lezioni 15 e 16 (display: block; margin-bottom: 1em).
-   [MIO] larghezza, padding e bordo */
 .form-account input {
     display: block;
     width: 100%;
@@ -234,7 +212,6 @@ td {
 
 
 /* ---------- Checkout ---------- */
-/* [MIO] colonna centrata ed esito */
 .colonna-centrata {
     max-width: 40em;
     margin: 2em auto;
@@ -247,7 +224,6 @@ td {
 
 
 /* ---------- Footer ---------- */
-/* [CORSO] esercitazione 4 (footer con lista di link in linea) */
 footer {
     margin-top: 5em;
     text-align: center;
@@ -278,9 +254,6 @@ footer ul li a:hover {
 
 
 /* ---------- Schermi stretti ---------- */
-/* [CORSO] media query del menu: esercitazione 2 (.menu-icon visibile, #menu-toggle:checked ~ .menu).
-   [CORSO] .cell in display: block su mobile: esercitazione 4 (qui applicato a tr e td).
-   [MIO] griglia a una colonna, filtri, dettaglio e account impilati, menu sotto il logo */
 @media screen and (max-width: 768px) {
 
     .menu-icon {
@@ -319,7 +292,7 @@ footer ul li a:hover {
     }
 
     .dettaglio,
-    .due-colonne {
+    .col-flex {
         flex-direction: column;
     }
 

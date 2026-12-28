@@ -1,11 +1,4 @@
 <!DOCTYPE html>
-<!--
-    Dettaglio prodotto.
-    Legenda: [CORSO] = preso da un esercizio del corso (indicato), adattato a BitMarket;
-             [MIO] = scritto da Claude, non presente negli esercizi.
-    [CORSO] struttura header/main/footer: esercitazione 4. Menu: esercitazione 2.
-    [MIO] scheda <article id="dettaglio"> con immagine e informazioni (flex su desktop, impilate su mobile).
--->
 <html lang="it">
 <head>
     <meta charset="utf-8">
@@ -33,12 +26,11 @@
 
         <p id="messaggio"></p>
 
-        <!-- I dati vengono inseriti da product.js con textContent -->
-        <article id="dettaglio" class="dettaglio">
+        <article id="dettaglio" class="dettaglio"> <!--contenuto autonomo e indipendente-->
             <img id="immagine" src="" alt="">
             <div>
                 <h1 id="titolo"></h1>
-                <p><span id="categoria"></span> · <span id="condizione"></span></p>
+                <p><span id="categoria"></span> / <span id="condizione"></span></p>
                 <p id="descrizione"></p>
                 <p class="prezzo" id="prezzo"></p>
                 <p id="disponibilita"></p>

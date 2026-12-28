@@ -1,21 +1,12 @@
-// Checkout (private/checkout.html).
-//
-// Legenda dei commenti:
-//   [CORSO] = codice preso da un esercizio del corso (indicato), con nomi adattati a BitMarket
-//   [MIO]   = scritto da Claude, non presente negli esercizi
-//
-// Nota: private_script.js della lezione 16 richiedeva di nuovo la pagina e controllava il 401.
-// Qui non serve: se l'utente non è loggato, il server non invia proprio questa pagina
-// e rimanda ad account.html (middleware authenticateToken).
+// siccome si trova dentro /private/ il server lo serve solo dopo la verifica del cookie JWT tramite il middleware authenticateToken.
 
 window.onload = async function () {
 
     const esito = document.getElementById("esito");
 
-    // [CORSO] lezione 16 (private_script.js): visualizzo il nome utente
     try {
         const userRes = await fetch("/api/userinfo", {
-            credentials: "include"
+            credentials: "include" // dice al browser di includere nella richiesta i coockie (anche HttpOnly) per riconoscere l'utente autenticato
         });
         const userData = await userRes.json();
         if (userData.success) {
@@ -32,24 +23,23 @@ window.onload = async function () {
 
     const confermaBtn = document.getElementById("confermaBtn");
 
-    // [CORSO] esempio_form lezione 14: fetch POST con body JSON e risposta scritta con textContent.
-    // [MIO] controllo del carrello vuoto, URL /api/checkout, pulsante nascosto dopo la conferma
     confermaBtn.addEventListener("click", async () => {
 
+        // controllo lato client per evitare una chiamata inutile al server se il carrello è vuoto
         if (carrello.length == 0) {
             esito.textContent = "Il carrello è vuoto.";
             return;
         }
 
         try {
-            // Al server mando solo ID e quantità: prezzi e scorte li legge dal database
             const res = await fetch("/api/checkout", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json" },// Ricorda: specifica il formato dei dati inviati (json)
                 credentials: "include",
                 body: JSON.stringify({ articoli: carrello })
             });
             const data = await res.json();
+
             esito.textContent = data.message;
 
             if (data.success) {
