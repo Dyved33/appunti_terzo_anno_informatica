@@ -1,7 +1,7 @@
 /* ---------- Palette ---------- */
 :root {
     --sfondo: #F4F6F9;
-    --superficie: #FFFFFF;
+    --testo-contrasto: #FFFFFF;
     --bordo: #CBD5E1;
     --testo: #1E293B;
     --testo-secondario: #475569;
@@ -26,22 +26,22 @@ body {
 /* ---------- Header e menu ---------- */
 .navbar {
     background-color: var(--primario);
-    color: var(--superficie);
+    color: var(--testo-contrasto);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between;/*primo elemento della flexbox a sinistra e ultimo elemento a destra (distribuisce lo spazio libero tra questi 2*/
     padding: 0 1em;
 }
 
 .logo {
-    color: var(--superficie);
+    color: var(--testo-contrasto);
     font-size: 1.5em;
     font-weight: bold;
     text-decoration: none;
 }
 
-#menu-toggle {
+#menu-toggle {/*nasconde la checkbox*/
     display: none;
 }
 
@@ -52,7 +52,7 @@ body {
 }
 
 .menu {
-    list-style: none;
+    list-style: none;/*toglie i pallini della unordered list*/
     margin: 0;
     padding: 0;
     height: 4em;
@@ -63,7 +63,7 @@ body {
 
 .menu a {
     text-decoration: none;
-    color: var(--superficie);
+    color: var(--testo-contrasto);
     padding: 0.6em 1.5em;
     border-radius: 1em;
 }
@@ -88,7 +88,7 @@ main {
 .bottone {
     display: inline-block;
     background-color: var(--primario);
-    color: var(--superficie);
+    color: var(--testo-contrasto);
     border: 1px solid var(--primario);
     padding: 0.6em 1.2em;
     font-size: 1em;
@@ -106,25 +106,26 @@ main {
     display: flex;
     flex-wrap: wrap;
     gap: 0 2em;
-    align-items: flex-end;
 }
 
 #filtri p {
-    flex: 1;
+    flex: 1;/*rende l'elemento flessibile in modo da occupare lo spazio disponibile*/
 }
 
 #filtri input,
 #filtri select {
-    color: var(--testo);
+    border-radius: 1em;
+    color: var(--testo-contrasto);
     border: 1px solid var(--bordo);
     padding: 0.4em;
     width: 100%;
     box-sizing: border-box;
 }
 
+/*Ricorda: focus riguarda anche la navigazione con Tab*/
 #filtri input:focus,
 #filtri select:focus {
-    outline: none;
+    outline: none;/*sennò ho una outline arancione*/
     border: 1px solid var(--primario);
 }
 
@@ -137,7 +138,7 @@ main {
 }
 
 .scheda {
-    background-color: var(--superficie);
+    background-color: var(--testo-contrasto);
     border: 1px solid var(--bordo);
     padding: 1em;
 }
@@ -153,7 +154,7 @@ main {
 .dettaglio {
     display: flex;
     gap: 2em;
-    background-color: var(--superficie);
+    background-color: var(--testo-contrasto);
     border: 1px solid var(--bordo);
     padding: 2em;
 }
@@ -168,17 +169,17 @@ main {
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: var(--superficie);
+    background-color: var(--testo-contrasto);
     border: 1px solid var(--bordo);
 }
 
-tr:nth-child(even) {
+tr:nth-child(even) {/*seleziono solo gli elementi in posizione "pari"*/
     background-color: var(--sfondo);
 }
 
 th {
     background-color: var(--primario);
-    color: var(--superficie);
+    color: var(--testo-contrasto);
     padding: 1em;
 }
 
@@ -196,7 +197,7 @@ td {
 
 .col-flex section {
     flex: 1;
-    background-color: var(--superficie);
+    background-color: var(--testo-contrasto);
     border: 1px solid var(--bordo);
     padding: 1em 2em 2em;
 }
@@ -204,10 +205,10 @@ td {
 .form-account input {
     display: block;
     width: 100%;
-    box-sizing: border-box;
     margin-bottom: 1em;
     padding: 0.4em;
     border: 1px solid var(--bordo);
+    outline: none;
 }
 
 
@@ -228,7 +229,7 @@ footer {
     margin-top: 5em;
     text-align: center;
     background-color: var(--testo);
-    color: var(--superficie);
+    color: var(--testo-contrasto);
     padding: 1em;
 }
 
@@ -240,10 +241,11 @@ footer ul {
 footer ul li {
     display: inline-block;
     width: 7em;
+    justify-content: center;
 }
 
 footer ul li a {
-    color: var(--superficie);
+    color: var(--testo-contrasto);
     font-size: 0.9em;
     text-decoration: none;
 }
@@ -274,6 +276,8 @@ footer ul li a:hover {
         text-align: center;
     }
 
+    /*verifico che il menù a burger sia selezionato = checkbox attiva e applico la proprietà a tutti gli elementi fratelli che appartengono alla stessa classe*/
+    /*Ricorda: si usa il + per indicare il fratello immediatamente successivo*/
     #menu-toggle:checked ~ .menu {
         display: flex;
     }
