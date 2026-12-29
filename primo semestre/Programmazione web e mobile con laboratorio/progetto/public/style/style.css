@@ -16,6 +16,9 @@ body {
     font-family: system-ui, sans-serif;
     background-color: var(--sfondo);
     color: var(--testo);
+    min-height: 100vh;/*altezza = tanto quanto la finestra e poi metto in colonna i 3 elementi di ogni pagina*/
+    display: flex;
+    flex-direction: column;
 }
 
 /*classe per nasconde oggetti*/
@@ -76,7 +79,8 @@ body {
 
 /* ---------- Contenuto principale ---------- */
 main {
-    margin: 2em 10%;
+    margin: 2em 1.5em;
+    flex: 1;/*il main occupa tutto lo spazio verticale libero disponibile*/
 }
 
 .prezzo {
@@ -115,7 +119,7 @@ main {
 #filtri input,
 #filtri select {
     border-radius: 1em;
-    color: var(--testo-contrasto);
+    color: var(--testo);
     border: 1px solid var(--bordo);
     padding: 0.4em;
     width: 100%;
@@ -213,11 +217,6 @@ td {
 
 
 /* ---------- Checkout ---------- */
-.colonna-centrata {
-    max-width: 40em;
-    margin: 2em auto;
-}
-
 #esito {
     font-weight: bold;
     color: var(--verde);

@@ -1,8 +1,7 @@
 CREATE DATABASE IF NOT EXISTS bitmarket;
-GRANT ALL PRIVILEGES ON bitmarket.* TO 'user1'@'localhost';
+GRANT ALL PRIVILEGES ON bitmarket.* TO 'admin'@'localhost';
 USE bitmarket;
 
--- Cancello le tabelle in ordine inverso rispetto alle chiavi esterne
 DROP TABLE IF EXISTS righe_ordine;
 DROP TABLE IF EXISTS ordini;
 DROP TABLE IF EXISTS prodotti;

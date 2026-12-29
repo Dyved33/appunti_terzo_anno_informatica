@@ -3,9 +3,10 @@ window.onload = async function () {
     const messaggio = document.getElementById("messaggio");
     const dettaglio = document.getElementById("dettaglio");
 
-    // DA FARE: leggere l'ID dall'URL (product.html?id=3).
-    // Nella proposta si usa URLSearchParams
-    const id = null;
+    //URLSearchParams è una classe nativa che scompone la stringa dell'url in coppie chiave = valore 
+    //window.location.search legge la query string dell'URL (dal ? in poi)
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");//estrae il valore corrispondente all'id o restituisce nulla se questo manca
 
     if (id === null) { //se manca l'ID si "aggiunge" la classe nascosto a dettaglio e mostra il messaggio
         dettaglio.classList.add("nascosto");

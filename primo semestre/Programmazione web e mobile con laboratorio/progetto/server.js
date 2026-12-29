@@ -4,7 +4,7 @@ const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
 
 const app = express();
-const PORT = 3000;
+const PORT = 8000;
 
 // Chiave simmetrica usata da jwt.sign (al login) e jwt.verify (nei middleware di controllo)
 const JWT_SECRET = "mia_chiave_super_segreta";
@@ -26,7 +26,7 @@ app.use(express.static(__dirname + "/public"));// non serve autenticazione
 
 const pool = mysql.createPool({
     host: "localhost",
-    user: "user1",
+    user: "admin",
     password: "pass1",
     database: "bitmarket",
     waitForConnections: true,// mette in coda le richieste 
@@ -34,7 +34,7 @@ const pool = mysql.createPool({
     queueLimit: 0// nessun limite alla lunghezza della coda
 });
 
-function authenticateToken(req, res, next) {
+function authenticateToken(req, res, next) {// protegge le pagine statiche in /private
     const token = req.cookies.token;
 
     if (!token) {
@@ -51,7 +51,7 @@ function authenticateToken(req, res, next) {
     }
 }
 
-function authenticateApi(req, res, next) {
+function authenticateApi(req, res, next) {// protegge gli endpoint API riservati
     const token = req.cookies.token;
 
     if (!token) {
@@ -82,9 +82,9 @@ app.use("/private", authenticateToken, express.static(__dirname + "/private"));
 app.get("/api/products", async (req, res) => {
 
     const { categoria, condizione, maxPrezzo } = req.query;//parametri nell'url dopo ?
-    
+
     let query = "SELECT id, titolo, categoria, condizione, prezzo, immagine, scorta FROM prodotti WHERE scorta > 0";// solo gli articoli con almeno 1 unità disponibile
-    
+
     const params = [];
 
     if (categoria !== undefined) {
@@ -129,7 +129,7 @@ app.get("/api/products/:id", async (req, res) => {
     const id = parseInt(req.params.id);
 
     // Rifiuta ID non numerici, zero o negativi prima di interrogare il DB
-    if (isNaN(id) || id <= 0) { 
+    if (isNaN(id) || id <= 0) {
         return res.status(400).json({
             success: false,
             message: "ID del prodotto non valido"
@@ -141,7 +141,7 @@ app.get("/api/products/:id", async (req, res) => {
     try {
         const [righe, colonne] = await pool.promise().execute(query, [id]);
 
-        if (righe.length == 0) { 
+        if (righe.length == 0) {
             return res.status(404).json({
                 success: false,
                 message: "Prodotto non trovato"
@@ -168,7 +168,7 @@ app.get("/api/products/:id", async (req, res) => {
 app.post("/api/register", async (req, res) => {
     const { nome_utente, email, password } = req.body;
 
-    if (!nome_utente || !email || !password) { // Bad Request
+    if (!nome_utente || !email || !password) {
         return res.status(400).json({
             success: false,
             message: "Nome utente, email e password sono obbligatori!"
@@ -182,7 +182,7 @@ app.post("/api/register", async (req, res) => {
 
         return res.json({
             success: true,
-            message: "Registrazione completata, ora puoi accedere."
+            message: "Registrazione completata, accesso consentito"
         });
     }
     catch (err) {
@@ -225,16 +225,15 @@ app.post("/api/login", async (req, res) => {
 
         const user = righe[0];
 
-        // Dati inclusi nel token (visibili decodificando il JWT, quindi niente password)
+        // Dati inclusi nel token (codificato ma non cifrato, quindi niente password)
         const payload = {
             userId: user.id,
             userName: user.nome_utente,
         };
 
-        // Firma con algoritmo HMAC-SHA256 e scadenza dopo 1 ora
         const token = jwt.sign(payload, JWT_SECRET, {
-            algorithm: "HS256",
-            expiresIn: "1h"
+            algorithm: "HS256",//algoritmo 
+            expiresIn: "1h"//scadenza
         });
 
         // Imposto il cookie nel browser:
@@ -274,7 +273,7 @@ app.post("/api/logout", authenticateApi, (req, res) => {
     });
 });
 
-// Non interroga il DB: restituisce direttamente userName già estratto e verificato da authenticateApi in req.user
+// Non interroga il DB, ma restituisce direttamente userName già estratto e verificato da authenticateApi 
 app.get("/api/userinfo", authenticateApi, (req, res) => {
     res.json({
         success: true,
@@ -285,7 +284,6 @@ app.get("/api/userinfo", authenticateApi, (req, res) => {
 
 // ==================== Ordini ====================
 
-// Usa req.user.userId (dal JWT) così ogni utente può leggere solo i propri ordini, dal più recente
 app.get("/api/orders", authenticateApi, async (req, res) => {
     const query = "SELECT id, data_ordine, totale FROM ordini WHERE utente_id = ? ORDER BY data_ordine DESC";
 
@@ -305,29 +303,20 @@ app.get("/api/orders", authenticateApi, async (req, res) => {
     }
 });
 
-// Checkout in una transazione.
-// Garantisce atomicità: o vanno a buon fine tutti i controlli, gli inserimenti e gli aggiornamenti di scorta,
-// oppure il rollback annulla tutto lasciando il DB coerente.
+// Checkout in un'unica transazione: o vanno a buon fine tutti i controlli, gli inserimenti e gli aggiornamenti di scorta, oppure il rollback annulla tutto lasciando il DB coerente
 app.post("/api/checkout", authenticateApi, async (req, res) => {
 
-    // il client manda solo [{ id, quantita }, ...]: prezzi e scorte si leggono dal database
-    // (mai fidarsi di prezzi o totali inviati dal browser, che potrebbero essere modificati)
-    const { articoli } = req.body;
+    // N.B. il client manda solo id e quantità così prezzi e scorte si leggono dal database
+    const articoli = req.body.articoli;
 
     if (!articoli || articoli.length == 0) { // Bad Request
         return res.status(400).json({ success: false, message: "Il carrello è vuoto" });
     }
 
-    // connection dichiarata fuori dal try, così se getConnection fallisce
-    // (es. MySQL spento) l'errore finisce nel catch invece di bloccare la richiesta
-    let connection;
-    // messaggio da mostrare all'utente se un articolo non è disponibile
-    // (viene sovrascritto prima di fare throw nei controlli applicativi)
-    let messaggioErrore = "Errore durante la conferma dell'ordine";
+    let connection;// se getConnection fallisce l'errore finisce nel catch invece di bloccare la richiesta
+    let messaggioErrore = "Errore durante la conferma dell'ordine";// articolo non disponibile
 
     try {
-        // Riserva una singola connessione dedicata dal pool: tutte le query della transazione
-        // devono passare sulla stessa connessione, non su connessioni diverse del pool
         connection = await pool.promise().getConnection();
         await connection.beginTransaction();
 
