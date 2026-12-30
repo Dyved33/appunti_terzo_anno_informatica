@@ -1,52 +1,5 @@
 # TODO BitMarket
 
-Ordine consigliato: dall'alto verso il basso. Ogni punto dipende da quelli sopra (es. il carrello serve prima del checkout, il ruolo admin serve prima dei grafici admin).
-
-Regola generale, la stessa usata finora:
-
-- solo ciò che è stato fatto a lezione: `window.onload`, `fetch` + `async/await`, `textContent`, `classList` con `nascosto`, `pool.promise().execute` con `?`, risposte `{ success, message }`;
-- niente librerie nuove: `crypto`, `--env-file` e `localStorage` sono già dentro Node e dentro il browser, Google Charts è della lezione 11;
-- commenti in italiano, con `[CORSO]` / `[MIO]` dove si riprende un esercizio;
-- quando un punto cambia una scelta della proposta, aggiorna anche `Proposta.md`.
-
-## Fatto
-
-- [x] Percorso del foglio di stile in `public/404.html` e `private/checkout.html`: ora è `/style/style.css`.
-  - Perché era sbagliato: `express.static` serve `public/` come radice, quindi l'URL `/public/style/style.css` non esiste. Con `../` il percorso si risolveva contro l'URL della pagina (`/private/...` o un URL inesistente qualsiasi per la 404), non contro la cartella sul disco.
-  - Stessa regola per tutto ciò che sta in `private/` o nella 404: risorse pubbliche con percorso assoluto (`/style/...`, `/script/...`, `/images/...`).
-
-## 1. Sicurezza
-
-Ora sono in chiaro: password degli utenti nel DB, password del DB e `JWT_SECRET` nel codice.
-
-### 1.1 Password con hash (`crypto.scrypt`, già nella proposta)
-
-- [ ] Rinomina la colonna `password` in `password_hash` (`VARCHAR(255)`), come scritto nella proposta.
-- [ ] Registrazione: genera un salt e salva `salt:hash`.
-- [ ] Login: `SELECT id, nome_utente, ruolo, password_hash FROM utenti WHERE email = ?`, poi ricalcola l'hash con il salt salvato e confronta. Non più `WHERE password = ?`.
-- [ ] Utenti demo nello script SQL: genera gli hash una volta da terminale e incollali nell'`INSERT`.
-
-Suggerimento:
-
-```js
-const crypto = require("crypto");// modulo nativo, nessuna installazione
-
-function creaHash(password) {
-    const salt = crypto.randomBytes(16).toString("hex");
-    const hash = crypto.scryptSync(password, salt, 64).toString("hex");
-    return salt + ":" + hash;
-}
-
-function verificaPassword(password, salvato) {
-    const [salt, hash] = salvato.split(":");
-    const calcolato = crypto.scryptSync(password, salt, 64);
-    // timingSafeEqual: il confronto dura sempre uguale, non rivela quanti caratteri coincidono
-    return crypto.timingSafeEqual(calcolato, Buffer.from(hash, "hex"));
-}
-```
-
-Per gli hash demo: `node -e 'const c=require("crypto");const s=c.randomBytes(16).toString("hex");console.log(s+":"+c.scryptSync("pass11",s,64).toString("hex"))'`.
-
 ### 1.2 Secret JWT casuale per ogni utente e credenziali del DB in `.env`
 
 Deciso: ogni utente ha il proprio secret casuale, salvato nel DB e cambiato a ogni login e logout.

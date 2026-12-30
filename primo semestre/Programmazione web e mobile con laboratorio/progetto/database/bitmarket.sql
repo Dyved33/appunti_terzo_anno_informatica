@@ -11,7 +11,7 @@ CREATE TABLE utenti (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome_utente VARCHAR(50) NOT NULL UNIQUE,
   email VARCHAR(255) NOT NULL UNIQUE,
-  password VARCHAR(255) NOT NULL,
+  password_hash_hash VARCHAR(255) NOT NULL,
   data_registrazione DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -44,11 +44,11 @@ CREATE TABLE righe_ordine (
   FOREIGN KEY (prodotto_id) REFERENCES prodotti(id)
 );
 
--- Utenti di prova
-INSERT INTO utenti (nome_utente, email, password) VALUES
-('mario', 'mario.rossi@example.com', 'pass11'),
-('luigi', 'luigi.bianchi@example.com', 'pass22'),
-('anna', 'anna.verdi@example.com', 'pass33');
+-- Utenti di prova: password in chiaro pass11, pass22, pass33, salvate come "salt:hash" (scrypt)
+INSERT INTO utenti (nome_utente, email, password_hash) VALUES
+('mario', 'mario.rossi@example.com', '095bedd196062cecd862312c509c7761:2057513d5ce6719eb8857e297bf8e8b542fa3467ece560833dc0d18783b3371cf1f0228e5741845f3286a24e308b352df0a83041e442c78269040f304f65a383'),
+('luigi', 'luigi.bianchi@example.com', '0b41e2c3d7abfd91fd387dd74b8e55ad:ce1e4e216c99c8f455469b4c7582a2cb4826439c79f2af412ae3c2cbdf1ff82f2ca7faf6281aa4504f4354932d9b4eb332643e05cf5ad5f2b528739113a6f427'),
+('anna', 'anna.verdi@example.com', '6c7d238db4bcd549ace99a558b9843a2:91eb840a34b20d9d9c8803ac9b40f8335e7af52781b1bdd116eede622a01c5c9851363f90d74de3a2f43da83f79ca2d17292bc90699c4e84a0d7725f10e851f8');
 
 -- Prodotti di prova (le immagini sono in public/images/)
 INSERT INTO prodotti (titolo, categoria, condizione, descrizione, prezzo, immagine, scorta) VALUES

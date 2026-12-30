@@ -244,8 +244,26 @@
               "icon": "lucide-file",
               "title": "Wireshark"
             }
+          },
+          {
+            "id": "5cb5246e5649ff27",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Programmazione web e mobile con laboratorio/progetto/todo.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "todo"
+            }
           }
-        ]
+        ],
+        "currentTab": 14
       }
     ],
     "direction": "vertical"
@@ -428,11 +446,13 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "7e628ba71c07f0ca",
+  "active": "5cb5246e5649ff27",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/progetto/init.md",
+    "Programmazione web e mobile con laboratorio/progetto/todo.md",
+    "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
     "Programmazione web e mobile con laboratorio/progetto/client/js",
     "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
-    "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
     "Sicurezza informatica/Laboratorio/Wireshark.md",
     "Sicurezza informatica/Laboratorio/SSH.md",
     "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
@@ -455,7 +475,6 @@
     "Architettura reti e internet/reti/Lezione 5-Serie di Fourier, filtri e modulazione.md",
     "Architettura reti e internet/reti/Lezione 4-Reti mesh, protocolli e segnali.md",
     "Architettura reti e internet/reti/Lezione 3-Tipi di connessione e topologie di rete.md",
-    "Architettura reti e internet/reti/Lezione 2-Codifica dei dati, flussi trasmissivi e valutazione delle prestazioni.md",
     "Architettura reti e internet/pull protocolli.pdf",
     "Architettura reti e internet/DomandeArcReti_conRisposte_byMadCoroPac.pdf",
     "Basi di dati e sistemi informativi con laboratorio/esonero 2/soluzioni_prof.pdf",
@@ -471,7 +490,6 @@
     "Programmazione web e mobile con laboratorio/progetto/server.js",
     "Programmazione web e mobile con laboratorio/progetto/public/style/style.css",
     "Programmazione web e mobile con laboratorio/progetto/public/style",
-    "Programmazione web e mobile con laboratorio/progetto/public/product.html",
     "Architettura reti e internet/protocolli/images/s_slide-21.png",
     "Architettura reti e internet/protocolli/images/s_slide-03.png",
     "Architettura reti e internet/protocolli/images/w_slide-76.png",

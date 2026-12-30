@@ -2,11 +2,29 @@ const express = require("express");
 const mysql = require("mysql2");
 const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 const app = express();
 const PORT = 8000;
 
-// Chiave simmetrica usata da jwt.sign (al login) e jwt.verify (nei middleware di controllo)
+// salva "salt:hash" con salt casuale così due password uguali daranno hash diversi
+function creaHash(password) {
+    const salt = crypto.randomBytes(16).toString("hex");//generazione del salt di 16 byte casuali scritti in esadecimale
+    const hash = crypto.scryptSync(password, salt, 64).toString("hex");//calcolo di un hash  di 64 byte composto da password + salt
+    return salt + ":" + hash;
+}
+
+// ricalcola l'hash con il salt salvato e lo confronta con quello nel DB
+function verificaPassword(password, salvato) {
+    const [salt, hash] = salvato.split(":");// divide la stringa del DB in salt e hash
+    const calcolato = crypto.scryptSync(password, salt, 64);// ricalcola l'hash con password e salt 
+    const atteso = Buffer.from(hash, "hex");// hash salvato viene convertito da esadecimale a byte 
+    if (calcolato.length !== atteso.length) {
+    }
+    return crypto.timingSafeEqual(calcolato, atteso);//confronto tra calcolato e atteso con tempo sempre uguale (=== si ferma al primo byte e un attaccante può capire cosa ha indovinato)
+}
+
+// Chiave simmetrica usata da jwt.sign (al login) e jwt.verify 
 const JWT_SECRET = "mia_chiave_super_segreta";
 
 // middleware che logga metodo, URL e durata della richiesta
@@ -175,10 +193,10 @@ app.post("/api/register", async (req, res) => {
         });
     }
 
-    const query = "INSERT INTO utenti (nome_utente, email, password) VALUES (?, ?, ?)";
+    const query = "INSERT INTO utenti (nome_utente, email, password_hash) VALUES (?, ?, ?)";
 
     try {
-        await pool.promise().execute(query, [nome_utente, email, password]);
+        await pool.promise().execute(query, [nome_utente, email, creaHash(password)]);
 
         return res.json({
             success: true,
@@ -211,12 +229,13 @@ app.post("/api/login", async (req, res) => {
         });
     }
 
-    const query = "SELECT id, nome_utente FROM utenti WHERE email = ? AND password = ?";
+    const query = "SELECT id, nome_utente, password_hash FROM utenti WHERE email = ?";
 
     try {
-        const [righe, colonne] = await pool.promise().execute(query, [email, password]);
+        const [righe, colonne] = await pool.promise().execute(query, [email]);// mysql2 si aspetta sempre una lista (anche con un solo elemento)
 
-        if (righe.length == 0) {
+        // stesso messaggio per email inesistente e password sbagliata 
+        if (righe.length == 0 || !verificaPassword(password, righe[0].password_hash)) {
             return res.status(401).json({ // Unauthorized
                 success: false,
                 message: "Credenziali non valide"
