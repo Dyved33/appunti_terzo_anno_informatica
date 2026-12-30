@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Area admin</title>
+    <!-- Risorse pubbliche con percorso assoluto: la pagina è servita da /admin/admin.html -->
+    <link rel="stylesheet" href="/style/style.css">
+    <!-- Google Charts (lezione 11): loader.js va caricato prima dello script di pagina -->
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <script src="script/admin.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="/index.html">BitMarket</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Area amministrazione</h1>
+        <p id="messaggio"></p>
+
+        <section class="riquadro">
+            <h2>Statistiche</h2>
+            <div class="grafici-griglia">
+                <div id="grafico-scorte" class="grafico"></div>
+                <div id="grafico-vendite" class="grafico"></div>
+                <div id="grafico-disponibilita" class="grafico"></div>
+            </div>
+        </section>
+
+        <section class="riquadro">
+            <h2>Aggiungi prodotto</h2>
+            <form id="form-prodotto" class="form-account">
+                <label for="prod-titolo">Titolo:</label>
+                <input type="text" id="prod-titolo" maxlength="150" required>
+
+                <label for="prod-categoria">Categoria:</label>
+                <select id="prod-categoria" required>
+                    <option value="PC Desktop">PC Desktop</option>
+                    <option value="Portatili">Portatili</option>
+                    <option value="Schede video">Schede video</option>
+                    <option value="Archiviazione">Archiviazione</option>
+                    <option value="Monitor">Monitor</option>
+                    <option value="Periferiche">Periferiche</option>
+                </select>
+
+                <label for="prod-condizione">Condizione:</label>
+                <select id="prod-condizione" required>
+                    <option value="Nuovo">Nuovo</option>
+                    <option value="Ricondizionato">Ricondizionato</option>
+                    <option value="Usato">Usato</option>
+                </select>
+
+                <label for="prod-descrizione">Descrizione:</label>
+                <textarea id="prod-descrizione" rows="3" required></textarea>
+
+                <label for="prod-prezzo">Prezzo (€):</label>
+                <input type="number" id="prod-prezzo" step="0.01" min="0" required>
+
+                <label for="prod-immagine">File immagine (già presente in public/images/):</label>
+                <input type="text" id="prod-immagine" placeholder="/images/pc-gaming.jpg" maxlength="255" required>
+
+                <label for="prod-scorta">Scorta:</label>
+                <input type="number" id="prod-scorta" min="0" required>
+
+                <button class="bottone" type="submit">Aggiungi prodotto</button>
+            </form>
+        </section>
+
+        <section class="riquadro">
+            <h2>Gestione prodotti</h2>
+            <table id="tab-prodotti">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Titolo</th>
+                        <th>Categoria</th>
+                        <th>Prezzo (€)</th>
+                        <th>Scorta</th>
+                        <th>Azione</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section class="riquadro">
+            <h2>Gestione ordini</h2>
+            <table id="tab-ordini">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Utente</th>
+                        <th>Data</th>
+                        <th>Totale</th>
+                        <th>Stato</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
+            </ul>
+        </nav>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
+</html>

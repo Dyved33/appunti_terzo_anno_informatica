@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BitMarket - Catalogo</title>
     <link rel="stylesheet" href="style/style.css">
-    <script src="script/catalogo.js"></script>
+    <script src="script/catalogue.js"></script>
 </head>
 <body>
 
@@ -16,7 +16,7 @@
             <label for="menu-toggle" class="menu-icon">&#9776;</label>
             <ul class="menu">
                 <li><a class="current" href="index.html">Catalogo</a></li>
-                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
@@ -30,7 +30,7 @@
         <form id="filtri">
             <p>
                 <label for="ricerca">Cerca:</label>
-                <!-- DA FARE: la ricerca testuale (nella proposta è fatta dal Web Worker, non presente negli esercizi) -->
+                <!-- filtraggio testuale in tempo reale affidato al Web Worker (script/worker.js) -->
                 <input type="text" id="ricerca" name="ricerca" placeholder="es. RTX 4070">
             </p>
             <p>
@@ -59,13 +59,19 @@
                 <input type="number" id="maxPrezzo" name="maxPrezzo" min="0">
             </p>
             <p>
-                <input class="bottone" type="submit" value="Filtra">
+                <label for="ordine">Ordina per:</label>
+                <select id="ordine" name="ordine">
+                    <option value="">Predefinito</option>
+                    <option value="prezzo-crescente">Prezzo: crescente</option>
+                    <option value="prezzo-decrescente">Prezzo: decrescente</option>
+                    <option value="titolo-az">Titolo: A-Z</option>
+                </select>
             </p>
         </form>
 
         <p id="messaggio"></p><!--per nessun prodotto trovato o errori di rete-->
 
-        <div id="catalogo" class="griglia"></div> <!-- Le schede dei prodotti vengono create da catalogo.js -->
+        <div id="catalogo" class="griglia"></div> <!-- Le schede dei prodotti vengono create da catalogue.js -->
 
     </main>
 
@@ -73,7 +79,7 @@
         <nav>
             <ul>
                 <li><a href="index.html">Catalogo</a></li>
-                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>

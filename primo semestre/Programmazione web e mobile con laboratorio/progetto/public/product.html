@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BitMarket - Prodotto</title>
     <link rel="stylesheet" href="style/style.css">
+    <!-- localStorage.js prima di product.js: definisce leggiCarrello e aggiungiAlCarrello -->
+    <script src="script/localStorage.js"></script>
     <script src="script/product.js"></script>
 </head>
 <body>
@@ -16,7 +18,7 @@
             <label for="menu-toggle" class="menu-icon">&#9776;</label>
             <ul class="menu">
                 <li><a href="index.html">Catalogo</a></li>
-                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
@@ -27,14 +29,18 @@
         <p id="messaggio"></p><!--usato per problemi legati all'ID oppure per prodotti inesistenti o aggiunti al carrello-->
 
         <article id="dettaglio" class="dettaglio"> <!--contenuto autonomo e indipendente-->
-            <img id="immagine" src="" alt="">
+            <img id="immagine" src="/images/placeholder.png" alt="">
             <div>
                 <h1 id="titolo"></h1>
                 <p><span id="categoria"></span> / <span id="condizione"></span></p>
                 <p id="descrizione"></p>
                 <p class="prezzo" id="prezzo"></p>
                 <p id="disponibilita"></p>
-                <button class="bottone" id="aggiungi">Aggiungi al carrello</button>
+                <div id="acquisto">
+                    <label for="quantita">Quantità:</label>
+                    <input type="number" id="quantita" min="1" value="1">
+                    <button class="bottone" id="aggiungi">Aggiungi al carrello</button>
+                </div>
             </div>
         </article>
 
@@ -44,7 +50,7 @@
         <nav>
             <ul>
                 <li><a href="index.html">Catalogo</a></li>
-                <li><a href="cart.html">Carrello</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>

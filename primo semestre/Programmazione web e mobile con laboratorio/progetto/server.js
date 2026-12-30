@@ -20,6 +20,7 @@ function verificaPassword(password, salvato) {
     const calcolato = crypto.scryptSync(password, salt, 64);// ricalcola l'hash con password e salt 
     const atteso = Buffer.from(hash, "hex");// hash salvato viene convertito da esadecimale a byte 
     if (calcolato.length !== atteso.length) {
+        return false;// timingSafeEqual lancia errore se le lunghezze sono diverse (es. hash malformato nel DB)
     }
     return crypto.timingSafeEqual(calcolato, atteso);//confronto tra calcolato e atteso con tempo sempre uguale (=== si ferma al primo byte e un attaccante può capire cosa ha indovinato)
 }
@@ -34,6 +35,17 @@ app.use((req, res, next) => {
         const duration = Date.now() - start;
         console.log(`${req.method} ${req.url} - ${duration}ms`);
     });
+    next();
+});
+
+// [MIO] Content-Security-Policy (citata nella lezione 16): limita da dove il browser può caricare risorse.
+// - script-src: solo dal nostro server e da gstatic (Google Charts); blocca <script> inline e domini esterni (protezione XSS)
+// - style-src: include 'unsafe-inline' solo perché Google Charts applica stili inline agli SVG e ai tooltip dei grafici
+app.use((req, res, next) => {
+    res.setHeader(
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com"
+    );
     next();
 });
 
@@ -91,12 +103,36 @@ function authenticateApi(req, res, next) {// protegge gli endpoint API riservati
     }
 }
 
+// [MIO] per le API /api/admin/... (va sempre dopo authenticateApi): risponde 403 se l'utente non è admin
+function richiediAdmin(req, res, next) {
+    if (!req.user || req.user.ruolo !== "admin") {
+        return res.status(403).json({ // Forbidden
+            success: false,
+            message: "Accesso riservato agli amministratori"
+        });
+    }
+    next();
+}
+
+// [MIO] per le pagine HTML in /admin (va sempre dopo authenticateToken): reindirizza al catalogo se non è admin
+function richiediAdminPagina(req, res, next) {
+    if (!req.user || req.user.ruolo !== "admin") {
+        return res.redirect(302, "/index.html");
+    }
+    next();
+}
+
 //se passa authenticateToken allora si può accedere al contenuto della cartella private
 app.use("/private", authenticateToken, express.static(__dirname + "/private"));
+
+// [MIO] area admin separata da private/: accessibile solo a utenti loggati e con ruolo admin
+app.use("/admin", authenticateToken, richiediAdminPagina, express.static(__dirname + "/admin"));
 
 
 // ==================== Prodotti ====================
 
+// I filtri lato server (categoria, condizione, maxPrezzo) restano come esempio di query parametrizzate con "?",
+// anche se catalogue.js carica una volta tutto il catalogo e fa filtraggio/ordinamento nel Web Worker (punto 4).
 app.get("/api/products", async (req, res) => {
 
     const { categoria, condizione, maxPrezzo } = req.query;//parametri nell'url dopo ?
@@ -193,6 +229,28 @@ app.post("/api/register", async (req, res) => {
         });
     }
 
+    if (typeof nome_utente !== "string" || typeof email !== "string" || typeof password !== "string") {
+        return res.status(400).json({
+            success: false,
+            message: "Dati non validi"
+        });
+    }
+
+    // lunghezze massime uguali a quelle delle colonne di utenti
+    if (nome_utente.length > 50 || email.length > 255) {
+        return res.status(400).json({
+            success: false,
+            message: "Nome utente al massimo 50 caratteri, email al massimo 255"
+        });
+    }
+
+    if (password.length < 8) {
+        return res.status(400).json({
+            success: false,
+            message: "La password deve avere almeno 8 caratteri"
+        });
+    }
+
     const query = "INSERT INTO utenti (nome_utente, email, password_hash) VALUES (?, ?, ?)";
 
     try {
@@ -229,7 +287,7 @@ app.post("/api/login", async (req, res) => {
         });
     }
 
-    const query = "SELECT id, nome_utente, password_hash FROM utenti WHERE email = ?";
+    const query = "SELECT id, nome_utente, ruolo, password_hash FROM utenti WHERE email = ?";
 
     try {
         const [righe, colonne] = await pool.promise().execute(query, [email]);// mysql2 si aspetta sempre una lista (anche con un solo elemento)
@@ -244,10 +302,12 @@ app.post("/api/login", async (req, res) => {
 
         const user = righe[0];
 
-        // Dati inclusi nel token (codificato ma non cifrato, quindi niente password)
+        // Dati inclusi nel token (codificato ma non cifrato, quindi niente password).
+        // Il ruolo è leggibile dal client ma firmato con JWT_SECRET: non si può falsificare senza invalidare la firma
         const payload = {
             userId: user.id,
             userName: user.nome_utente,
+            ruolo: user.ruolo
         };
 
         const token = jwt.sign(payload, JWT_SECRET, {
@@ -283,17 +343,8 @@ app.post("/api/login", async (req, res) => {
 
 });
 
-// Rimuove il cookie "token" dal browser terminando la sessione lato client.
-// Niente authenticateApi su questa rotta:
-// - con il middleware, un token scaduto (dopo 1 ora) o non valido faceva rispondere 401
-//   PRIMA di arrivare qui, quindi clearCookie non veniva mai chiamato: il cookie restava
-//   nel browser e il client (account.js) non tornava al catalogo, cioè il logout falliva;
-// - il logout non ha bisogno di sapere chi è l'utente: cancellare il proprio cookie
-//   è un'operazione innocua, che si può fare anche senza un token valido.
-// Il secret JWT è unico per tutto il server, quindi qui non c'è nulla da aggiornare nel DB.
+// N.B. Il secret JWT è unico per tutto il server, quindi qui non c'è nulla da aggiornare nel DB.
 app.post("/api/logout", (req, res) => {
-    // Il browser cancella un cookie solo se nome, path e dominio coincidono con quelli usati
-    // in res.cookie del login: passo le stesse opzioni (path di default "/" in entrambi)
     res.clearCookie("token", {
         httpOnly: true,
         secure: true,
@@ -305,25 +356,71 @@ app.post("/api/logout", (req, res) => {
     });
 });
 
-// Non interroga il DB, ma restituisce direttamente userName già estratto e verificato da authenticateApi 
+// Non interroga il DB, ma restituisce direttamente userName e ruolo già estratti e verificati da authenticateApi
 app.get("/api/userinfo", authenticateApi, (req, res) => {
     res.json({
         success: true,
-        nome: req.user.userName
+        nome: req.user.userName,
+        ruolo: req.user.ruolo
     });
+});
+
+// [MIO] dati del profilo dell'utente loggato (unica API che espone l'email, solo all'utente stesso).
+// LEFT JOIN + COALESCE: funziona anche se l'utente non ha ancora effettuato ordini (restituisce 0)
+app.get("/api/profilo", authenticateApi, async (req, res) => {
+    const query = `
+        SELECT u.nome_utente, u.email, u.data_registrazione,
+               COUNT(o.id) AS num_ordini,
+               COALESCE(SUM(o.totale), 0) AS totale_speso
+        FROM utenti u
+        LEFT JOIN ordini o ON o.utente_id = u.id
+        WHERE u.id = ?
+        GROUP BY u.id
+    `;
+
+    try {
+        const [righe] = await pool.promise().execute(query, [req.user.userId]);
+        if (righe.length == 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Utente non trovato"
+            });
+        }
+        return res.json({
+            success: true,
+            profilo: righe[0]
+        });
+    }
+    catch (err) {
+        console.error("Errore nella query profilo:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Errore nel recupero del profilo"
+        });
+    }
 });
 
 
 // ==================== Ordini ====================
 
+// [MIO] una sola query con JOIN restituisce ogni ordine insieme alle relative righe e al titolo del prodotto
 app.get("/api/orders", authenticateApi, async (req, res) => {
-    const query = "SELECT id, data_ordine, totale FROM ordini WHERE utente_id = ? ORDER BY data_ordine DESC";
+    const query = `
+        SELECT o.id AS ordine_id, o.data_ordine, o.totale, o.stato,
+               r.quantita, r.prezzo_unitario,
+               p.titolo
+        FROM ordini o
+        JOIN righe_ordine r ON r.ordine_id = o.id
+        JOIN prodotti p ON p.id = r.prodotto_id
+        WHERE o.utente_id = ?
+        ORDER BY o.data_ordine DESC, o.id DESC
+    `;
 
     try {
-        const [righe, colonne] = await pool.promise().execute(query, [req.user.userId]);
+        const [righe] = await pool.promise().execute(query, [req.user.userId]);
         res.json({
             success: true,
-            ordini: righe
+            righe: righe
         });
     }
     catch (err) {
@@ -341,12 +438,24 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
     // N.B. il client manda solo id e quantità così prezzi e scorte si leggono dal database
     const articoli = req.body.articoli;
 
-    if (!articoli || articoli.length == 0) { // Bad Request
+    // senza il controllo Array.isArray una stringa o un oggetto passerebbero il test sulla lunghezza
+    if (!Array.isArray(articoli) || articoli.length == 0) { // Bad Request
         return res.status(400).json({ success: false, message: "Il carrello è vuoto" });
     }
 
+    // id e quantità devono essere interi positivi: una quantità negativa (modificata in localStorage
+    // o mandata con curl) aumenterebbe la scorta e abbasserebbe il totale.
+    // Number.isInteger è false anche per stringhe, decimali e NaN
+    for (let i = 0; i < articoli.length; i++) {
+        if (!articoli[i] || !Number.isInteger(articoli[i].id) || articoli[i].id <= 0 ||
+            !Number.isInteger(articoli[i].quantita) || articoli[i].quantita < 1) {
+            return res.status(400).json({ success: false, message: "Articoli del carrello non validi" });
+        }
+    }
+
     let connection;// se getConnection fallisce l'errore finisce nel catch invece di bloccare la richiesta
-    let messaggioErrore = "Errore durante la conferma dell'ordine";// articolo non disponibile
+    let messaggioErrore = "Errore durante la conferma dell'ordine";
+    let statoErrore = 500;// diventa 409 se l'errore dipende dal carrello (articolo sparito o esaurito), non dal DB
 
     try {
         connection = await pool.promise().getConnection();
@@ -355,6 +464,7 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
         //  1. controllo ogni articolo e calcolo il totale con i prezzi del database
         let totale = 0;
         const prezzi = [];
+        const titoli = [];// servono per il messaggio se l'UPDATE della scorta fallisce
         for (let i = 0; i < articoli.length; i++) {
             const [righe, colonne] = await connection.execute(
                 "SELECT titolo, prezzo, scorta FROM prodotti WHERE id = ?",
@@ -362,12 +472,15 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
             );
             if (righe.length == 0) {
                 messaggioErrore = "Un articolo del carrello non esiste più";
+                statoErrore = 409;// Conflict: il carrello non è più coerente con il catalogo
                 throw new Error(messaggioErrore);
             }
             if (righe[0].scorta < articoli[i].quantita) {
                 messaggioErrore = "Disponibilità insufficiente per " + righe[0].titolo;
+                statoErrore = 409;
                 throw new Error(messaggioErrore);
             }
+            titoli.push(righe[0].titolo);
             // mysql2 restituisce i DECIMAL come stringhe: parseFloat come nella lezione 15
             prezzi.push(parseFloat(righe[0].prezzo));
             totale += prezzi[i] * articoli[i].quantita;
@@ -388,10 +501,18 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
                 "INSERT INTO righe_ordine (ordine_id, prodotto_id, quantita, prezzo_unitario) VALUES (?, ?, ?, ?)",
                 [ordineId, articoli[i].id, articoli[i].quantita, prezzi[i]]
             );
-            await connection.execute(
-                "UPDATE prodotti SET scorta = scorta - ? WHERE id = ?",
-                [articoli[i].quantita, articoli[i].id]
+            // "AND scorta >= ?": se un altro ordine contemporaneo ha già preso i pezzi dopo il SELECT del punto 1,
+            // l'UPDATE non trova la riga invece di portare la scorta sotto zero.
+            // affectedRows è il numero di righe modificate: 0 vuol dire scorta insufficiente, quindi rollback
+            const [aggiornamento] = await connection.execute(
+                "UPDATE prodotti SET scorta = scorta - ? WHERE id = ? AND scorta >= ?",
+                [articoli[i].quantita, articoli[i].id, articoli[i].quantita]
             );
+            if (aggiornamento.affectedRows == 0) {
+                messaggioErrore = "Disponibilità insufficiente per " + titoli[i];
+                statoErrore = 409;
+                throw new Error(messaggioErrore);
+            }
         }
 
         // Tutto riuscito: rende permanenti gli INSERT e gli UPDATE della transazione
@@ -409,7 +530,7 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
             await connection.rollback();
         }
         console.error("Errore nella transazione, rollback:", err);
-        return res.status(500).json({
+        return res.status(statoErrore).json({
             success: false,
             message: messaggioErrore
         });
@@ -422,6 +543,225 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
         }
     }
 });
+
+// ==================== Admin ====================
+
+// Elenco completo dei prodotti (include anche scorta = 0, che il catalogo pubblico nasconde)
+app.get("/api/admin/products", authenticateApi, richiediAdmin, async (req, res) => {
+    const query = "SELECT id, titolo, categoria, condizione, descrizione, prezzo, immagine, scorta FROM prodotti ORDER BY id ASC";
+
+    try {
+        const [righe] = await pool.promise().execute(query);
+        return res.json({
+            success: true,
+            prodotti: righe
+        });
+    }
+    catch (err) {
+        console.error("Errore query prodotti admin:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Errore nel recupero dei prodotti"
+        });
+    }
+});
+
+// Aggiorna prezzo e scorta di un prodotto esistente
+app.put("/api/admin/products/:id", authenticateApi, richiediAdmin, async (req, res) => {
+    const id = parseInt(req.params.id);
+    const prezzo = Number(req.body.prezzo);
+    const scorta = Number(req.body.scorta);
+
+    if (isNaN(id) || id <= 0) {
+        return res.status(400).json({ success: false, message: "ID prodotto non valido" });
+    }
+    if (isNaN(prezzo) || prezzo < 0 || !Number.isInteger(scorta) || scorta < 0) {
+        return res.status(400).json({ success: false, message: "Prezzo o scorta non validi" });
+    }
+
+    try {
+        const [risultato] = await pool.promise().execute(
+            "UPDATE prodotti SET prezzo = ?, scorta = ? WHERE id = ?",
+            [prezzo, scorta, id]
+        );
+        if (risultato.affectedRows == 0) {
+            return res.status(404).json({ success: false, message: "Prodotto non trovato" });
+        }
+        return res.json({ success: true, message: "Prodotto aggiornato" });
+    }
+    catch (err) {
+        console.error("Errore aggiornamento prodotto:", err);
+        return res.status(500).json({ success: false, message: "Errore nell'aggiornamento del prodotto" });
+    }
+});
+
+// Aggiunge un nuovo prodotto; niente upload (multer): l'immagine è il nome di un file già in public/images/
+app.post("/api/admin/products", authenticateApi, richiediAdmin, async (req, res) => {
+    const { titolo, categoria, condizione, descrizione, immagine } = req.body;
+    const prezzo = Number(req.body.prezzo);
+    const scorta = Number(req.body.scorta);
+    const condizioniAmmesse = ["Nuovo", "Ricondizionato", "Usato"];
+
+    if (typeof titolo !== "string" || titolo.trim().length < 1 || titolo.trim().length > 150) {
+        return res.status(400).json({ success: false, message: "Titolo non valido (max 150 caratteri)" });
+    }
+    if (typeof categoria !== "string" || categoria.trim().length < 1 || categoria.trim().length > 100) {
+        return res.status(400).json({ success: false, message: "Categoria non valida" });
+    }
+    if (!condizioniAmmesse.includes(condizione)) {
+        return res.status(400).json({ success: false, message: "Condizione non valida" });
+    }
+    if (typeof descrizione !== "string" || descrizione.trim().length < 1) {
+        return res.status(400).json({ success: false, message: "Descrizione obbligatoria" });
+    }
+    if (isNaN(prezzo) || prezzo < 0 || !Number.isInteger(scorta) || scorta < 0) {
+        return res.status(400).json({ success: false, message: "Prezzo o scorta non validi" });
+    }
+    if (typeof immagine !== "string" || immagine.trim().length < 1 || immagine.trim().length > 255 || immagine.includes("..")) {
+        return res.status(400).json({ success: false, message: "Percorso immagine non valido" });
+    }
+
+    const immaginePulita = immagine.trim();
+    const percorsoImmagine = immaginePulita.startsWith("/images/") ? immaginePulita : "/images/" + immaginePulita;
+
+    try {
+        const [risultato] = await pool.promise().execute(
+            "INSERT INTO prodotti (titolo, categoria, condizione, descrizione, prezzo, immagine, scorta) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [titolo.trim(), categoria.trim(), condizione, descrizione.trim(), prezzo, percorsoImmagine, scorta]
+        );
+        return res.status(201).json({
+            success: true,
+            message: "Prodotto aggiunto",
+            id: risultato.insertId
+        });
+    }
+    catch (err) {
+        console.error("Errore inserimento prodotto:", err);
+        return res.status(500).json({ success: false, message: "Errore nell'inserimento del prodotto" });
+    }
+});
+
+// Elenco di tutti gli ordini con il nome utente (JOIN con utenti)
+app.get("/api/admin/orders", authenticateApi, richiediAdmin, async (req, res) => {
+    const query = `
+        SELECT o.id, o.data_ordine, o.totale, o.stato, u.nome_utente
+        FROM ordini o
+        JOIN utenti u ON u.id = o.utente_id
+        ORDER BY o.data_ordine DESC, o.id DESC
+    `;
+
+    try {
+        const [righe] = await pool.promise().execute(query);
+        return res.json({
+            success: true,
+            ordini: righe
+        });
+    }
+    catch (err) {
+        console.error("Errore query ordini admin:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Errore nel recupero degli ordini"
+        });
+    }
+});
+
+// Cambia lo stato di un ordine controllando che il valore sia nella whitelist dell'ENUM
+app.put("/api/admin/orders/:id", authenticateApi, richiediAdmin, async (req, res) => {
+    const id = parseInt(req.params.id);
+    const stato = req.body.stato;
+    const statiAmmessi = ["In lavorazione", "Spedito", "Consegnato"];
+
+    if (isNaN(id) || id <= 0) {
+        return res.status(400).json({ success: false, message: "ID ordine non valido" });
+    }
+    if (!statiAmmessi.includes(stato)) {
+        return res.status(400).json({ success: false, message: "Stato non valido" });
+    }
+
+    try {
+        const [risultato] = await pool.promise().execute(
+            "UPDATE ordini SET stato = ? WHERE id = ?",
+            [stato, id]
+        );
+        if (risultato.affectedRows == 0) {
+            return res.status(404).json({ success: false, message: "Ordine non trovato" });
+        }
+        return res.json({ success: true, message: "Stato dell'ordine aggiornato" });
+    }
+    catch (err) {
+        console.error("Errore aggiornamento stato ordine:", err);
+        return res.status(500).json({ success: false, message: "Errore nell'aggiornamento dell'ordine" });
+    }
+});
+
+
+// ==================== Statistiche (Google Charts) ====================
+
+// Statistiche dell'utente loggato: spesa per categoria e per mese (una sola chiamata per profilo.js)
+app.get("/api/stats/utente", authenticateApi, async (req, res) => {
+    const queryCategoria = `
+        SELECT p.categoria, SUM(r.quantita * r.prezzo_unitario) AS totale
+        FROM ordini o
+        JOIN righe_ordine r ON r.ordine_id = o.id
+        JOIN prodotti p ON p.id = r.prodotto_id
+        WHERE o.utente_id = ?
+        GROUP BY p.categoria
+    `;
+    const queryMese = `
+        SELECT DATE_FORMAT(data_ordine, '%Y-%m') AS mese, SUM(totale) AS totale
+        FROM ordini
+        WHERE utente_id = ?
+        GROUP BY mese
+        ORDER BY mese ASC
+    `;
+
+    try {
+        const [perCategoria] = await pool.promise().execute(queryCategoria, [req.user.userId]);
+        const [perMese] = await pool.promise().execute(queryMese, [req.user.userId]);
+        return res.json({
+            success: true,
+            perCategoria: perCategoria,
+            perMese: perMese
+        });
+    }
+    catch (err) {
+        console.error("Errore statistiche utente:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Errore nel recupero delle statistiche"
+        });
+    }
+});
+
+// Statistiche globali per l'area admin: scorte di tutti i prodotti e vendite per categoria
+app.get("/api/stats/admin", authenticateApi, richiediAdmin, async (req, res) => {
+    const queryScorte = "SELECT titolo, scorta FROM prodotti ORDER BY scorta ASC, titolo ASC";
+    const queryVendite = `
+        SELECT p.categoria, SUM(r.quantita * r.prezzo_unitario) AS totale
+        FROM righe_ordine r
+        JOIN prodotti p ON p.id = r.prodotto_id
+        GROUP BY p.categoria
+    `;
+
+    try {
+        const [scorte] = await pool.promise().execute(queryScorte);
+        const [venditePerCategoria] = await pool.promise().execute(queryVendite);
+        return res.json({
+            success: true,
+            scorte: scorte,
+            venditePerCategoria: venditePerCategoria
+        });
+    }
+    catch (err) {
+        console.error("Errore statistiche admin:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Errore nel recupero delle statistiche"
+        });
+    }
+});
+
 
 // gestione di qualunque richiesta che non ha trovato corrispondenza nei file statici o nelle API sopra
 app.use((req, res) => {

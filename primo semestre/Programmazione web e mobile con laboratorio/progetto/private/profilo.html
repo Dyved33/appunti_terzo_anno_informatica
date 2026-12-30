@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitMarket - Il mio profilo</title>
+    <!-- Risorse pubbliche con percorso assoluto: la pagina è servita da /private/profilo.html -->
+    <link rel="stylesheet" href="/style/style.css">
+    <!-- Google Charts (lezione 11): loader.js va caricato prima dello script di pagina -->
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <script src="script/profilo.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="/index.html">BitMarket</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Il mio profilo</h1>
+        <p id="messaggio"></p>
+
+        <section class="riquadro">
+            <h2>I miei dati</h2>
+            <p><strong>Nome utente:</strong> <span id="nome-utente"></span></p>
+            <p><strong>Email:</strong> <span id="email-utente"></span></p>
+            <p><strong>Registrato dal:</strong> <span id="data-registrazione"></span></p>
+            <p><strong>Ordini effettuati:</strong> <span id="num-ordini"></span></p>
+            <p><strong>Totale speso:</strong> <span id="totale-speso"></span> €</p>
+        </section>
+
+        <section class="riquadro">
+            <h2>Le mie statistiche</h2>
+            <div class="grafici-griglia">
+                <div id="grafico-categorie" class="grafico"></div>
+                <div id="grafico-mesi" class="grafico"></div>
+            </div>
+        </section>
+
+        <section class="riquadro">
+            <h2>I miei ordini</h2>
+            <div id="lista-ordini"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
+            </ul>
+        </nav>
+        <p>BitMarket - progetto di Programmazione web e mobile</p>
+    </footer>
+
+</body>
+</html>

@@ -4,20 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BitMarket - Carrello</title>
-    <link rel="stylesheet" href="style/style.css">
+    <!-- N.B. la pagina è servita come /private/cart.html: le risorse pubbliche vanno con percorso assoluto,
+         altrimenti "style/style.css" diventerebbe /private/style/style.css, che non esiste -->
+    <link rel="stylesheet" href="/style/style.css">
+    <!-- localStorage.js prima di cart.js: definisce leggiCarrello, rimuoviDalCarrello, aggiornaQuantitaCarrello, ... -->
+    <script src="/script/localStorage.js"></script>
     <script src="script/cart.js"></script>
 </head>
 <body>
 
     <header>
         <nav class="navbar">
-            <a class="logo" href="index.html">BitMarket</a>
+            <a class="logo" href="/index.html">BitMarket</a>
             <input type="checkbox" id="menu-toggle">
             <label for="menu-toggle" class="menu-icon">&#9776;</label>
             <ul class="menu">
-                <li><a href="index.html">Catalogo</a></li>
-                <li><a class="current" href="cart.html">Carrello</a></li>
-                <li><a href="account.html">Account</a></li>
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a class="current" href="/private/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
             </ul>
         </nav>
     </header>
@@ -25,6 +29,8 @@
     <main>
 
         <h1>Carrello</h1>
+
+        <p id="messaggio"></p><!-- carrello vuoto, prodotti tolti o errori -->
 
         <table id="tab-carrello">
             <thead>
@@ -40,19 +46,19 @@
             <tbody></tbody>
         </table>
 
-        <p class="prezzo">Totale: <span id="totale">0.00</span> €</p>
+        <p class="prezzo" id="riga-totale">Totale: <span id="totale">0.00</span> €</p>
 
         <!--N.B. il checkout sta nella cartella protetta: senza login il server rimanda ad account.html -->
-        <a class="bottone" href="/private/checkout.html">Procedi al checkout</a>
+        <a class="bottone" id="vai-checkout" href="/private/checkout.html">Procedi al checkout</a>
 
     </main>
 
     <footer>
         <nav>
             <ul>
-                <li><a href="index.html">Catalogo</a></li>
-                <li><a href="cart.html">Carrello</a></li>
-                <li><a href="account.html">Account</a></li>
+                <li><a href="/index.html">Catalogo</a></li>
+                <li><a href="/private/cart.html">Carrello</a></li>
+                <li><a href="/account.html">Account</a></li>
             </ul>
         </nav>
         <p>BitMarket - progetto di Programmazione web e mobile</p>

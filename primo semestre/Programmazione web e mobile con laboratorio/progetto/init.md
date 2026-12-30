@@ -41,3 +41,10 @@ curl http://localhost:8000/api/products
 ```
 
 Per provare il login, usa l’utente demo `mario.rossi@example.com` con password `pass11`.
+
+
+## Immagini
+
+Le immagini dei prodotti sono in `public/images/` (7 foto prodotto in `.jpg` ottimizzate + `placeholder.png` di riserva).
+
+<!-- TODO: indicare qui la fonte/licenza delle immagini dei prodotti -->

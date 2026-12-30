@@ -17,11 +17,19 @@ window.onload = async function () {
         console.error("Errore nel recupero dell'utente:", err);
     }
 
-    // DA FARE: leggere il carrello salvato (localStorage nella proposta, non negli esercizi),
-    // riempire #riepilogo con un <li> per articolo e calcolare il totale come in cart.js.
-    const carrello = [];
+    // [MIO] carrello salvato in localStorage (leggiCarrello è in /script/localStorage.js).
+    // Al server mando solo { id, quantita }: prezzi e scorte li rilegge lui dal DB nella transazione
+    const carrello = leggiCarrello();
 
     const confermaBtn = document.getElementById("confermaBtn");
+
+    if (carrello.length == 0) {
+        esito.textContent = "Il carrello è vuoto.";
+        confermaBtn.classList.add("nascosto");
+        return;
+    }
+
+    await mostraRiepilogo(carrello);
 
     confermaBtn.addEventListener("click", async () => {
 
@@ -45,7 +53,8 @@ window.onload = async function () {
             if (data.success) {
                 // Nascondo il pulsante per non inviare lo stesso ordine due volte
                 confermaBtn.classList.add("nascosto");
-                // DA FARE: svuotare il carrello salvato
+                // l'ordine è salvato nel DB: il carrello nel browser non serve più
+                svuotaCarrello();
             }
         }
         catch (error) {
@@ -55,3 +64,36 @@ window.onload = async function () {
     });
 
 };
+
+// [MIO] un <li> per articolo con titolo, quantità e subtotale, poi il totale.
+// Il totale mostrato qui è solo indicativo: quello vero lo calcola il server con i prezzi del DB
+async function mostraRiepilogo(carrello) {
+    const riepilogo = document.getElementById("riepilogo");
+    let totale = 0;
+
+    for (let i = 0; i < carrello.length; i++) {
+        try {
+            const res = await fetch("/api/products/" + carrello[i].id);
+            const data = await res.json();
+
+            const li = document.createElement("li");
+
+            if (!res.ok) {// prodotto non più esistente: il server rifiuterà l'ordine con 409
+                li.textContent = "Prodotto non più disponibile (torna al carrello per toglierlo)";
+            }
+            else {
+                const prezzo = parseFloat(data.prodotto.prezzo);// DECIMAL arriva come stringa
+                const subtotale = prezzo * carrello[i].quantita;
+                totale += subtotale;
+                li.textContent = data.prodotto.titolo + " × " + carrello[i].quantita + " - " + subtotale.toFixed(2) + " €";
+            }
+
+            riepilogo.appendChild(li);
+        }
+        catch (err) {
+            console.error("Errore:", err);
+        }
+    }
+
+    document.getElementById("totale").textContent = totale.toFixed(2);
+}

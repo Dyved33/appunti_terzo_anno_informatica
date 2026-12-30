@@ -13,7 +13,7 @@ window.onload = async function () {
         const userData = await userRes.json();
 
         if (userData.success) {
-            mostraProfilo(userData.nome);
+            mostraProfilo(userData.nome, userData.ruolo);
         }
     }
     catch (err) {
@@ -98,6 +98,9 @@ window.onload = async function () {
             });
 
             if (res.ok) {
+                // il carrello sta nel browser, non nel DB: senza svuotarlo passerebbe
+                // all'utente successivo che accede dallo stesso browser
+                svuotaCarrello();
                 window.location.href = "/index.html";
             } else {
                 console.error("Errore nel logout");
@@ -109,43 +112,14 @@ window.onload = async function () {
 
 };
 
-// scambia la classe CSS "nascosto" tra le due sezioni della pagina
-function mostraProfilo(nome) {
+// scambia la classe CSS "nascosto" tra le due sezioni della pagina.
+// Nascondere il link admin qui è solo interfaccia: il controllo vero sta nei middleware del server
+function mostraProfilo(nome, ruolo) {
     document.getElementById("sezione-accesso").classList.add("nascosto");
     document.getElementById("sezione-profilo").classList.remove("nascosto");
     document.getElementById("userName").textContent = nome;
-    caricaOrdini();
-}
 
-async function caricaOrdini() {
-    const lista = document.getElementById("lista-ordini");
-
-    try {
-        const response = await fetch("/api/orders", {
-            credentials: "include"
-        });
-
-        if (!response.ok) {
-            throw new Error("Errore nel recupero degli ordini");
-        }
-
-        const data = await response.json();
-        
-        lista.textContent = "";
-
-        if (data.ordini.length == 0) {
-            lista.textContent = "Non hai ancora effettuato ordini.";
-            return;
-        }
-
-        data.ordini.forEach(ordine => {
-            const li = document.createElement("li");
-            li.textContent = "Ordine n. " + ordine.id + " del " + ordine.data_ordine + " - totale " + ordine.totale + " €";
-            // DA FARE: mostrare anche gli articoli di ogni ordine (tabella righe_ordine)
-            lista.appendChild(li);
-        });
-    }
-    catch (error) {
-        console.error("Errore:", error);
+    if (ruolo === "admin") {
+        document.getElementById("link-admin").classList.remove("nascosto");
     }
 }
