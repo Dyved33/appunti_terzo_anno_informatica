@@ -17,8 +17,6 @@ window.onload = async function () {
         console.error("Errore nel recupero dell'utente:", err);
     }
 
-    // [MIO] carrello salvato in localStorage (leggiCarrello è in /script/localStorage.js).
-    // Al server mando solo { id, quantita }: prezzi e scorte li rilegge lui dal DB nella transazione
     const carrello = leggiCarrello();
 
     const confermaBtn = document.getElementById("confermaBtn");
@@ -42,7 +40,7 @@ window.onload = async function () {
         try {
             const res = await fetch("/api/checkout", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },// Ricorda: specifica il formato dei dati inviati (json)
+                headers: { "Content-Type": "application/json" },
                 credentials: "include",
                 body: JSON.stringify({ articoli: carrello })
             });
@@ -65,8 +63,7 @@ window.onload = async function () {
 
 };
 
-// [MIO] un <li> per articolo con titolo, quantità e subtotale, poi il totale.
-// Il totale mostrato qui è solo indicativo: quello vero lo calcola il server con i prezzi del DB
+// Il totale mostrato qui è solo indicativo, quello reale lo calcola il server con i prezzi del DB
 async function mostraRiepilogo(carrello) {
     const riepilogo = document.getElementById("riepilogo");
     let totale = 0;

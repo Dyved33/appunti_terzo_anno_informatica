@@ -4,12 +4,13 @@
 
 function leggiCarrello() {
     const salvato = localStorage.getItem("carrello");// null se la chiave non esiste ancora
+    
     if (salvato === null) {
         return [];
     }
 
     try {
-        const carrello = JSON.parse(salvato);
+        const carrello = JSON.parse(salvato);// conversione ad array
         if (Array.isArray(carrello)) {
             return carrello;
         }
@@ -45,13 +46,13 @@ function aggiungiAlCarrello(id, quantita) {
     salvaCarrello(carrello);
 }
 
-// filter crea un nuovo array senza l'articolo con quell'id
+// filter crea un nuovo array  contenente solo gli elementi che rispettano la condizione
 function rimuoviDalCarrello(id) {
     const carrello = leggiCarrello().filter(articolo => articolo.id !== id);
     salvaCarrello(carrello);
 }
 
-// aggiorna la quantità di un articolo già presente nel carrello (usata in cart.js)
+// aggiorna la quantità di un articolo già presente nel carrello
 function aggiornaQuantitaCarrello(id, nuovaQuantita) {
     const carrello = leggiCarrello();
     const presente = carrello.find(articolo => articolo.id === id);

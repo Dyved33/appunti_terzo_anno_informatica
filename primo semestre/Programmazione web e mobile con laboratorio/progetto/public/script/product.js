@@ -28,7 +28,7 @@ window.onload = async function () {
         const prodotto = data.prodotto;
 
         const immagine = document.getElementById("immagine");
-        // [MIO] immagine di riserva se il file manca; azzera onerror per evitare cicli infiniti
+        // immagine di riserva se il file manca; azzera onerror per evitare cicli infiniti
         immagine.onerror = () => {
             immagine.onerror = null;
             immagine.src = "/images/placeholder.png";
@@ -55,11 +55,8 @@ window.onload = async function () {
             acquisto.classList.add("nascosto"); // nascondendo l'intero blocco label, input e pulsante gli articoli esauriti non si possono aggiungere
         }
 
-        // Listener sul pulsante di aggiunta al carrello
+        // listener sul pulsante di aggiunta al carrello
         bottone.addEventListener("click", async () => {
-
-            // [MIO] il carrello è riservato agli utenti loggati: chiedo al server se il cookie è valido.
-            // /api/userinfo passa da authenticateApi, che risponde 401 se il token manca o è scaduto
             try {
                 const userRes = await fetch("/api/userinfo", { credentials: "include" });
                 if (!userRes.ok) {
@@ -73,8 +70,7 @@ window.onload = async function () {
                 return;
             }
 
-            // [MIO] controllo lato client sulla quantità (quello definitivo resta sul server nella transazione di /api/checkout,
-            // perché l'attributo max e localStorage si aggirano facilmente)
+            // controllo lato client sulla quantità 
             const quantita = Number(inputQuantita.value);
             if (!Number.isInteger(quantita) || quantita < 1) {
                 messaggio.textContent = "Inserisci una quantità valida.";
@@ -95,9 +91,7 @@ window.onload = async function () {
                 }
                 return;
             }
-
-            // prodotto.id arriva dal server già come numero: il checkout accetta solo id interi
-            // (params.get("id") invece sarebbe una stringa)
+            
             aggiungiAlCarrello(prodotto.id, quantita);
             messaggio.textContent = "Aggiunto al carrello.";
         });
@@ -109,15 +103,12 @@ window.onload = async function () {
 
 };
 
-
-// [MIO] messaggio con link alla pagina di accesso, creato con createElement e textContent (niente innerHTML)
 function mostraInvitoAccesso(messaggio) {
     messaggio.textContent = "";// toglie un eventuale messaggio precedente
 
     const link = document.createElement("a");
     link.href = "account.html";
-    link.textContent = "Accedi";
+    link.textContent = "Accedi per aggiungere al carrello";
 
     messaggio.appendChild(link);
-    messaggio.appendChild(document.createTextNode(" per aggiungere al carrello."));// testo semplice dopo il link
 }

@@ -1,9 +1,3 @@
-# Riepilogo modifiche BitMarket
-
-Documento di riferimento per capire **dove** è stato modificato il progetto, **cosa** è stato aggiunto e **perché** (utile anche per il ripasso in vista dell'orale).
-
----
-
 ## 1. Sicurezza password (`server.js`)
 
 Corregge un potenziale crash durante la verifica delle password hashate nel database.
@@ -18,7 +12,7 @@ Corregge un potenziale crash durante la verifica delle password hashate nel data
 
 Fa sopravvivere il carrello passando da una pagina all'altra senza salvarlo sul server finché l'ordine non è confermato, riservando l'accesso agli utenti autenticati.
 
-- **Dove:** `public/script/localStorage.js` *(nuovo file condiviso)*
+- **Dove:** `public/script/localStorage.js` 
 - **Cosa:** definisce 5 funzioni usate da più pagine:
   - `leggiCarrello()`: legge la chiave `"carrello"` da `localStorage` e la riconverte in array con `JSON.parse`. È protetta da `try/catch` e controlla `Array.isArray`: se qualcuno ha scritto un valore non valido dalla console del browser, riparte da `[]` invece di bloccare la pagina.
   - `salvaCarrello(carrello)`: converte l'array in stringa con `JSON.stringify` (perché `localStorage` memorizza solo stringhe).
@@ -73,10 +67,6 @@ Permette all'utente di scegliere la quantità sulla pagina prodotto e modificarl
 - **Cosa:** al caricamento, se la scorta nel DB è scesa sotto la quantità salvata (ma è `> 0`), riduce automaticamente la quantità in `localStorage` e avvisa l'utente. Nella cella 3 crea `<input type="number" min="1" max="scorta">` con listener `change` che riporta eventuali valori fuori range tra `1` e `scorta`, aggiorna subtotale, totale e `localStorage`. Se `scorta <= 0` mostra `"Esaurito"`.
 - **Perché:** tiene il carrello sincronizzato con la disponibilità reale; evitare `<input min="1" max="0">` previene un elemento HTML non valido quando un prodotto si esaurisce dopo essere stato aggiunto.
 
-- **Dove:** `todo.md` → sezione 3
-- **Cosa:** spuntate tutte le voci completate.
-- **Perché:** tiene traccia dell'avanzamento del progetto.
-
 ---
 
 ## 4. Punto 4 — Web Worker
@@ -105,10 +95,6 @@ Sposta filtraggio/ordinamento del catalogo e calcolo del totale del carrello in 
 - **Cosa:** documenta che i filtri query lato server (`categoria`, `condizione`, `maxPrezzo`) restano nel codice anche se la home filtra nel Worker.
 - **Perché:** mostrano comunque l'uso corretto delle query SQL parametrizzate con `?` contro la SQL injection.
 
-- **Dove:** `todo.md` → sezione 4
-- **Cosa:** spuntati tutti i punti della sezione, compreso quello facoltativo sul totale del carrello nel Worker.
-- **Perché:** aggiorna lo stato di avanzamento.
-
 ---
 
 ## 5. Punto 5 — Immagini dei prodotti
@@ -126,14 +112,6 @@ Uniforma la resa grafica delle immagini nel catalogo e nella scheda prodotto, pr
 - **Dove:** `public/product.html` → `<img id="immagine">`
 - **Cosa:** `src` iniziale impostato a `/images/placeholder.png` invece di `""`.
 - **Perché:** un attributo `src=""` vuoto è segnalato come errore dal validatore W3C e può causare un flash di immagine rotta prima che risponda la `fetch` del prodotto.
-
-- **Dove:** `init.md` → `## Immagini`
-- **Cosa:** aggiunta sezione con segnaposto per annotare fonte/licenza delle foto.
-- **Perché:** tiene traccia della provenienza delle immagini per la consegna.
-
-- **Dove:** `todo.md` → sezione 5
-- **Cosa:** aggiornato lo stato e spuntati i primi 6 punti (rimane solo la nota relativa all'area admin).
-- **Perché:** aggiorna lo stato di avanzamento.
 
 ---
 
@@ -170,10 +148,10 @@ Introduce la distinzione tra utenti normali e amministratori verificata lato ser
 - **Perché:** i controlli HTML (`min`, `max`, `<select>`) si aggirano facilmente con `curl`, quindi validazione e whitelist vanno sempre fatte sul server. Per le immagini non si usa `multer` (non visto a lezione): basta indicare il file già presente in `public/images/`.
 
 - **Dove:** `public/account.html` e `public/script/account.js`
-- **Cosa:** in `#sezione-profilo` aggiunti i link "Il mio profilo" (`/private/profilo.html`) e `#link-admin` (`/admin/admin.html`, inizialmente nascosto); rimossa la sezione `#lista-ordini` e `caricaOrdini()`. In `mostraProfilo(nome, ruolo)` il link admin viene mostrato solo se `ruolo === "admin"`.
+- **Cosa:** in `#sezione-profilo` aggiunti i link "Il mio profilo" (`/private/profile.html`) e `#link-admin` (`/admin/admin.html`, inizialmente nascosto); rimossa la sezione `#lista-ordini` e `caricaOrdini()`. In `mostraProfilo(nome, ruolo)` il link admin viene mostrato solo se `ruolo === "admin"`.
 - **Perché:** evita di duplicare lo storico ordini in due pagine. Nascondere il link admin lato client è solo pulizia di interfaccia: la vera sicurezza la garantiscono i middleware del server.
 
-- **Dove:** `private/profilo.html` e `private/script/profilo.js` *(nuovi)*
+- **Dove:** `private/profile.html` e `private/script/profile.js` *(nuovi)*
 - **Cosa:** pagina protetta in `/private/` con risorse assolute, dati riepilogativi (`data_registrazione` formattata con `toLocaleDateString("it-IT")`), grafici e storico ordini con dettaglio articoli. In `caricaOrdini()` le righe piatte della `JOIN` vengono raggruppate per `ordine_id` usando sia un array `ordini[]` sia un oggetto mappa `perId{}`.
 - **Perché:** se si usasse solo un oggetto con chiavi numeriche e `Object.values()`, JavaScript riordinerebbe automaticamente gli ID in ordine crescente, perdendo il `DESC` restituito da MySQL (gli ordini più recenti finirebbero in fondo).
 
@@ -197,21 +175,17 @@ Visualizza statistiche utente e amministratore seguendo lo schema della lezione 
   - `GET /api/stats/admin` (`authenticateApi, richiediAdmin`): query per `scorte` (tutti i prodotti) e `venditePerCategoria` (tutti gli ordini, senza filtro utente).
 - **Perché:** restituire due dataset in una sola risposta API riduce le chiamate HTTP necessarie per caricare ciascuna pagina.
 
-- **Dove:** `private/profilo.html` e `admin/admin.html`
+- **Dove:** `private/profile.html` e `admin/admin.html`
 - **Cosa:** incluso `<script src="https://www.gstatic.com/charts/loader.js"></script>` prima degli script di pagina.
 - **Perché:** `google.charts` deve essere disponibile quando parte `window.onload` negli script della pagina.
 
-- **Dove:** `private/script/profilo.js` → `caricaStatistiche` / `ridisegnaGrafici`
+- **Dove:** `private/script/profile.js` → `caricaStatistiche` / `ridisegnaGrafici`
 - **Cosa:** `PieChart` ("Spesa per categoria") e `ColumnChart` ("Spesa per mese") con colori della palette BitMarket, conversione valori con `parseFloat`, messaggio `"Nessun ordine ancora presente."` se l'array è vuoto e ridisegno su `window.addEventListener("resize", ridisegnaGrafici)`.
 - **Perché:** `mysql2` restituisce `SUM` e `DECIMAL` come stringhe, mentre `DataTable.addColumn("number", ...)` richiede numeri veri. Salvare i dati in `statsSalvate` permette di ridimensionare i grafici al cambio finestra senza rifare la `fetch` al server.
 
 - **Dove:** `admin/script/admin.js` → `caricaStatisticheAdmin` / `ridisegnaGraficiAdmin`
 - **Cosa:** `ColumnChart` ("Scorte per prodotto") con colonna `{ type: "string", role: "style" }` che colora di ambra (`#D97706`) i prodotti con `scorta <= 2` e blu (`#1D4ED8`) gli altri; `PieChart` ("Vendite per categoria") con messaggio se vuoto; `Gauge` ("Disponibili %", percentuale di prodotti con `scorta > 0`). Ridisegnati su `resize` tramite `statsAdmin`.
 - **Perché:** segue gli esempi della lezione 11 (`role: "style"` e `Gauge`) rendendo subito evidenti le scorte critiche.
-
-- **Dove:** `todo.md` → sezioni 6 e 7
-- **Cosa:** spuntate tutte le checkbox completate (restano aperte solo le voci nelle "Possibile aggiunta").
-- **Perché:** aggiorna lo stato del progetto.
 
 ---
 
@@ -225,7 +199,3 @@ Aggiunge una barriera a livello di browser contro attacchi XSS (citata nella lez
   - `script-src 'self' https://www.gstatic.com`: consente JavaScript solo dal proprio server e da Google Charts; blocca `<script>` inline e domini esterni.
   - `style-src 'self' 'unsafe-inline' https://www.gstatic.com`: consente fogli di stile propri, di `gstatic` e stili inline.
 - **Perché:** va messo prima di `express.static` e delle route così viene applicato a tutte le risposte. `'unsafe-inline'` è ammesso **solo** su `style-src` (perché Google Charts genera stili inline negli SVG e nei tooltip), mentre su `script-src` resta vietato per bloccare l'esecuzione di codice JavaScript iniettato.
-
-- **Dove:** `todo.md` → sezione `Possibile aggiunta: header Content-Security-Policy`
-- **Cosa:** spuntata l'aggiunta del middleware; resta da spuntare la verifica visiva di ogni pagina e della console nel browser.
-- **Perché:** il middleware è stato scritto, ma va testato nel browser (soprattutto sulle pagine con Google Charts) per confermare che non ci siano risorse bloccate.

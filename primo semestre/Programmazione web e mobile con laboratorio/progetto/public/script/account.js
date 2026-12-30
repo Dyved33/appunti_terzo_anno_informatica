@@ -1,4 +1,3 @@
-
 // gestisce sia accesso sia il profilo (rimane nascosto finché la sessione non risulta valida)
 
 window.onload = async function () {
@@ -98,8 +97,7 @@ window.onload = async function () {
             });
 
             if (res.ok) {
-                // il carrello sta nel browser, non nel DB: senza svuotarlo passerebbe
-                // all'utente successivo che accede dallo stesso browser
+                // il carrello sta nel browser, quindi se non lo svuotassi passerebbe all'utente successivo che accede dallo stesso browser
                 svuotaCarrello();
                 window.location.href = "/index.html";
             } else {
@@ -112,8 +110,7 @@ window.onload = async function () {
 
 };
 
-// scambia la classe CSS "nascosto" tra le due sezioni della pagina.
-// Nascondere il link admin qui è solo interfaccia: il controllo vero sta nei middleware del server
+// scambia la classe CSS "nascosto" tra le due sezioni della pagina
 function mostraProfilo(nome, ruolo) {
     document.getElementById("sezione-accesso").classList.add("nascosto");
     document.getElementById("sezione-profilo").classList.remove("nascosto");

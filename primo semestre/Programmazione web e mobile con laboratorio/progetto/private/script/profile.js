@@ -1,7 +1,3 @@
-// [MIO] Pagina profilo utente protetta da authenticateToken:
-// carica i dati personali (GET /api/profilo), lo storico ordini con articoli (GET /api/orders)
-// e i due grafici Google Charts della lezione 11 (GET /api/stats/utente).
-
 const PALETTE = ["#1D4ED8", "#1E3A8A", "#D97706", "#15803D", "#475569"];
 let statsSalvate = null;// salvate per ridisegnare i grafici su resize senza rifare la fetch
 

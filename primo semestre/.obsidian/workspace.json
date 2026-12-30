@@ -4,283 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "2a10255ee4d3fff0",
+        "id": "ea92d1e41a9df8a5",
         "type": "tabs",
         "children": [
           {
-            "id": "7e628ba71c07f0ca",
+            "id": "d1f7d45a1a4dabb2",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi"
-            }
-          },
-          {
-            "id": "50c850533c8d7e5f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi"
-            }
-          },
-          {
-            "id": "94a59c0ac97ad62e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 3-Firewall.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 3-Firewall"
-            }
-          },
-          {
-            "id": "50650d0a714d7594",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS"
-            }
-          },
-          {
-            "id": "b1945907a896f13f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS"
-            }
-          },
-          {
-            "id": "cd2b9628647ac6ec",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 6-Posta elettronica.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 6-Posta elettronica"
-            }
-          },
-          {
-            "id": "e5e3d5bbf32f1e54",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 7-PGP, DNSSEC e autenticazione del dominio.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 7-PGP, DNSSEC e autenticazione del dominio"
-            }
-          },
-          {
-            "id": "a58576046f3954c8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 8-IP Security.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 8-IP Security"
-            }
-          },
-          {
-            "id": "48f8ef014aee7d2d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Lezione 9-Sicurezza di rete moderna"
-            }
-          },
-          {
-            "id": "6284dc8c8d09b497",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Approfondimento chiavi SSH private e pubbliche.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Approfondimento chiavi SSH private e pubbliche"
-            }
-          },
-          {
-            "id": "a9f9a0b4443bd573",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Aggiunte dal libro.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Aggiunte dal libro"
-            }
-          },
-          {
-            "id": "57bb10ed675eb1d9",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "IDS&IDPS"
-            }
-          },
-          {
-            "id": "fb5610fa1e2e6e5f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Laboratorio/SSH.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "SSH"
-            }
-          },
-          {
-            "id": "39ba000990d0ff3c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sicurezza informatica/Laboratorio/Wireshark.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Wireshark"
-            }
-          },
-          {
-            "id": "5cb5246e5649ff27",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Programmazione web e mobile con laboratorio/progetto/todo.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "todo"
-            }
-          },
-          {
-            "id": "702209c7f2eff97a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Programmazione web e mobile con laboratorio/progetto/modifiche.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "modifiche"
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 15
+        ]
       }
     ],
     "direction": "vertical"
@@ -463,10 +200,26 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "702209c7f2eff97a",
+  "active": "d1f7d45a1a4dabb2",
   "lastOpenFiles": [
-    "Programmazione web e mobile con laboratorio/progetto/todo.md",
     "Programmazione web e mobile con laboratorio/progetto/modifiche.md",
+    "Programmazione web e mobile con laboratorio/progetto/private/script/profile.js",
+    "Programmazione web e mobile con laboratorio/progetto/todo.md",
+    "Programmazione web e mobile con laboratorio/progetto/private/profile.html",
+    "Programmazione web e mobile con laboratorio/progetto/init.md",
+    "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
+    "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
+    "Sicurezza informatica/Lezione 3-Firewall.md",
+    "Sicurezza informatica/Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS.md",
+    "Sicurezza informatica/Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS.md",
+    "Sicurezza informatica/Lezione 6-Posta elettronica.md",
+    "Sicurezza informatica/Lezione 7-PGP, DNSSEC e autenticazione del dominio.md",
+    "Sicurezza informatica/Lezione 8-IP Security.md",
+    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
+    "Sicurezza informatica/Aggiunte dal libro.md",
+    "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
+    "Sicurezza informatica/Laboratorio/SSH.md",
+    "Sicurezza informatica/Laboratorio/Wireshark.md",
     "Programmazione web e mobile con laboratorio/progetto/admin/script/admin.js",
     "Programmazione web e mobile con laboratorio/progetto/admin/script",
     "Programmazione web e mobile con laboratorio/progetto/admin/admin.html",
@@ -474,10 +227,7 @@
     "Programmazione web e mobile con laboratorio/progetto/private/script/profilo.js",
     "Programmazione web e mobile con laboratorio/progetto/private/profilo.html",
     "Programmazione web e mobile con laboratorio/progetto/public/script/localStorage.js",
-    "Programmazione web e mobile con laboratorio/progetto/init.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/mysql2/promise.d.ts",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/mysql2/index.d.ts",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/mysql2/typings/mysql/lib/protocol/sequences/promise/QueryableBase.d.ts",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/mysql2/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/semver/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/iconv-lite/README.md",
@@ -487,19 +237,6 @@
     "Programmazione web e mobile con laboratorio/progetto/node_modules/aws-ssl-profiles/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/jsonwebtoken/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/body-parser/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/math-intrinsics/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/express/Readme.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/math-intrinsics/CHANGELOG.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/has-symbols/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/router/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/has-symbols/CHANGELOG.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/router/HISTORY.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/mime-db/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/negotiator/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/jws/readme.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/call-bind-apply-helpers/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/dunder-proto/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/es-errors/README.md",
     "Programmazione web e mobile con laboratorio/progetto/public/images/placeholder.png",
     "Programmazione web e mobile con laboratorio/progetto/public/images/tastiera.jpg",
     "Programmazione web e mobile con laboratorio/progetto/public/images/monitor27.jpg",

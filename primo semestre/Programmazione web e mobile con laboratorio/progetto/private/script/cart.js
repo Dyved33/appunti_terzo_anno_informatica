@@ -1,13 +1,8 @@
 // popola il <tbody> della tabella #tab-carrello, gestisce la rimozione delle singole righe e ricalcola il totale complessivo (#totale) senza ricaricare la pagina.
-// Sta in /private/: il server la serve solo dopo la verifica del cookie JWT (authenticateToken), altrimenti rimanda ad account.html.
-// leggiCarrello, rimuoviDalCarrello, aggiornaQuantitaCarrello e salvaCarrello sono in /script/localStorage.js, incluso prima di questo file.
-
-// [MIO] stesso Web Worker del catalogo, caricato con percorso assoluto perché la pagina è in /private/
 let worker;
 
 window.onload = async function () {
 
-    // [MIO] localStorage contiene solo { id, quantita }: titolo, prezzo e scorta li chiedo al server
     const carrello = leggiCarrello();
 
     if (carrello.length == 0) {
@@ -15,7 +10,6 @@ window.onload = async function () {
         return;
     }
 
-    // [MIO] percorso assoluto: la pagina è in /private/, quindi "script/worker.js" cercherebbe in /private/script/
     worker = new Worker("/script/worker.js");
     worker.onmessage = function (e) {
         document.getElementById("totale").textContent = e.data;
@@ -28,7 +22,7 @@ window.onload = async function () {
     let rimossi = false;// diventa true se un prodotto del carrello non esiste più nel DB
     let ridotti = false;// diventa true se la scorta è scesa sotto la quantità salvata nel carrello
 
-    // ciclo for con await (e non forEach) così le righe arrivano nello stesso ordine del carrello
+    // ciclo for con await così le righe arrivano nello stesso ordine del carrello
     for (let i = 0; i < carrello.length; i++) {
         try {
             const res = await fetch("/api/products/" + carrello[i].id);
@@ -80,8 +74,6 @@ window.onload = async function () {
     aggiornaTotale();
 };
 
-// [MIO] carrello vuoto: messaggio al posto di tabella, totale e pulsante del checkout
-// (la classe "nascosto" ha display: none in style.css)
 function mostraCarrelloVuoto() {
     document.getElementById("messaggio").textContent = "Il carrello è vuoto.";
     document.getElementById("tab-carrello").classList.add("nascosto");
@@ -89,8 +81,7 @@ function mostraCarrelloVuoto() {
     document.getElementById("vai-checkout").classList.add("nascosto");
 }
 
-// Costruisce una riga di 5 celle dentro #tab-carrello tbody e aggancia il pulsante di rimozione.
-// articolo = { id, titolo, prezzo, quantita, scorta }
+// Costruisce una riga di 5 celle dentro #tab-carrello tbody con pulsante di rimozione
 function aggiungiRiga(articolo) {
     const table = document.querySelector("#tab-carrello tbody");
     const newRow = document.createElement("tr");
@@ -108,8 +99,7 @@ function aggiungiRiga(articolo) {
     // Cella 3: input per cambiare la quantità (max = scorta), oppure "Esaurito" se la scorta è scesa a 0
     const cell3 = document.createElement("td");
 
-    // Cella 4: subtotale della riga; la classe "subtotale" permette a aggiornaTotale() di raccoglierlo
-    // (creata prima del listener change così può essere aggiornata al cambio di quantità)
+    // Cella 4: subtotale della riga
     const cell4 = document.createElement("td");
     cell4.classList.add("subtotale");
     cell4.textContent = (articolo.prezzo * articolo.quantita).toFixed(2);// per mantenere fisso il numero di cifre decimali
@@ -126,7 +116,7 @@ function aggiungiRiga(articolo) {
         inputQuantita.value = articolo.quantita;
         inputQuantita.setAttribute("aria-label", "Quantità per " + articolo.titolo);
 
-        // [MIO] al cambio aggiorna subtotale, totale complessivo e localStorage
+        // al cambio aggiorna subtotale, totale complessivo e localStorage
         inputQuantita.addEventListener("change", () => {
             let nuovaQuantita = Number(inputQuantita.value);
             const messaggio = document.getElementById("messaggio");
@@ -175,8 +165,6 @@ function aggiungiRiga(articolo) {
     table.appendChild(newRow);
 }
 
-// [MIO] legge dal DOM i valori delle celle .subtotale rimaste e invia l'array al Web Worker:
-// il worker non vede il DOM, quindi la somma viene fatta lì e poi scritta in #totale da worker.onmessage
 function aggiornaTotale() {
     const celle = document.querySelectorAll("#tab-carrello .subtotale");
     const subtotali = [];

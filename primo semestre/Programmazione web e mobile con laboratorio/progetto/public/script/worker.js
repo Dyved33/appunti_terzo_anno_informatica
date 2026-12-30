@@ -1,7 +1,7 @@
-// [MIO] Web Worker condiviso (lezione 17): gira in un thread separato e non vede il DOM.
-// Gestisce due azioni tramite il campo "azione":
-// - "calcolaTotale": somma i subtotali del carrello e restituisce il totale formattato (usato da cart.js)
-// - "filtraCatalogo" (predefinita): filtra e ordina il catalogo (usato da catalogue.js)
+// gira in un thread separato e non vede il DOM. Gestisce due azioni tramite il campo "azione":
+// - "calcolaTotale": somma i subtotali del carrello e restituisce il totale formattato 
+// - "filtraCatalogo": filtra e ordina il catalogo 
+
 onmessage = function (e) {
     if (e.data.azione === "calcolaTotale") {
         let totale = 0;

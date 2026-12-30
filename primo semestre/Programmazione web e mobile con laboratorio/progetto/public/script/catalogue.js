@@ -1,7 +1,4 @@
-// [MIO] Carica i prodotti una sola volta dal server e affida ricerca, filtri e ordinamento
-// al Web Worker (script/worker.js, lezione 17) così l'interfaccia resta fluida anche con un catalogo grande.
-// I filtri lato server in GET /api/products (categoria, condizione, maxPrezzo) restano comunque attivi
-// in server.js come esempio di query parametrizzate con "?".
+// Carica i prodotti una sola volta dal server e affida ricerca, filtri e ordinamento al Web Worker 
 
 window.onload = async function () {
 
@@ -96,7 +93,7 @@ function creaScheda(prodotto) {
     scheda.classList.add("scheda");
 
     const img = document.createElement("img");
-    // [MIO] immagine di riserva se il file manca; azzera onerror per evitare cicli infiniti
+    // immagine di riserva se il file manca (azzera onerror per evitare cicli infiniti)
     img.onerror = () => {
         img.onerror = null;
         img.src = "/images/placeholder.png";

@@ -1,5 +1,4 @@
-// [MIO] Area admin (protetta lato server da authenticateToken + richiediAdminPagina / richiediAdmin):
-// gestione prodotti (modifica prezzo/scorta, aggiunta prodotto), cambio stato ordini e grafici Google Charts.
+// area admin gestione prodotti (modifica prezzo/scorta, aggiunta prodotto), cambio stato ordini e grafici Google Charts.
 
 const PALETTE = ["#1D4ED8", "#1E3A8A", "#D97706", "#15803D", "#475569"];
 const STATI_ORDINE = ["In lavorazione", "Spedito", "Consegnato"];

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BitMarket - Account</title>
     <link rel="stylesheet" href="style/style.css">
-    <!-- localStorage.js prima di account.js: definisce svuotaCarrello, usata al logout -->
+    <!-- localStorage.js prima di account.js definisce svuotaCarrello, usata al logout -->
     <script src="script/localStorage.js"></script>
     <script src="script/account.js"></script>
 </head>
@@ -62,13 +62,13 @@
 
         </div>
 
-        <!-- Utente autenticato: collegamenti a profilo/admin e logout (nascosto finché account.js non verifica il login) -->
+        <!-- collegamenti a profilo/admin e logout nascosti finché account.js non verifica il login -->
         <div id="sezione-profilo" class="nascosto">
 
             <section>
                 <h2>Ciao <span id="userName"></span></h2>
                 <p class="azioni-account">
-                    <a class="bottone" href="/private/profilo.html">Il mio profilo</a>
+                    <a class="bottone" href="/private/profile.html">Il mio profilo</a>
                     <a class="bottone nascosto" id="link-admin" href="/admin/admin.html">Area admin</a>
                     <button class="bottone" id="logoutButton">Logout</button>
                 </p>

@@ -20,7 +20,7 @@ function verificaPassword(password, salvato) {
     const calcolato = crypto.scryptSync(password, salt, 64);// ricalcola l'hash con password e salt 
     const atteso = Buffer.from(hash, "hex");// hash salvato viene convertito da esadecimale a byte 
     if (calcolato.length !== atteso.length) {
-        return false;// timingSafeEqual lancia errore se le lunghezze sono diverse (es. hash malformato nel DB)
+        return false;// perché timingSafeEqual necessita di due stringhe della stessa lunghezza
     }
     return crypto.timingSafeEqual(calcolato, atteso);//confronto tra calcolato e atteso con tempo sempre uguale (=== si ferma al primo byte e un attaccante può capire cosa ha indovinato)
 }
@@ -38,7 +38,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// [MIO] Content-Security-Policy (citata nella lezione 16): limita da dove il browser può caricare risorse.
+// limita da dove il browser può caricare risorse.
 // - script-src: solo dal nostro server e da gstatic (Google Charts); blocca <script> inline e domini esterni (protezione XSS)
 // - style-src: include 'unsafe-inline' solo perché Google Charts applica stili inline agli SVG e ai tooltip dei grafici
 app.use((req, res, next) => {
@@ -103,7 +103,7 @@ function authenticateApi(req, res, next) {// protegge gli endpoint API riservati
     }
 }
 
-// [MIO] per le API /api/admin/... (va sempre dopo authenticateApi): risponde 403 se l'utente non è admin
+// risponde 403 se l'utente non è admin
 function richiediAdmin(req, res, next) {
     if (!req.user || req.user.ruolo !== "admin") {
         return res.status(403).json({ // Forbidden
@@ -114,7 +114,7 @@ function richiediAdmin(req, res, next) {
     next();
 }
 
-// [MIO] per le pagine HTML in /admin (va sempre dopo authenticateToken): reindirizza al catalogo se non è admin
+// reindirizza al catalogo se non è admin
 function richiediAdminPagina(req, res, next) {
     if (!req.user || req.user.ruolo !== "admin") {
         return res.redirect(302, "/index.html");
@@ -125,7 +125,6 @@ function richiediAdminPagina(req, res, next) {
 //se passa authenticateToken allora si può accedere al contenuto della cartella private
 app.use("/private", authenticateToken, express.static(__dirname + "/private"));
 
-// [MIO] area admin separata da private/: accessibile solo a utenti loggati e con ruolo admin
 app.use("/admin", authenticateToken, richiediAdminPagina, express.static(__dirname + "/admin"));
 
 
@@ -365,8 +364,7 @@ app.get("/api/userinfo", authenticateApi, (req, res) => {
     });
 });
 
-// [MIO] dati del profilo dell'utente loggato (unica API che espone l'email, solo all'utente stesso).
-// LEFT JOIN + COALESCE: funziona anche se l'utente non ha ancora effettuato ordini (restituisce 0)
+// dati del profilo dell'utente loggato 
 app.get("/api/profilo", authenticateApi, async (req, res) => {
     const query = `
         SELECT u.nome_utente, u.email, u.data_registrazione,
@@ -403,7 +401,7 @@ app.get("/api/profilo", authenticateApi, async (req, res) => {
 
 // ==================== Ordini ====================
 
-// [MIO] una sola query con JOIN restituisce ogni ordine insieme alle relative righe e al titolo del prodotto
+// una sola query con JOIN restituisce ogni ordine insieme alle relative righe e al titolo del prodotto
 app.get("/api/orders", authenticateApi, async (req, res) => {
     const query = `
         SELECT o.id AS ordine_id, o.data_ordine, o.totale, o.stato,
@@ -595,7 +593,8 @@ app.put("/api/admin/products/:id", authenticateApi, richiediAdmin, async (req, r
     }
 });
 
-// Aggiunge un nuovo prodotto; niente upload (multer): l'immagine è il nome di un file già in public/images/
+// Aggiunge un nuovo prodotto
+// N.B. l'immagine è il nome di un file già in public/images/
 app.post("/api/admin/products", authenticateApi, richiediAdmin, async (req, res) => {
     const { titolo, categoria, condizione, descrizione, immagine } = req.body;
     const prezzo = Number(req.body.prezzo);
@@ -698,7 +697,7 @@ app.put("/api/admin/orders/:id", authenticateApi, richiediAdmin, async (req, res
 
 // ==================== Statistiche (Google Charts) ====================
 
-// Statistiche dell'utente loggato: spesa per categoria e per mese (una sola chiamata per profilo.js)
+// Statistiche dell'utente loggato: spesa per categoria e per mese (una sola chiamata per profile.js)
 app.get("/api/stats/utente", authenticateApi, async (req, res) => {
     const queryCategoria = `
         SELECT p.categoria, SUM(r.quantita * r.prezzo_unitario) AS totale

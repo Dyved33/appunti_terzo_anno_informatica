@@ -46,5 +46,3 @@ Per provare il login, usa l’utente demo `mario.rossi@example.com` con password
 ## Immagini
 
 Le immagini dei prodotti sono in `public/images/` (7 foto prodotto in `.jpg` ottimizzate + `placeholder.png` di riserva).
-
-<!-- TODO: indicare qui la fonte/licenza delle immagini dei prodotti -->
