@@ -1,67 +1,13 @@
 # TODO BitMarket
 
-### 1.2 Secret JWT casuale per ogni utente e credenziali del DB in `.env`
+### 1.2 `JWT_SECRET` e credenziali del DB in `.env`
 
-Deciso: ogni utente ha il proprio secret casuale, salvato nel DB e cambiato a ogni login e logout.
+Oggi `JWT_SECRET` e la password del DB sono scritti in `server.js`. Il secret resta **uno solo per tutto il server** (come nella lezione 16); l'idea di un secret per ogni utente è in fondo al file, come possibile aggiunta.
 
-*Vantaggi:*
-
-- al logout il secret cambia, quindi un token rubato smette subito di valere: risolve il "token replay" della lezione 16 (lì si propone la blacklist, questo è un modo più semplice per arrivarci);
-- se un secret viene scoperto, vale solo per quell'utente e solo fino al login successivo.
-
-*Svantaggi* (da scrivere in un commento, all'orale possono chiederlo):
-
-- a ogni richiesta protetta il server legge il secret dal DB: si perde il vantaggio del JWT di non interrogare il server (lezione 16, "Sessioni vs JWT"). Nella pratica diventa simile a una sessione;
-- un nuovo login cambia il secret, quindi chiude le sessioni aperte su altri browser dello stesso utente. Per il progetto va bene: una sessione per utente.
-
-Passi:
-
-- [ ] `utenti`: aggiungi `jwt_secret VARCHAR(128) NULL`. Non va mai selezionata nelle query che rispondono al client.
-- [ ] Login: dopo aver verificato la password, genera il secret, salvalo, poi firma il token con quello:
-
-```js
-// [MIO] secret nuovo a ogni login: i token firmati prima non valgono più
-const secret = crypto.randomBytes(64).toString("hex");
-await pool.promise().execute("UPDATE utenti SET jwt_secret = ? WHERE id = ?", [secret, user.id]);
-
-const token = jwt.sign(payload, secret, { algorithm: "HS256", expiresIn: "1h" });
-```
-
-- [ ] Verifica in due passi, in una funzione sola usata sia da `authenticateToken` sia da `authenticateApi` (oggi il codice di verifica è ripetuto nei due middleware):
-  1. `jwt.decode(token)` legge `userId` **senza** controllare la firma: quel valore serve solo a sapere quale secret cercare, e non va usato per nient'altro;
-  2. legge `jwt_secret` di quell'utente dal DB e chiama `jwt.verify(token, secret, { algorithms: ["HS256"] })`. Solo ora il payload è affidabile e va in `req.user`.
-
-```js
-// [MIO] restituisce il payload se il token è valido, altrimenti null
-async function verificaToken(token) {
-    const decodificato = jwt.decode(token);// NON verificato: serve solo a sapere di chi è il token
-    if (!decodificato || !decodificato.userId) {
-        return null;
-    }
-
-    const [righe] = await pool.promise().execute(
-        "SELECT jwt_secret FROM utenti WHERE id = ?", [decodificato.userId]
-    );
-    if (righe.length == 0 || righe[0].jwt_secret === null) {
-        return null;// utente inesistente o già uscito
-    }
-
-    try {
-        return jwt.verify(token, righe[0].jwt_secret, { algorithms: ["HS256"] });
-    }
-    catch (err) {
-        return null;// firma sbagliata o token scaduto
-    }
-}
-```
-
-- [ ] I due middleware diventano `async` (Express 5 gestisce da solo gli errori dei middleware `async`): `const payload = await verificaToken(req.cookies.token);`, poi redirect o `401` se è `null`.
-- [ ] `algorithms: ["HS256"]` nel `verify`: impedisce a un token con `"alg": "none"` nell'header di essere accettato (la "manomissione token" della lezione 16).
-- [ ] Logout: `UPDATE utenti SET jwt_secret = NULL WHERE id = ?`, poi `clearCookie`. Così il token vecchio non vale più nemmeno se qualcuno l'ha copiato.
-
-Credenziali del DB, che restano comunque da togliere dal codice:
-
-- [ ] Crea `.env` con `DB_USER`, `DB_PASSWORD`, `DB_NAME`. `JWT_SECRET` non serve più.
+- [ ] Genera un secret lungo e casuale, una volta sola: `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"`.
+- [ ] `algorithms: ["HS256"]` in entrambi i `jwt.verify`: impedisce a un token con `"alg": "none"` nell'header di essere accettato (la "manomissione token" della lezione 16).
+- [ ] (opzionale) Il codice di verifica è ripetuto in `authenticateToken` e `authenticateApi`: si può spostare in una funzione sola.
+- [ ] Crea `.env` con `JWT_SECRET`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`. Nel codice: `process.env.JWT_SECRET`.
 - [ ] Leggilo senza `dotenv`: Node ≥ 20.6 lo fa da solo (qui c'è Node 25). In `package.json`: `"start": "node --env-file=.env server.js"`. Nel codice: `process.env.DB_PASSWORD`.
 - [ ] Aggiungi `.env` a `.gitignore` e crea `.env.example` con i nomi delle variabili e valori finti.
 - [ ] Nello ZIP per il professore il `.env` deve esserci (o va spiegato in `init.md` come crearlo), altrimenti il server non si collega al DB.
@@ -240,12 +186,12 @@ Attenzioni:
 
 ## 8. Rifiniture prima della consegna
 
-- [ ] `node_modules/` è nel repository: aggiungilo a `.gitignore` e non metterlo nello ZIP (si ricrea con `npm ci`).
+- [x] `node_modules/` aggiunto al `.gitignore` della radice del vault. Da fare a mano: `git rm -r --cached "primo semestre/Programmazione web e mobile con laboratorio/progetto/node_modules"` e commit, altrimenti i file già tracciati restano nel repository. Non metterlo nello ZIP (si ricrea con `npm ci`).
 - [ ] `init.md`: aggiorna con `.env`, utente admin demo, password demo e immagini.
 - [ ] `README` contiene le istruzioni del professore, non la documentazione del progetto: sostituiscilo con `init.md` o rinominalo.
 - [ ] `Proposta.md`: aggiorna le pagine (carrello protetto, `profilo.html`, area admin), le tabelle `utenti` (`ruolo`) e `ordini` (`stato`) e i grafici.
 - [ ] Controlla ogni pagina con il validatore W3C (lezione 5) e in modalità mobile.
-- [ ] `/api/logout` usa `authenticateApi`: con il token scaduto il logout risponde `401` e il cookie resta. Il middleware serve (per azzerare `jwt_secret` bisogna sapere chi è l'utente), ma in caso di `401` il client deve comunque tornare al catalogo; in alternativa il server fa `clearCookie` anche quando il token non è valido.
+- [x] `/api/logout` usava `authenticateApi`: con il token scaduto rispondeva `401` e il cookie restava. Tolto il middleware: il server fa sempre `clearCookie`, con le stesse opzioni del login (commento in `server.js`). Se aggiungi il secret per utente (in fondo), il middleware torna a servire.
 - [ ] Nome dello ZIP: `progweb_anno_nome_cognome.zip`, con proposta in PDF.
 
 ## Decisioni prese
@@ -254,4 +200,67 @@ Attenzioni:
 - Pagina profilo nuova, `private/profilo.html`.
 - Area admin con scorte e prezzi, nuovi prodotti, stato degli ordini.
 - Colonna `stato` in `ordini`.
-- Secret JWT casuale per utente, cambiato a ogni login e logout.
+- Un solo `JWT_SECRET` per il server, letto da `.env`.
+
+## Possibile aggiunta: secret JWT casuale per ogni utente
+
+Non deciso: da valutare se resta tempo.
+
+Idea: ogni utente ha il proprio secret casuale, salvato nel DB e cambiato a ogni login e logout.
+
+*Vantaggi:*
+
+- al logout il secret cambia, quindi un token rubato smette subito di valere: risolve il "token replay" della lezione 16 (lì si propone la blacklist, questo è un modo più semplice per arrivarci);
+- se un secret viene scoperto, vale solo per quell'utente e solo fino al login successivo.
+
+*Svantaggi* (da scrivere in un commento, all'orale possono chiederlo):
+
+- a ogni richiesta protetta il server legge il secret dal DB: si perde il vantaggio del JWT di non interrogare il server (lezione 16, "Sessioni vs JWT"). Nella pratica diventa simile a una sessione;
+- un nuovo login cambia il secret, quindi chiude le sessioni aperte su altri browser dello stesso utente. Per il progetto va bene: una sessione per utente.
+
+Passi:
+
+- [ ] `utenti`: aggiungi `jwt_secret VARCHAR(128) NULL`. Non va mai selezionata nelle query che rispondono al client.
+- [ ] Login: dopo aver verificato la password, genera il secret, salvalo, poi firma il token con quello:
+
+```js
+// [MIO] secret nuovo a ogni login: i token firmati prima non valgono più
+const secret = crypto.randomBytes(64).toString("hex");
+await pool.promise().execute("UPDATE utenti SET jwt_secret = ? WHERE id = ?", [secret, user.id]);
+
+const token = jwt.sign(payload, secret, { algorithm: "HS256", expiresIn: "1h" });
+```
+
+- [ ] Verifica in due passi, in una funzione sola usata sia da `authenticateToken` sia da `authenticateApi` (oggi il codice di verifica è ripetuto nei due middleware):
+  1. `jwt.decode(token)` legge `userId` **senza** controllare la firma: quel valore serve solo a sapere quale secret cercare, e non va usato per nient'altro;
+  2. legge `jwt_secret` di quell'utente dal DB e chiama `jwt.verify(token, secret, { algorithms: ["HS256"] })`. Solo ora il payload è affidabile e va in `req.user`.
+
+```js
+// [MIO] restituisce il payload se il token è valido, altrimenti null
+async function verificaToken(token) {
+    const decodificato = jwt.decode(token);// NON verificato: serve solo a sapere di chi è il token
+    if (!decodificato || !decodificato.userId) {
+        return null;
+    }
+
+    const [righe] = await pool.promise().execute(
+        "SELECT jwt_secret FROM utenti WHERE id = ?", [decodificato.userId]
+    );
+    if (righe.length == 0 || righe[0].jwt_secret === null) {
+        return null;// utente inesistente o già uscito
+    }
+
+    try {
+        return jwt.verify(token, righe[0].jwt_secret, { algorithms: ["HS256"] });
+    }
+    catch (err) {
+        return null;// firma sbagliata o token scaduto
+    }
+}
+```
+
+- [ ] I due middleware diventano `async` (Express 5 gestisce da solo gli errori dei middleware `async`): `const payload = await verificaToken(req.cookies.token);`, poi redirect o `401` se è `null`.
+- [ ] `algorithms: ["HS256"]` nel `verify`: impedisce a un token con `"alg": "none"` nell'header di essere accettato (la "manomissione token" della lezione 16).
+- [ ] Logout: `UPDATE utenti SET jwt_secret = NULL WHERE id = ?`, poi `clearCookie`. Così il token vecchio non vale più nemmeno se qualcuno l'ha copiato.
+- [ ] In questo caso `/api/logout` deve tornare a usare il middleware (per azzerare `jwt_secret` bisogna sapere chi è l'utente), ma con `401` il client deve comunque tornare al catalogo.
+- [ ] `JWT_SECRET` in `.env` non servirebbe più.

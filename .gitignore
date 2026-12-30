@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .obsidian/workspace.json
 primo semestre/.obsidian/workspace.json 
+
+# dipendenze npm del progetto: si ricreano con "npm ci" da package-lock.json
+node_modules/

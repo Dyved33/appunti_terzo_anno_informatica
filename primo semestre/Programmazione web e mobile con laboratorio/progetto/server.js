@@ -283,9 +283,22 @@ app.post("/api/login", async (req, res) => {
 
 });
 
-// Rimuove il cookie "token" dal browser terminando la sessione lato client
-app.post("/api/logout", authenticateApi, (req, res) => {
-    res.clearCookie("token");
+// Rimuove il cookie "token" dal browser terminando la sessione lato client.
+// Niente authenticateApi su questa rotta:
+// - con il middleware, un token scaduto (dopo 1 ora) o non valido faceva rispondere 401
+//   PRIMA di arrivare qui, quindi clearCookie non veniva mai chiamato: il cookie restava
+//   nel browser e il client (account.js) non tornava al catalogo, cioè il logout falliva;
+// - il logout non ha bisogno di sapere chi è l'utente: cancellare il proprio cookie
+//   è un'operazione innocua, che si può fare anche senza un token valido.
+// Il secret JWT è unico per tutto il server, quindi qui non c'è nulla da aggiornare nel DB.
+app.post("/api/logout", (req, res) => {
+    // Il browser cancella un cookie solo se nome, path e dominio coincidono con quelli usati
+    // in res.cookie del login: passo le stesse opzioni (path di default "/" in entrambi)
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: true,
+        sameSite: "Strict"
+    });
     res.json({
         success: true,
         message: "Logout effettuato"
