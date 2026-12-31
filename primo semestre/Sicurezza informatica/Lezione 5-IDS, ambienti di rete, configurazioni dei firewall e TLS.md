@@ -289,4 +289,3 @@ Il Capitolo 6 (*Transport-Level Security*) integra la lezione con gli attacchi a
    - `hostbased`: autentica l'host client tramite la sua chiave privata host, fidandosi che l'host abbia autenticato l'utente.
 3. **Connection Protocol:** eseguito sopra il tunnel autenticato, gestisce il multiplexing di più canali logici con controllo di flusso a finestra (`SSH_MSG_CHANNEL_OPEN`, `OPEN_CONFIRMATION`, `CHANNEL_DATA`, `CHANNEL_CLOSE`). Supporta quattro tipi di canale: `session` (shell/comandi/SFTP), `x11` (GUI remota), `direct-tcpip` (*local port forwarding*) e `forwarded-tcpip` (*remote port forwarding*). Il *port forwarding* (tunneling SSH) converte qualsiasi connessione TCP insicura in un flusso cifrato attraverso il tunnel SSH (cfr. esempi e comandi in [[Laboratorio/SSH#Port forwarding|Laboratorio SSH]]).
 
-

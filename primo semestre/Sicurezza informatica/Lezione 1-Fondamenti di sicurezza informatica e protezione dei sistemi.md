@@ -183,4 +183,3 @@ L'architettura X.800 definisce quattordici servizi di sicurezza in cinque catego
 
 Il libro elenca inoltre principi fondamentali di progettazione della sicurezza: economy of mechanism (il design deve essere il più semplice e piccolo possibile), fail-safe defaults (per default manca l'accesso, si specificano le condizioni in cui è permesso), complete mediation (ogni accesso deve essere verificato), open design, separation of privilege, least privilege, least common mechanism, psychological acceptability, isolation, encapsulation, modularity, layering e least astonishment.
 
-

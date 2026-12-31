@@ -8,4 +8,3 @@
 
 In SSH client-server, al primo contatto il server invia una sfida crittografica; il client la firma con la chiave privata e il server verifica con la chiave pubblica. Copiando solo la chiave pubblica sul server (es. con `ssh-copy-id`) si abilita l'accesso senza password, più sicuro perché evita gli attacchi brute-force.
 
-

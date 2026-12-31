@@ -634,4 +634,3 @@ L'unità massima di trasmissione (**MTU**) è la massima quantità di dati che u
 
 Stallings (*Network Security Essentials*, Cap. 1) applica i servizi e i meccanismi dell'architettura OSI X.800 ai diversi livelli della pila: **IPsec** fornisce riservatezza e integrità al livello di rete, **TLS** al livello di trasporto, **S/MIME** e **PGP** al livello applicativo (combinando *encipherment* e firme digitali a seconda dei servizi richiesti).
 
-

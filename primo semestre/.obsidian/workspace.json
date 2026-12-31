@@ -4,17 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "ea92d1e41a9df8a5",
+        "id": "60aba553e0c869f1",
         "type": "tabs",
         "children": [
           {
-            "id": "d1f7d45a1a4dabb2",
+            "id": "e2f520a301c5a97d",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Lezione 9-Sicurezza di rete moderna"
             }
           }
         ]
@@ -79,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 446.16015625,
-    "collapsed": true
+    "width": 446.16015625
   },
   "right": {
     "id": "046686d2950f5d8c",
@@ -200,23 +206,26 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "d1f7d45a1a4dabb2",
+  "active": "e2f520a301c5a97d",
   "lastOpenFiles": [
+    "Sicurezza informatica/Network_Security_UniPG_2026_150_slide_aggiuntive.pptx",
+    "Sicurezza informatica/Unconfirmed 116222.crdownload",
+    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
+    "Sicurezza informatica/Lezione 8-IP Security.md",
+    "Sicurezza informatica/Lezione 7-PGP, DNSSEC e autenticazione del dominio.md",
+    "Sicurezza informatica/Lezione 6-Posta elettronica.md",
+    "Sicurezza informatica/Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS.md",
+    "Sicurezza informatica/Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS.md",
+    "Sicurezza informatica/Lezione 3-Firewall.md",
+    "Sicurezza informatica/Aggiunte dal libro.md",
+    "Sicurezza informatica/Approfondimento chiavi SSH private e pubbliche.md",
+    "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
+    "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
     "Programmazione web e mobile con laboratorio/progetto/modifiche.md",
     "Programmazione web e mobile con laboratorio/progetto/private/script/profile.js",
     "Programmazione web e mobile con laboratorio/progetto/todo.md",
     "Programmazione web e mobile con laboratorio/progetto/private/profile.html",
     "Programmazione web e mobile con laboratorio/progetto/init.md",
-    "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
-    "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
-    "Sicurezza informatica/Lezione 3-Firewall.md",
-    "Sicurezza informatica/Lezione 4-Packet filter, proxy gateway, ambienti di rete e IDS.md",
-    "Sicurezza informatica/Lezione 5-IDS, ambienti di rete, configurazioni dei firewall e TLS.md",
-    "Sicurezza informatica/Lezione 6-Posta elettronica.md",
-    "Sicurezza informatica/Lezione 7-PGP, DNSSEC e autenticazione del dominio.md",
-    "Sicurezza informatica/Lezione 8-IP Security.md",
-    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
-    "Sicurezza informatica/Aggiunte dal libro.md",
     "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
     "Sicurezza informatica/Laboratorio/SSH.md",
     "Sicurezza informatica/Laboratorio/Wireshark.md",
@@ -227,7 +236,6 @@
     "Programmazione web e mobile con laboratorio/progetto/private/script/profilo.js",
     "Programmazione web e mobile con laboratorio/progetto/private/profilo.html",
     "Programmazione web e mobile con laboratorio/progetto/public/script/localStorage.js",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/mysql2/promise.d.ts",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/mysql2/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/semver/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/iconv-lite/README.md",
@@ -236,7 +244,6 @@
     "Programmazione web e mobile con laboratorio/progetto/node_modules/qs/CHANGELOG.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/aws-ssl-profiles/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/jsonwebtoken/README.md",
-    "Programmazione web e mobile con laboratorio/progetto/node_modules/body-parser/README.md",
     "Programmazione web e mobile con laboratorio/progetto/public/images/placeholder.png",
     "Programmazione web e mobile con laboratorio/progetto/public/images/tastiera.jpg",
     "Programmazione web e mobile con laboratorio/progetto/public/images/monitor27.jpg",
