@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BitMarket - Il mio profilo</title>
     <link rel="stylesheet" href="/style/style.css">
-    <!-- loader.js va caricato prima dello script di pagina -->
+    <!-- loader.js e localStorage.js vanno caricati prima dello script di pagina -->
     <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <script src="/script/localStorage.js"></script>
     <script src="script/profile.js"></script>
 </head>
 <body>
@@ -36,6 +37,10 @@
             <p><strong>Registrato dal:</strong> <span id="data-registrazione"></span></p>
             <p><strong>Ordini effettuati:</strong> <span id="num-ordini"></span></p>
             <p><strong>Totale speso:</strong> <span id="totale-speso"></span> €</p>
+            <div class="azioni-account">
+                <a id="link-admin" class="bottone nascosto" href="/admin/admin.html">Area admin</a>
+                <button id="logoutButton" class="bottone" type="button">Esci</button>
+            </div>
         </section>
 
         <section class="riquadro">

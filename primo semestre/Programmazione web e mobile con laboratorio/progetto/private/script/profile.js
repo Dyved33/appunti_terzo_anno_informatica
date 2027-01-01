@@ -10,6 +10,25 @@ window.onload = async function () {
     google.charts.setOnLoadCallback(caricaStatistiche);
 
     window.addEventListener("resize", ridisegnaGrafici);
+
+    const logoutButton = document.getElementById("logoutButton");
+    logoutButton.addEventListener("click", async () => {
+        try {
+            const res = await fetch("/api/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+
+            if (res.ok) {
+                svuotaCarrello();
+                window.location.href = "/index.html";
+            } else {
+                console.error("Errore nel logout");
+            }
+        } catch (err) {
+            console.error("Errore nella richiesta di logout:", err);
+        }
+    });
 };
 
 async function caricaProfilo() {
@@ -30,6 +49,10 @@ async function caricaProfilo() {
         document.getElementById("data-registrazione").textContent = new Date(p.data_registrazione).toLocaleDateString("it-IT");
         document.getElementById("num-ordini").textContent = p.num_ordini;
         document.getElementById("totale-speso").textContent = parseFloat(p.totale_speso).toFixed(2);
+
+        if (p.ruolo === "admin") {
+            document.getElementById("link-admin").classList.remove("nascosto");
+        }
     }
     catch (err) {
         console.error("Errore profilo:", err);

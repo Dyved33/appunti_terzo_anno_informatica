@@ -1,9 +1,9 @@
-// gestisce sia accesso sia il profilo (rimane nascosto finché la sessione non risulta valida)
+// gestisce login e registrazione; se la sessione è già valida reindirizza al profilo o all'area admin
 
 window.onload = async function () {
 
     const message = document.getElementById("message");
-    
+
     try {
         const userRes = await fetch("/api/userinfo", {
             credentials: "include"
@@ -12,7 +12,8 @@ window.onload = async function () {
         const userData = await userRes.json();
 
         if (userData.success) {
-            mostraProfilo(userData.nome, userData.ruolo);
+            window.location.href = userData.ruolo === "admin" ? "/admin/admin.html" : "/private/profile.html";
+            return;
         }
     }
     catch (err) {
@@ -41,8 +42,7 @@ window.onload = async function () {
 
             if (data.success) {
                 message.textContent = "Login effettuato con successo!";
-                // ricaricando account.html, il controllo /api/userinfo in onload passa e mostra il profilo
-                window.location.href = "/account.html";
+                window.location.href = data.ruolo === "admin" ? "/admin/admin.html" : "/private/profile.html";
             }
             else {
                 message.textContent = "Errore: " + data.message;
@@ -77,6 +77,7 @@ window.onload = async function () {
 
             if (data.success) {// svuota i campi solo se la registrazione è andata a buon fine
                 registerForm.reset();
+                window.location.href = "/private/profile.html";
             }
         }
         catch (error) {
@@ -85,38 +86,4 @@ window.onload = async function () {
         }
     });
 
-    // Chiama POST /api/logout inviando il cookie; il server lo cancella con clearCookie
-    // e il client torna alla pagina principale del catalogo.
-    const button = document.getElementById("logoutButton");
-
-    button.addEventListener("click", async function logout() {
-        try {
-            const res = await fetch("/api/logout", {
-                method: "POST",
-                credentials: "include"
-            });
-
-            if (res.ok) {
-                // il carrello sta nel browser, quindi se non lo svuotassi passerebbe all'utente successivo che accede dallo stesso browser
-                svuotaCarrello();
-                window.location.href = "/index.html";
-            } else {
-                console.error("Errore nel logout");
-            }
-        } catch (err) {
-            console.error("Errore nella richiesta di logout:", err);
-        }
-    });
-
 };
-
-// scambia la classe CSS "nascosto" tra le due sezioni della pagina
-function mostraProfilo(nome, ruolo) {
-    document.getElementById("sezione-accesso").classList.add("nascosto");
-    document.getElementById("sezione-profilo").classList.remove("nascosto");
-    document.getElementById("userName").textContent = nome;
-
-    if (ruolo === "admin") {
-        document.getElementById("link-admin").classList.remove("nascosto");
-    }
-}

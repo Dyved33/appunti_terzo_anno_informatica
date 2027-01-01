@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BitMarket - Area admin</title>
     <link rel="stylesheet" href="/style/style.css">
-    <!-- loader.js va caricato prima dello script di pagina -->
+    <!-- loader.js e localStorage.js vanno caricati prima dello script di pagina -->
     <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <script src="/script/localStorage.js"></script>
     <script src="script/admin.js"></script>
 </head>
 <body>
@@ -28,6 +29,11 @@
 
         <h1>Area amministrazione</h1>
         <p id="messaggio"></p>
+
+        <section class="riquadro azioni-account">
+            <a class="bottone" href="/private/profile.html">Il mio profilo</a>
+            <button id="logoutButton" class="bottone" type="button">Esci</button>
+        </section>
 
         <section class="riquadro">
             <h2>Statistiche</h2>
@@ -104,6 +110,23 @@
                         <th>Data</th>
                         <th>Totale</th>
                         <th>Stato</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section class="riquadro">
+            <h2>Gestione utenti</h2>
+            <table id="tab-utenti">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome utente</th>
+                        <th>Email</th>
+                        <th>Ruolo</th>
+                        <th>Registrato il</th>
+                        <th>Azione</th>
                     </tr>
                 </thead>
                 <tbody></tbody>

@@ -328,7 +328,8 @@ app.post("/api/login", async (req, res) => {
 
         return res.json({
             success: true,
-            message: "Login riuscito"
+            message: "Login riuscito",
+            ruolo: user.ruolo
         });
 
     }
@@ -367,7 +368,7 @@ app.get("/api/userinfo", authenticateApi, (req, res) => {
 // dati del profilo dell'utente loggato 
 app.get("/api/profilo", authenticateApi, async (req, res) => {
     const query = `
-        SELECT u.nome_utente, u.email, u.data_registrazione,
+        SELECT u.nome_utente, u.email, u.ruolo, u.data_registrazione,
                COUNT(o.id) AS num_ordini,
                COALESCE(SUM(o.totale), 0) AS totale_speso
         FROM utenti u
@@ -691,6 +692,57 @@ app.put("/api/admin/orders/:id", authenticateApi, richiediAdmin, async (req, res
     catch (err) {
         console.error("Errore aggiornamento stato ordine:", err);
         return res.status(500).json({ success: false, message: "Errore nell'aggiornamento dell'ordine" });
+    }
+});
+
+// Elenco di tutti gli utenti registrati (senza password_hash)
+app.get("/api/admin/users", authenticateApi, richiediAdmin, async (req, res) => {
+    const query = "SELECT id, nome_utente, email, ruolo, data_registrazione FROM utenti ORDER BY id ASC";
+
+    try {
+        const [righe] = await pool.promise().execute(query);
+        return res.json({
+            success: true,
+            utenti: righe
+        });
+    }
+    catch (err) {
+        console.error("Errore query utenti admin:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Errore nel recupero degli utenti"
+        });
+    }
+});
+
+// Elimina un utente (impedisce l'auto-eliminazione e blocca se ha ordini associati)
+app.delete("/api/admin/users/:id", authenticateApi, richiediAdmin, async (req, res) => {
+    const id = parseInt(req.params.id);
+
+    if (isNaN(id) || id <= 0) {
+        return res.status(400).json({ success: false, message: "ID utente non valido" });
+    }
+    if (id === req.user.userId) {
+        return res.status(400).json({ success: false, message: "Non puoi eliminare il tuo stesso account" });
+    }
+
+    try {
+        const [risultato] = await pool.promise().execute("DELETE FROM utenti WHERE id = ?", [id]);
+        if (risultato.affectedRows == 0) {
+            return res.status(404).json({ success: false, message: "Utente non trovato" });
+        }
+        return res.json({ success: true, message: "Utente eliminato" });
+    }
+    catch (err) {
+        // ordini.utente_id ha una FOREIGN KEY su utenti(id) senza ON DELETE CASCADE
+        if (err.code === "ER_ROW_IS_REFERENCED_2") {
+            return res.status(409).json({
+                success: false,
+                message: "Impossibile eliminare: l'utente ha ordini associati"
+            });
+        }
+        console.error("Errore eliminazione utente:", err);
+        return res.status(500).json({ success: false, message: "Errore nell'eliminazione dell'utente" });
     }
 });
 

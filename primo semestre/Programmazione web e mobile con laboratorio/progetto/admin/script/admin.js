@@ -10,12 +10,32 @@ window.onload = async function () {
 
     await caricaProdottiAdmin();
     await caricaOrdiniAdmin();
+    await caricaUtentiAdmin();
 
     // carica Google Charts dopo il DOM (corechart per barre/torta, gauge per l'indicatore di disponibilità)
     google.charts.load("current", { packages: ["corechart", "gauge"] });
     google.charts.setOnLoadCallback(caricaStatisticheAdmin);
 
     window.addEventListener("resize", ridisegnaGraficiAdmin);
+
+    const logoutButton = document.getElementById("logoutButton");
+    logoutButton.addEventListener("click", async () => {
+        try {
+            const res = await fetch("/api/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+
+            if (res.ok) {
+                svuotaCarrello();
+                window.location.href = "/index.html";
+            } else {
+                console.error("Errore nel logout");
+            }
+        } catch (err) {
+            console.error("Errore nella richiesta di logout:", err);
+        }
+    });
 
     formProdotto.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -224,6 +244,96 @@ async function caricaOrdiniAdmin() {
     catch (err) {
         console.error("Errore ordini admin:", err);
         messaggio.textContent = "Errore nel recupero degli ordini.";
+    }
+}
+
+async function caricaUtentiAdmin() {
+    const tbody = document.querySelector("#tab-utenti tbody");
+    const messaggio = document.getElementById("messaggio");
+
+    try {
+        const res = await fetch("/api/admin/users", { credentials: "include" });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+            messaggio.textContent = data.message || "Errore nel recupero degli utenti.";
+            return;
+        }
+
+        tbody.textContent = "";
+
+        if (data.utenti.length == 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 6;
+            td.textContent = "Nessun utente registrato.";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+        }
+
+        data.utenti.forEach(u => {
+            const tr = document.createElement("tr");
+
+            const tdId = document.createElement("td");
+            tdId.textContent = u.id;
+            tr.appendChild(tdId);
+
+            const tdNome = document.createElement("td");
+            tdNome.textContent = u.nome_utente;
+            tr.appendChild(tdNome);
+
+            const tdEmail = document.createElement("td");
+            tdEmail.textContent = u.email;
+            tr.appendChild(tdEmail);
+
+            const tdRuolo = document.createElement("td");
+            tdRuolo.textContent = u.ruolo;
+            tr.appendChild(tdRuolo);
+
+            const tdData = document.createElement("td");
+            tdData.textContent = new Date(u.data_registrazione).toLocaleDateString("it-IT");
+            tr.appendChild(tdData);
+
+            const tdAzione = document.createElement("td");
+            if (u.ruolo === "admin") {
+                tdAzione.textContent = "—";
+            }
+            else {
+                const elimina = document.createElement("button");
+                elimina.classList.add("bottone");
+                elimina.textContent = "Elimina";
+                elimina.addEventListener("click", async () => {
+                    if (!confirm("Eliminare l'utente " + u.nome_utente + "?")) {
+                        return;
+                    }
+                    try {
+                        const delRes = await fetch("/api/admin/users/" + u.id, {
+                            method: "DELETE",
+                            credentials: "include"
+                        });
+                        const delData = await delRes.json();
+                        messaggio.textContent = delData.message;
+
+                        if (delRes.ok && delData.success) {
+                            await caricaUtentiAdmin();
+                        }
+                    }
+                    catch (err) {
+                        console.error("Errore eliminazione utente:", err);
+                        messaggio.textContent = "Errore nella comunicazione con il server.";
+                    }
+                });
+                tdAzione.appendChild(elimina);
+            }
+            tr.appendChild(tdAzione);
+
+            tbody.appendChild(tr);
+        });
+    }
+    catch (err) {
+        console.error("Errore utenti admin:", err);
+        messaggio.textContent = "Errore nel recupero degli utenti.";
     }
 }
 
