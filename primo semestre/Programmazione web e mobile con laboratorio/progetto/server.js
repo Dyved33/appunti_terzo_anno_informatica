@@ -727,6 +727,34 @@ app.post("/api/admin/products", authenticateApi, richiediAdmin, async (req, res)
     }
 });
 
+// Elimina un prodotto (blocca se è presente in almeno un ordine)
+app.delete("/api/admin/products/:id", authenticateApi, richiediAdmin, async (req, res) => {
+    const id = parseInt(req.params.id);
+
+    if (isNaN(id) || id <= 0) {
+        return res.status(400).json({ success: false, message: "ID prodotto non valido" });
+    }
+
+    try {
+        const [risultato] = await pool.promise().execute("DELETE FROM prodotti WHERE id = ?", [id]);
+        if (risultato.affectedRows == 0) {
+            return res.status(404).json({ success: false, message: "Prodotto non trovato" });
+        }
+        return res.json({ success: true, message: "Prodotto eliminato" });
+    }
+    catch (err) {
+        // righe_ordine.prodotto_id ha una FOREIGN KEY su prodotti(id) senza ON DELETE CASCADE
+        if (err.code === "ER_ROW_IS_REFERENCED_2") {
+            return res.status(409).json({
+                success: false,
+                message: "Impossibile eliminare: il prodotto è presente in uno o più ordini"
+            });
+        }
+        console.error("Errore eliminazione prodotto:", err);
+        return res.status(500).json({ success: false, message: "Errore nell'eliminazione del prodotto" });
+    }
+});
+
 // Elenco di tutti gli ordini con il nome utente (JOIN con utenti)
 app.get("/api/admin/orders", authenticateApi, richiediAdmin, async (req, res) => {
     const query = `

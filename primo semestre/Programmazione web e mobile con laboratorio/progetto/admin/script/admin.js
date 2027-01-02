@@ -1,4 +1,4 @@
-// area admin gestione prodotti (modifica prezzo/scorta, aggiunta prodotto), cambio stato ordini e grafici Google Charts.
+// area admin gestione prodotti (modifica prezzo/scorta, aggiunta ed eliminazione prodotto), cambio stato ordini e grafici Google Charts.
 
 const PALETTE = ["#1D4ED8", "#1E3A8A", "#D97706", "#15803D", "#475569"];
 const STATI_ORDINE = ["In lavorazione", "Spedito", "Consegnato"];
@@ -97,6 +97,16 @@ async function caricaProdottiAdmin() {
 
         tbody.textContent = "";
 
+        if (data.prodotti.length == 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 7;
+            td.textContent = "Nessun prodotto presente.";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+        }
+
         data.prodotti.forEach(p => {
             const tr = document.createElement("tr");
 
@@ -142,7 +152,11 @@ async function caricaProdottiAdmin() {
             tr.appendChild(tdLink);
 
             const tdAzione = document.createElement("td");
+            const azioniDiv = document.createElement("div");
+            azioniDiv.classList.add("azioni-tabella");
+
             const salva = document.createElement("button");
+            salva.type = "button";
             salva.classList.add("bottone");
             salva.textContent = "Salva";
             salva.addEventListener("click", async () => {
@@ -172,7 +186,40 @@ async function caricaProdottiAdmin() {
                     mostraMessaggio(msgProdotti, "Errore nella comunicazione con il server.", "errore");
                 }
             });
-            tdAzione.appendChild(salva);
+            azioniDiv.appendChild(salva);
+
+            const elimina = document.createElement("button");
+            elimina.type = "button";
+            elimina.classList.add("bottone");
+            elimina.textContent = "Elimina";
+            elimina.addEventListener("click", async () => {
+                if (!confirm("Eliminare il prodotto \"" + p.titolo + "\"?")) {
+                    return;
+                }
+                try {
+                    const delRes = await fetch("/api/admin/products/" + p.id, {
+                        method: "DELETE",
+                        credentials: "include"
+                    });
+                    const delData = await delRes.json();
+
+                    if (delRes.ok && delData.success) {
+                        await caricaProdottiAdmin();
+                        await caricaStatisticheAdmin();
+                        mostraMessaggio(msgProdotti, "Prodotto \"" + p.titolo + "\" eliminato.", "ok");
+                    }
+                    else {
+                        mostraMessaggio(msgProdotti, delData.message || "Errore nell'eliminazione del prodotto.", "errore");
+                    }
+                }
+                catch (err) {
+                    console.error("Errore eliminazione prodotto:", err);
+                    mostraMessaggio(msgProdotti, "Errore nella comunicazione con il server.", "errore");
+                }
+            });
+            azioniDiv.appendChild(elimina);
+
+            tdAzione.appendChild(azioniDiv);
             tr.appendChild(tdAzione);
 
             tbody.appendChild(tr);

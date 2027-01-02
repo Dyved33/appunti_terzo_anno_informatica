@@ -143,9 +143,25 @@ button {
 }
 
 .scheda {
+    position: relative;
     background-color: var(--testo-contrasto);
     border: 1px solid var(--bordo);
     padding: 1em;
+    cursor: pointer;
+}
+
+.scheda:hover {
+    border-color: var(--primario);
+}
+
+/* estende l'area cliccabile del bottone "Vedi dettaglio" a tutta la scheda */
+.scheda .bottone::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
 }
 
 .scheda img {
@@ -236,6 +252,12 @@ td {
     flex-wrap: wrap;
     gap: 1em;
     align-items: center;
+}
+
+.azioni-tabella {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
 }
 
 

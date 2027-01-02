@@ -149,6 +149,7 @@ function creaScheda(prodotto, carrello) {
 
     const link = document.createElement("a");
     link.href = "product.html?id=" + prodotto.id;
+    link.classList.add("bottone");
     link.textContent = "Vedi dettaglio";
     scheda.appendChild(link);
 
