@@ -199,3 +199,32 @@ Aggiunge una barriera a livello di browser contro attacchi XSS (citata nella lez
   - `script-src 'self' https://www.gstatic.com`: consente JavaScript solo dal proprio server e da Google Charts; blocca `<script>` inline e domini esterni.
   - `style-src 'self' 'unsafe-inline' https://www.gstatic.com`: consente fogli di stile propri, di `gstatic` e stili inline.
 - **Perché:** va messo prima di `express.static` e delle route così viene applicato a tutte le risposte. `'unsafe-inline'` è ammesso **solo** su `style-src` (perché Google Charts genera stili inline negli SVG e nei tooltip), mentre su `script-src` resta vietato per bloccare l'esecuzione di codice JavaScript iniettato.
+
+---
+
+## 9. Secret JWT casuale per ogni utente
+
+Sostituisce la chiave simmetrica globale `JWT_SECRET` con un secret casuale diverso per ciascun utente, rigenerato a ogni login e azzerato al logout.
+
+- **Dove:** `database/bitmarket.sql` → `CREATE TABLE utenti`
+- **Cosa:** aggiunta la colonna `jwt_secret VARCHAR(128) NULL` (non selezionata nelle query che rispondono al client).
+- **Perché:** `crypto.randomBytes(64).toString("hex")` genera 128 caratteri esadecimali; il valore resta `NULL` finché l'utente non effettua il login e torna `NULL` al logout.
+
+- **Dove:** `server.js` → `verificaToken`, `authenticateToken`, `authenticateApi`, `POST /api/login`, `POST /api/logout`
+- **Cosa:**
+  - rimossa la costante globale `JWT_SECRET`;
+  - aggiunta la funzione condivisa `async function verificaToken(token)` che:
+    1. usa `jwt.decode(token)` senza verificare la firma solo per leggere `userId` (controllato con `Number.isInteger` e `> 0`);
+    2. legge `jwt_secret` dell'utente dal DB (se manca o è `NULL`, restituisce `null`);
+    3. chiama `jwt.verify(token, righe[0].jwt_secret, { algorithms: ["HS256"] })` dentro `try/catch`;
+  - resi `async` entrambi i middleware `authenticateToken` e `authenticateApi` (Express 5 gestisce da solo gli errori dei middleware `async`), eliminando la duplicazione della verifica;
+  - in `POST /api/login`: genera `const secret = crypto.randomBytes(64).toString("hex")`, lo salva con `UPDATE utenti SET jwt_secret = ? WHERE id = ?`, poi firma il token con `secret` e `algorithm: "HS256"`;
+  - in `POST /api/logout`: riaggiunto `authenticateApi` e reso `async` per eseguire `UPDATE utenti SET jwt_secret = NULL WHERE id = ?` prima di `res.clearCookie(...)`;
+  - aggiornato il commento di `GET /api/admin/users` per esplicitare che non restituisce né `password_hash` né `jwt_secret`.
+- **Perché:**
+  - **Vantaggi:** al logout il token precedente smette subito di valere anche se copiato (risolve il token replay della lezione 16); un secret compromesso vale solo per quell'utente e solo fino al login successivo; `algorithms: ["HS256"]` blocca token manomessi con `"alg": "none"`.
+  - **Svantaggi:** a ogni richiesta protetta il server interroga il DB per leggere il secret (si perde il vantaggio stateless del JWT, avvicinandosi a una sessione); un nuovo login cambia il secret e chiude eventuali sessioni aperte su altri browser dello stesso utente (una sessione attiva per utente).
+
+- **Dove:** `private/script/profile.js` e `admin/script/admin.js` → listener `click` su `#logoutButton`
+- **Cosa:** cambiata la condizione da `if (res.ok)` a `if (res.ok || res.status === 401)`.
+- **Perché:** con `authenticateApi` su `/api/logout`, se la sessione è già scaduta o invalidata il server risponde `401`, ma il client deve comunque svuotare il carrello e riportare l'utente al catalogo.

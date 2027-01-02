@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
+                "file": "Programmazione web e mobile con laboratorio/progetto/modifiche.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Lezione 9-Sicurezza di rete moderna"
+              "title": "modifiche"
             }
           }
         ]
@@ -208,9 +208,11 @@
   },
   "active": "e2f520a301c5a97d",
   "lastOpenFiles": [
+    "Programmazione web e mobile con laboratorio/progetto/todo.md",
+    "Programmazione web e mobile con laboratorio/progetto/modifiche.md",
+    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
     "Sicurezza informatica/Network_Security_UniPG_2026_150_slide_aggiuntive.pptx",
     "Sicurezza informatica/Unconfirmed 116222.crdownload",
-    "Sicurezza informatica/Lezione 9-Sicurezza di rete moderna.md",
     "Sicurezza informatica/Lezione 8-IP Security.md",
     "Sicurezza informatica/Lezione 7-PGP, DNSSEC e autenticazione del dominio.md",
     "Sicurezza informatica/Lezione 6-Posta elettronica.md",
@@ -221,9 +223,7 @@
     "Sicurezza informatica/Approfondimento chiavi SSH private e pubbliche.md",
     "Sicurezza informatica/Lezione 2-Architettura delle reti, stack TCP-IP e protocolli applicativi.md",
     "Sicurezza informatica/Lezione 1-Fondamenti di sicurezza informatica e protezione dei sistemi.md",
-    "Programmazione web e mobile con laboratorio/progetto/modifiche.md",
     "Programmazione web e mobile con laboratorio/progetto/private/script/profile.js",
-    "Programmazione web e mobile con laboratorio/progetto/todo.md",
     "Programmazione web e mobile con laboratorio/progetto/private/profile.html",
     "Programmazione web e mobile con laboratorio/progetto/init.md",
     "Sicurezza informatica/Laboratorio/IDS&IDPS.md",
@@ -235,7 +235,6 @@
     "Programmazione web e mobile con laboratorio/progetto/admin",
     "Programmazione web e mobile con laboratorio/progetto/private/script/profilo.js",
     "Programmazione web e mobile con laboratorio/progetto/private/profilo.html",
-    "Programmazione web e mobile con laboratorio/progetto/public/script/localStorage.js",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/mysql2/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/semver/README.md",
     "Programmazione web e mobile con laboratorio/progetto/node_modules/iconv-lite/README.md",

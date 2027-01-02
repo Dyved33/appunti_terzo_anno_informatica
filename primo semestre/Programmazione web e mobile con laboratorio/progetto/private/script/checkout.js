@@ -53,6 +53,10 @@ window.onload = async function () {
                 confermaBtn.classList.add("nascosto");
                 // l'ordine è salvato nel DB: il carrello nel browser non serve più
                 svuotaCarrello();
+                esito.textContent = data.message + " Verrai reindirizzato al catalogo tra 3 secondi...";
+                setTimeout(() => {
+                    window.location.href = "/index.html";
+                }, 3000);
             }
         }
         catch (error) {

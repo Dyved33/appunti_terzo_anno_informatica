@@ -25,9 +25,6 @@ function verificaPassword(password, salvato) {
     return crypto.timingSafeEqual(calcolato, atteso);//confronto tra calcolato e atteso con tempo sempre uguale (=== si ferma al primo byte e un attaccante può capire cosa ha indovinato)
 }
 
-// Chiave simmetrica usata da jwt.sign (al login) e jwt.verify 
-const JWT_SECRET = "mia_chiave_super_segreta";
-
 // middleware che logga metodo, URL e durata della richiesta
 app.use((req, res, next) => {
     const start = Date.now();
@@ -64,24 +61,56 @@ const pool = mysql.createPool({
     queueLimit: 0// nessun limite alla lunghezza della coda
 });
 
-function authenticateToken(req, res, next) {// protegge le pagine statiche in /private
-    const token = req.cookies.token;
-
+// Secret JWT casuale per ogni utente, salvato nel DB e cambiato a ogni login/logout.
+// Vantaggi:
+// - al logout il secret viene azzerato, quindi un token rubato smette subito di valere (risolve il token replay);
+// - se un secret viene compromesso, vale solo per quell'utente e solo fino al login successivo.
+// Svantaggi:
+// - a ogni richiesta protetta il server interroga il DB per leggere il secret: si perde il vantaggio
+//   stateless del JWT e nella pratica diventa simile a una sessione;
+// - un nuovo login cambia il secret e chiude le sessioni aperte su altri browser dello stesso utente
+//   (una sola sessione attiva per utente).
+async function verificaToken(token) {
     if (!token) {
-        return res.redirect(302, "/account.html");
+        return null;
+    }
+
+    // Passo 1: jwt.decode legge userId SENZA verificare la firma; serve solo a sapere quale secret cercare nel DB
+    const decodificato = jwt.decode(token);
+    if (!decodificato || !Number.isInteger(decodificato.userId) || decodificato.userId <= 0) {
+        return null;
+    }
+
+    // Passo 2: legge il secret dell'utente dal DB e verifica firma + algoritmo HS256
+    // (impedisce che un token manomesso con "alg": "none" venga accettato)
+    const [righe] = await pool.promise().execute(
+        "SELECT jwt_secret FROM utenti WHERE id = ?",
+        [decodificato.userId]
+    );
+    if (righe.length == 0 || righe[0].jwt_secret === null) {
+        return null;// utente inesistente o già uscito
     }
 
     try {
-        const payload = jwt.verify(token, JWT_SECRET);
-        req.user = payload;
-        next();
+        return jwt.verify(token, righe[0].jwt_secret, { algorithms: ["HS256"] });
     }
     catch (err) {
-        return res.redirect(302, "/account.html");
+        return null;// firma sbagliata o token scaduto
     }
 }
 
-function authenticateApi(req, res, next) {// protegge gli endpoint API riservati
+async function authenticateToken(req, res, next) {// protegge le pagine statiche in /private (Express 5 gestisce gli errori dei middleware async)
+    const payload = await verificaToken(req.cookies.token);
+
+    if (!payload) {
+        return res.redirect(302, "/account.html");
+    }
+
+    req.user = payload;
+    next();
+}
+
+async function authenticateApi(req, res, next) {// protegge gli endpoint API riservati
     const token = req.cookies.token;
 
     if (!token) {
@@ -90,17 +119,18 @@ function authenticateApi(req, res, next) {// protegge gli endpoint API riservati
             message: "Accesso non autorizzato"
         });
     }
-    try {
-        const payload = jwt.verify(token, JWT_SECRET);
-        req.user = payload;
-        next();
-    }
-    catch (err) {
+
+    const payload = await verificaToken(token);
+
+    if (!payload) {
         return res.status(401).json({
             success: false,
             message: "Sessione scaduta, effettua di nuovo il login"
         });
     }
+
+    req.user = payload;
+    next();
 }
 
 // risponde 403 se l'utente non è admin
@@ -189,7 +219,7 @@ app.get("/api/products/:id", async (req, res) => {
         });
     }
 
-    const query = "SELECT id, titolo, categoria, condizione, descrizione, prezzo, immagine, scorta FROM prodotti WHERE id = ?";
+    const query = "SELECT id, titolo, categoria, condizione, descrizione, prezzo, immagine, scorta, link FROM prodotti WHERE id = ?";
 
     try {
         const [righe, colonne] = await pool.promise().execute(query, [id]);
@@ -302,14 +332,21 @@ app.post("/api/login", async (req, res) => {
         const user = righe[0];
 
         // Dati inclusi nel token (codificato ma non cifrato, quindi niente password).
-        // Il ruolo è leggibile dal client ma firmato con JWT_SECRET: non si può falsificare senza invalidare la firma
+        // Il ruolo è leggibile dal client ma firmato con il secret dell'utente: non si può falsificare senza invalidare la firma
         const payload = {
             userId: user.id,
             userName: user.nome_utente,
             ruolo: user.ruolo
         };
 
-        const token = jwt.sign(payload, JWT_SECRET, {
+        // genera un secret casuale nuovo a ogni login: eventuali token precedenti dell'utente smettono subito di valere
+        const secret = crypto.randomBytes(64).toString("hex");
+        await pool.promise().execute(
+            "UPDATE utenti SET jwt_secret = ? WHERE id = ?",
+            [secret, user.id]
+        );
+
+        const token = jwt.sign(payload, secret, {
             algorithm: "HS256",//algoritmo 
             expiresIn: "1h"//scadenza
         });
@@ -343,17 +380,31 @@ app.post("/api/login", async (req, res) => {
 
 });
 
-// N.B. Il secret JWT è unico per tutto il server, quindi qui non c'è nulla da aggiornare nel DB.
-app.post("/api/logout", (req, res) => {
-    res.clearCookie("token", {
-        httpOnly: true,
-        secure: true,
-        sameSite: "Strict"
-    });
-    res.json({
-        success: true,
-        message: "Logout effettuato"
-    });
+// Usa authenticateApi perché per azzerare jwt_secret nel DB serve sapere chi è l'utente.
+// Così il vecchio token smette subito di valere anche se qualcuno l'ha copiato.
+app.post("/api/logout", authenticateApi, async (req, res) => {
+    try {
+        await pool.promise().execute(
+            "UPDATE utenti SET jwt_secret = NULL WHERE id = ?",
+            [req.user.userId]
+        );
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: true,
+            sameSite: "Strict"
+        });
+        return res.json({
+            success: true,
+            message: "Logout effettuato"
+        });
+    }
+    catch (err) {
+        console.error("Errore nel logout:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Errore interno al server"
+        });
+    }
 });
 
 // Non interroga il DB, ma restituisce direttamente userName e ruolo già estratti e verificati da authenticateApi
@@ -543,11 +594,38 @@ app.post("/api/checkout", authenticateApi, async (req, res) => {
     }
 });
 
+// Valida il link esterno opzionale di un prodotto: vuoto -> null, altrimenti URL http/https valido (max 255 caratteri)
+function validaLinkEsterno(valore) {
+    if (valore === undefined || valore === null) {
+        return { valido: true, valore: null };
+    }
+    if (typeof valore !== "string") {
+        return { valido: false };
+    }
+    const pulito = valore.trim();
+    if (pulito === "") {
+        return { valido: true, valore: null };
+    }
+    if (pulito.length > 255) {
+        return { valido: false };
+    }
+    try {
+        const url = new URL(pulito);
+        if (url.protocol !== "http:" && url.protocol !== "https:") {
+            return { valido: false };
+        }
+        return { valido: true, valore: pulito };
+    }
+    catch (err) {
+        return { valido: false };
+    }
+}
+
 // ==================== Admin ====================
 
 // Elenco completo dei prodotti (include anche scorta = 0, che il catalogo pubblico nasconde)
 app.get("/api/admin/products", authenticateApi, richiediAdmin, async (req, res) => {
-    const query = "SELECT id, titolo, categoria, condizione, descrizione, prezzo, immagine, scorta FROM prodotti ORDER BY id ASC";
+    const query = "SELECT id, titolo, categoria, condizione, descrizione, prezzo, immagine, scorta, link FROM prodotti ORDER BY id ASC";
 
     try {
         const [righe] = await pool.promise().execute(query);
@@ -565,11 +643,12 @@ app.get("/api/admin/products", authenticateApi, richiediAdmin, async (req, res) 
     }
 });
 
-// Aggiorna prezzo e scorta di un prodotto esistente
+// Aggiorna prezzo, scorta e link esterno di un prodotto esistente
 app.put("/api/admin/products/:id", authenticateApi, richiediAdmin, async (req, res) => {
     const id = parseInt(req.params.id);
     const prezzo = Number(req.body.prezzo);
     const scorta = Number(req.body.scorta);
+    const checkLink = validaLinkEsterno(req.body.link);
 
     if (isNaN(id) || id <= 0) {
         return res.status(400).json({ success: false, message: "ID prodotto non valido" });
@@ -577,11 +656,14 @@ app.put("/api/admin/products/:id", authenticateApi, richiediAdmin, async (req, r
     if (isNaN(prezzo) || prezzo < 0 || !Number.isInteger(scorta) || scorta < 0) {
         return res.status(400).json({ success: false, message: "Prezzo o scorta non validi" });
     }
+    if (!checkLink.valido) {
+        return res.status(400).json({ success: false, message: "Link non valido (deve iniziare con http:// o https://, max 255 caratteri)" });
+    }
 
     try {
         const [risultato] = await pool.promise().execute(
-            "UPDATE prodotti SET prezzo = ?, scorta = ? WHERE id = ?",
-            [prezzo, scorta, id]
+            "UPDATE prodotti SET prezzo = ?, scorta = ?, link = ? WHERE id = ?",
+            [prezzo, scorta, checkLink.valore, id]
         );
         if (risultato.affectedRows == 0) {
             return res.status(404).json({ success: false, message: "Prodotto non trovato" });
@@ -620,14 +702,18 @@ app.post("/api/admin/products", authenticateApi, richiediAdmin, async (req, res)
     if (typeof immagine !== "string" || immagine.trim().length < 1 || immagine.trim().length > 255 || immagine.includes("..")) {
         return res.status(400).json({ success: false, message: "Percorso immagine non valido" });
     }
+    const checkLink = validaLinkEsterno(req.body.link);
+    if (!checkLink.valido) {
+        return res.status(400).json({ success: false, message: "Link non valido (deve iniziare con http:// o https://, max 255 caratteri)" });
+    }
 
     const immaginePulita = immagine.trim();
     const percorsoImmagine = immaginePulita.startsWith("/images/") ? immaginePulita : "/images/" + immaginePulita;
 
     try {
         const [risultato] = await pool.promise().execute(
-            "INSERT INTO prodotti (titolo, categoria, condizione, descrizione, prezzo, immagine, scorta) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            [titolo.trim(), categoria.trim(), condizione, descrizione.trim(), prezzo, percorsoImmagine, scorta]
+            "INSERT INTO prodotti (titolo, categoria, condizione, descrizione, prezzo, immagine, scorta, link) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            [titolo.trim(), categoria.trim(), condizione, descrizione.trim(), prezzo, percorsoImmagine, scorta, checkLink.valore]
         );
         return res.status(201).json({
             success: true,
@@ -695,7 +781,7 @@ app.put("/api/admin/orders/:id", authenticateApi, richiediAdmin, async (req, res
     }
 });
 
-// Elenco di tutti gli utenti registrati (senza password_hash)
+// Elenco di tutti gli utenti registrati (senza password_hash e jwt_secret)
 app.get("/api/admin/users", authenticateApi, richiediAdmin, async (req, res) => {
     const query = "SELECT id, nome_utente, email, ruolo, data_registrazione FROM utenti ORDER BY id ASC";
 

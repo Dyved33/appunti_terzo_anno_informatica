@@ -1,7 +1,9 @@
 window.onload = async function () { 
 
     const messaggio = document.getElementById("messaggio");
+    const messaggioAcquisto = document.getElementById("messaggio-acquisto");
     const dettaglio = document.getElementById("dettaglio");
+    const disponibilita = document.getElementById("disponibilita");
 
     //URLSearchParams è una classe nativa che scompone la stringa dell'url in coppie chiave = valore 
     //window.location.search legge la query string dell'URL (dal ? in poi)
@@ -10,7 +12,7 @@ window.onload = async function () {
 
     if (id === null) { //se manca l'ID si "aggiunge" la classe nascosto a dettaglio e mostra il messaggio
         dettaglio.classList.add("nascosto");
-        messaggio.textContent = "Prodotto non specificato.";
+        mostraMessaggio(messaggio, "Prodotto non specificato.", "errore");
         return;
     }
 
@@ -20,7 +22,7 @@ window.onload = async function () {
 
         if (!res.ok) {// ovvero se il server risponde con 400 (ID non valido) o con 404 (il prodotto non esiste)
             dettaglio.classList.add("nascosto");
-            messaggio.textContent = data.message;
+            mostraMessaggio(messaggio, data.message, "errore");
             return;
         }
 
@@ -41,39 +43,75 @@ window.onload = async function () {
         document.getElementById("descrizione").textContent = prodotto.descrizione;
         document.getElementById("prezzo").textContent = prodotto.prezzo + " €";
 
+        const linkEsterno = document.getElementById("link-esterno");
+        if (prodotto.link && (prodotto.link.startsWith("https://") || prodotto.link.startsWith("http://"))) {
+            linkEsterno.href = prodotto.link;
+            linkEsterno.classList.remove("nascosto");
+        }
+
         // se la scorta è 0 il prodotto resta consultabile ma non acquistabile
         const bottone = document.getElementById("aggiungi");
         const inputQuantita = document.getElementById("quantita");
         const acquisto = document.getElementById("acquisto");
 
-        if (prodotto.scorta > 0) {
-            document.getElementById("disponibilita").textContent = "Disponibili: " + prodotto.scorta;
-            inputQuantita.max = prodotto.scorta;
+        function aggiornaDisponibilita() {
+            if (prodotto.scorta <= 0) {
+                disponibilita.textContent = "Esaurito";
+                acquisto.classList.add("nascosto"); // nascondendo l'intero blocco label, input e pulsante gli articoli esauriti non si possono aggiungere
+                return;
+            }
+
+            const presente = leggiCarrello().find(articolo => articolo.id === prodotto.id);
+            const giaNelCarrello = presente ? presente.quantita : 0;
+            const rimanenti = Math.max(0, prodotto.scorta - giaNelCarrello);
+
+            if (giaNelCarrello > 0) {
+                disponibilita.textContent = "Disponibili: " + rimanenti + " (" + giaNelCarrello + " nel carrello)";
+            }
+            else {
+                disponibilita.textContent = "Disponibili: " + prodotto.scorta;
+            }
+
+            if (rimanenti > 0) {
+                inputQuantita.max = rimanenti;
+                if (Number(inputQuantita.value) > rimanenti) {
+                    inputQuantita.value = rimanenti;
+                }
+            }
+            else {
+                inputQuantita.max = 1;
+                inputQuantita.value = 1;
+            }
         }
-        else {
-            document.getElementById("disponibilita").textContent = "Esaurito";
-            acquisto.classList.add("nascosto"); // nascondendo l'intero blocco label, input e pulsante gli articoli esauriti non si possono aggiungere
-        }
+
+        aggiornaDisponibilita();
+
+        window.addEventListener("pageshow", aggiornaDisponibilita);
+        window.addEventListener("storage", (e) => {
+            if (e.key === "carrello" || e.key === null) {
+                aggiornaDisponibilita();
+            }
+        });
 
         // listener sul pulsante di aggiunta al carrello
         bottone.addEventListener("click", async () => {
             try {
                 const userRes = await fetch("/api/userinfo", { credentials: "include" });
                 if (!userRes.ok) {
-                    mostraInvitoAccesso(messaggio);
+                    mostraInvitoAccesso(messaggioAcquisto);
                     return;
                 }
             }
             catch (err) {
                 console.error("Errore:", err);
-                messaggio.textContent = "Errore nella comunicazione con il server.";
+                mostraMessaggio(messaggioAcquisto, "Errore nella comunicazione con il server.", "errore");
                 return;
             }
 
             // controllo lato client sulla quantità 
             const quantita = Number(inputQuantita.value);
             if (!Number.isInteger(quantita) || quantita < 1) {
-                messaggio.textContent = "Inserisci una quantità valida.";
+                mostraMessaggio(messaggioAcquisto, "Inserisci una quantità valida.", "errore");
                 return;
             }
 
@@ -84,26 +122,34 @@ window.onload = async function () {
 
             if (giaNelCarrello + quantita > prodotto.scorta) {
                 if (rimanenti <= 0) {
-                    messaggio.textContent = "Hai già raggiunto la disponibilità massima nel carrello.";
+                    mostraMessaggio(messaggioAcquisto, "Hai già raggiunto la disponibilità massima nel carrello.", "errore");
                 }
                 else {
-                    messaggio.textContent = "Ne puoi aggiungere al massimo " + rimanenti + ".";
+                    mostraMessaggio(messaggioAcquisto, "Ne puoi aggiungere al massimo " + rimanenti + ".", "errore");
                 }
                 return;
             }
             
             aggiungiAlCarrello(prodotto.id, quantita);
-            messaggio.textContent = "Aggiunto al carrello.";
+            aggiornaDisponibilita();
+            mostraMessaggio(messaggioAcquisto, "Aggiunto al carrello.", "ok");
         });
     }
     catch (err) {
         console.error("Errore:", err);
-        messaggio.textContent = "Errore nella richiesta";
+        dettaglio.classList.add("nascosto");
+        mostraMessaggio(messaggio, "Errore nella richiesta", "errore");
     }
 
 };
 
+function mostraMessaggio(elemento, testo, tipo) {
+    elemento.className = tipo === "ok" ? "msg-ok" : "msg-errore";
+    elemento.textContent = testo;
+}
+
 function mostraInvitoAccesso(messaggio) {
+    messaggio.className = "msg-errore";
     messaggio.textContent = "";// toglie un eventuale messaggio precedente
 
     const link = document.createElement("a");

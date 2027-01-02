@@ -49,24 +49,42 @@ window.onload = async function () {
         applicaFiltri();
     });
 
-    try {
-        const response = await fetch("/api/products");
+    async function caricaProdotti() {
+        try {
+            const response = await fetch("/api/products");
 
-        if (!response.ok) {
-            // Forza il salto nel catch per risposte HTTP di errore
-            throw new Error("Errore nel recupero dei prodotti");
+            if (!response.ok) {
+                // Forza il salto nel catch per risposte HTTP di errore
+                throw new Error("Errore nel recupero dei prodotti");
+            }
+
+            const data = await response.json();
+            prodottiCatalogo = data.prodotti;
+
+            // mostra subito il catalogo (rispettando anche eventuali filtri rimasti compilati dopo un refresh)
+            applicaFiltri();
         }
-
-        const data = await response.json();
-        prodottiCatalogo = data.prodotti;
-
-        // mostra subito il catalogo (rispettando anche eventuali filtri rimasti compilati dopo un refresh)
-        applicaFiltri();
+        catch (error) {
+            console.error("Errore:", error);
+            messaggio.textContent = "Errore nella comunicazione con il server.";
+        }
     }
-    catch (error) {
-        console.error("Errore:", error);
-        messaggio.textContent = "Errore nella comunicazione con il server.";
-    }
+
+    // aggiorna scorte e carrello se la pagina torna dalla cache del browser (tasto Indietro)
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            caricaProdotti();
+        }
+    });
+
+    // aggiornamento immediato se un'altra scheda modifica il carrello
+    window.addEventListener("storage", (event) => {
+        if (event.key === "carrello" || event.key === null) {
+            applicaFiltri();
+        }
+    });
+
+    await caricaProdotti();
 
 };
 
@@ -83,12 +101,13 @@ function mostraProdotti(prodotti) {
         return;
     }
 
+    const carrello = leggiCarrello();
     prodotti.forEach(prodotto => {
-        catalogo.appendChild(creaScheda(prodotto));
+        catalogo.appendChild(creaScheda(prodotto, carrello));
     });
 }
 
-function creaScheda(prodotto) {
+function creaScheda(prodotto, carrello) {
     const scheda = document.createElement("article");
     scheda.classList.add("scheda");
 
@@ -115,8 +134,17 @@ function creaScheda(prodotto) {
     prezzo.textContent = prodotto.prezzo + " €";
     scheda.appendChild(prezzo);
 
+    const presente = carrello.find(articolo => articolo.id === prodotto.id);
+    const giaNelCarrello = presente ? presente.quantita : 0;
+    const rimanenti = Math.max(0, prodotto.scorta - giaNelCarrello);
+
     const disponibilita = document.createElement("p");
-    disponibilita.textContent = "Disponibili: " + prodotto.scorta;
+    if (giaNelCarrello > 0) {
+        disponibilita.textContent = "Disponibili: " + rimanenti + " (" + giaNelCarrello + " nel carrello)";
+    }
+    else {
+        disponibilita.textContent = "Disponibili: " + prodotto.scorta;
+    }
     scheda.appendChild(disponibilita);
 
     const link = document.createElement("a");

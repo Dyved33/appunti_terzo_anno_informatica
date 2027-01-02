@@ -21,11 +21,6 @@ body {
     flex-direction: column;
 }
 
-/*classe per nasconde oggetti*/
-.nascosto {
-    display: none;
-}
-
 /* ---------- Header e menu ---------- */
 .navbar {
     background-color: var(--primario);
@@ -94,6 +89,7 @@ main {
     background-color: var(--primario);
     color: var(--testo-contrasto);
     border: 1px solid var(--primario);
+    border-radius: 1em;
     padding: 0.6em 1.2em;
     font-size: 1em;
     text-decoration: none;
@@ -102,6 +98,11 @@ main {
 
 .bottone:hover {
     background-color: var(--primario-scuro);
+}
+
+button {
+    border-radius: 1em;
+    cursor: pointer;
 }
 
 /* ---------- Filtri del catalogo ---------- */
@@ -167,6 +168,16 @@ main {
     width: 40%;
     aspect-ratio: 4 / 3;
     object-fit: contain;
+}
+
+#quantita {
+    border-radius: 1em;
+    border: 1px solid var(--bordo);
+    padding: 0.4em 0.6em;
+}
+
+#link-esterno {
+    margin-top: 1em;
 }
 
 
@@ -297,6 +308,39 @@ footer ul li a:hover {
 }
 
 
+/* ---------- Messaggi di errore e conferma ---------- */
+.msg-errore,
+.msg-ok {
+    margin-top: 1em;
+    padding: 0.75em 1em;
+    border-radius: 0.4em;
+    font-weight: bold;
+    border: 1px solid;
+}
+
+.msg-errore:empty,
+.msg-ok:empty {
+    display: none;
+}
+
+.msg-errore {
+    background-color: #FEF2F2;
+    border-color: #FCA5A5;
+    color: #991B1B;
+}
+
+.msg-errore a {
+    color: #991B1B;
+    text-decoration: underline;
+}
+
+.msg-ok {
+    background-color: #F0FDF4;
+    border-color: #86EFAC;
+    color: var(--verde);
+}
+
+
 /* ---------- Schermi stretti ---------- */
 @media screen and (max-width: 768px) {
 
@@ -359,4 +403,9 @@ footer ul li a:hover {
         display: block;
     }
 
+}
+
+/*classe per nasconde oggetti (in fondo al file così vince su regole con display come .bottone e .dettaglio)*/
+.nascosto {
+    display: none;
 }

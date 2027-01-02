@@ -6,7 +6,7 @@ let statsAdmin = null;// salvate per ridisegnare i grafici su resize senza rifar
 
 window.onload = async function () {
     const formProdotto = document.getElementById("form-prodotto");
-    const messaggio = document.getElementById("messaggio");
+    const msgAggiungi = document.getElementById("msg-aggiungi-prodotto");
 
     await caricaProdottiAdmin();
     await caricaOrdiniAdmin();
@@ -26,7 +26,7 @@ window.onload = async function () {
                 credentials: "include"
             });
 
-            if (res.ok) {
+            if (res.ok || res.status === 401) {
                 svuotaCarrello();
                 window.location.href = "/index.html";
             } else {
@@ -47,7 +47,8 @@ window.onload = async function () {
             descrizione: document.getElementById("prod-descrizione").value,
             prezzo: Number(document.getElementById("prod-prezzo").value),
             immagine: document.getElementById("prod-immagine").value,
-            scorta: Number(document.getElementById("prod-scorta").value)
+            scorta: Number(document.getElementById("prod-scorta").value),
+            link: document.getElementById("prod-link").value
         };
 
         try {
@@ -58,31 +59,39 @@ window.onload = async function () {
                 body: JSON.stringify(nuovoProdotto)
             });
             const data = await res.json();
-            messaggio.textContent = data.message;
 
             if (res.ok && data.success) {
+                mostraMessaggio(msgAggiungi, "Prodotto \"" + nuovoProdotto.titolo.trim() + "\" aggiunto.", "ok");
                 formProdotto.reset();
                 await caricaProdottiAdmin();
                 await caricaStatisticheAdmin();
             }
+            else {
+                mostraMessaggio(msgAggiungi, data.message || "Errore nell'inserimento del prodotto.", "errore");
+            }
         }
         catch (err) {
             console.error("Errore aggiunta prodotto:", err);
-            messaggio.textContent = "Errore nella comunicazione con il server.";
+            mostraMessaggio(msgAggiungi, "Errore nella comunicazione con il server.", "errore");
         }
     });
 };
 
+function mostraMessaggio(elemento, testo, tipo) {
+    elemento.className = tipo === "ok" ? "msg-ok" : "msg-errore";
+    elemento.textContent = testo;
+}
+
 async function caricaProdottiAdmin() {
     const tbody = document.querySelector("#tab-prodotti tbody");
-    const messaggio = document.getElementById("messaggio");
+    const msgProdotti = document.getElementById("msg-prodotti");
 
     try {
         const res = await fetch("/api/admin/products", { credentials: "include" });
         const data = await res.json();
 
         if (!res.ok || !data.success) {
-            messaggio.textContent = data.message || "Errore nel recupero dei prodotti.";
+            mostraMessaggio(msgProdotti, data.message || "Errore nel recupero dei prodotti.", "errore");
             return;
         }
 
@@ -122,6 +131,16 @@ async function caricaProdottiAdmin() {
             tdScorta.appendChild(inputScorta);
             tr.appendChild(tdScorta);
 
+            const tdLink = document.createElement("td");
+            const inputLink = document.createElement("input");
+            inputLink.type = "url";
+            inputLink.value = p.link || "";
+            inputLink.placeholder = "https://...";
+            inputLink.maxLength = 255;
+            inputLink.setAttribute("aria-label", "Link esterno per " + p.titolo);
+            tdLink.appendChild(inputLink);
+            tr.appendChild(tdLink);
+
             const tdAzione = document.createElement("td");
             const salva = document.createElement("button");
             salva.classList.add("bottone");
@@ -134,19 +153,23 @@ async function caricaProdottiAdmin() {
                         credentials: "include",
                         body: JSON.stringify({
                             prezzo: Number(inputPrezzo.value),
-                            scorta: Number(inputScorta.value)
+                            scorta: Number(inputScorta.value),
+                            link: inputLink.value
                         })
                     });
                     const putData = await putRes.json();
-                    messaggio.textContent = putData.message;
 
                     if (putRes.ok && putData.success) {
+                        mostraMessaggio(msgProdotti, "Prodotto \"" + p.titolo + "\" aggiornato (prezzo: " + Number(inputPrezzo.value).toFixed(2) + " €, scorta: " + Number(inputScorta.value) + ").", "ok");
                         await caricaStatisticheAdmin();
+                    }
+                    else {
+                        mostraMessaggio(msgProdotti, putData.message || "Errore nell'aggiornamento del prodotto.", "errore");
                     }
                 }
                 catch (err) {
                     console.error("Errore salvataggio prodotto:", err);
-                    messaggio.textContent = "Errore nella comunicazione con il server.";
+                    mostraMessaggio(msgProdotti, "Errore nella comunicazione con il server.", "errore");
                 }
             });
             tdAzione.appendChild(salva);
@@ -157,20 +180,20 @@ async function caricaProdottiAdmin() {
     }
     catch (err) {
         console.error("Errore prodotti admin:", err);
-        messaggio.textContent = "Errore nel recupero dei prodotti.";
+        mostraMessaggio(msgProdotti, "Errore nel recupero dei prodotti.", "errore");
     }
 }
 
 async function caricaOrdiniAdmin() {
     const tbody = document.querySelector("#tab-ordini tbody");
-    const messaggio = document.getElementById("messaggio");
+    const msgOrdini = document.getElementById("msg-ordini");
 
     try {
         const res = await fetch("/api/admin/orders", { credentials: "include" });
         const data = await res.json();
 
         if (!res.ok || !data.success) {
-            messaggio.textContent = data.message || "Errore nel recupero degli ordini.";
+            mostraMessaggio(msgOrdini, data.message || "Errore nel recupero degli ordini.", "errore");
             return;
         }
 
@@ -227,11 +250,16 @@ async function caricaOrdiniAdmin() {
                         body: JSON.stringify({ stato: select.value })
                     });
                     const putData = await putRes.json();
-                    messaggio.textContent = putData.message;
+                    if (putRes.ok && putData.success) {
+                        mostraMessaggio(msgOrdini, "Ordine #" + o.id + " aggiornato a \"" + select.value + "\".", "ok");
+                    }
+                    else {
+                        mostraMessaggio(msgOrdini, putData.message || "Errore nell'aggiornamento dell'ordine.", "errore");
+                    }
                 }
                 catch (err) {
                     console.error("Errore cambio stato ordine:", err);
-                    messaggio.textContent = "Errore nella comunicazione con il server.";
+                    mostraMessaggio(msgOrdini, "Errore nella comunicazione con il server.", "errore");
                 }
             });
 
@@ -243,20 +271,20 @@ async function caricaOrdiniAdmin() {
     }
     catch (err) {
         console.error("Errore ordini admin:", err);
-        messaggio.textContent = "Errore nel recupero degli ordini.";
+        mostraMessaggio(msgOrdini, "Errore nel recupero degli ordini.", "errore");
     }
 }
 
 async function caricaUtentiAdmin() {
     const tbody = document.querySelector("#tab-utenti tbody");
-    const messaggio = document.getElementById("messaggio");
+    const msgUtenti = document.getElementById("msg-utenti");
 
     try {
         const res = await fetch("/api/admin/users", { credentials: "include" });
         const data = await res.json();
 
         if (!res.ok || !data.success) {
-            messaggio.textContent = data.message || "Errore nel recupero degli utenti.";
+            mostraMessaggio(msgUtenti, data.message || "Errore nel recupero degli utenti.", "errore");
             return;
         }
 
@@ -313,15 +341,18 @@ async function caricaUtentiAdmin() {
                             credentials: "include"
                         });
                         const delData = await delRes.json();
-                        messaggio.textContent = delData.message;
 
                         if (delRes.ok && delData.success) {
                             await caricaUtentiAdmin();
+                            mostraMessaggio(msgUtenti, "Utente \"" + u.nome_utente + "\" eliminato.", "ok");
+                        }
+                        else {
+                            mostraMessaggio(msgUtenti, delData.message || "Errore nell'eliminazione dell'utente.", "errore");
                         }
                     }
                     catch (err) {
                         console.error("Errore eliminazione utente:", err);
-                        messaggio.textContent = "Errore nella comunicazione con il server.";
+                        mostraMessaggio(msgUtenti, "Errore nella comunicazione con il server.", "errore");
                     }
                 });
                 tdAzione.appendChild(elimina);
@@ -333,7 +364,7 @@ async function caricaUtentiAdmin() {
     }
     catch (err) {
         console.error("Errore utenti admin:", err);
-        messaggio.textContent = "Errore nel recupero degli utenti.";
+        mostraMessaggio(msgUtenti, "Errore nel recupero degli utenti.", "errore");
     }
 }
 

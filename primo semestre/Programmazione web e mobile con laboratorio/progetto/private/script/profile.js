@@ -19,7 +19,7 @@ window.onload = async function () {
                 credentials: "include"
             });
 
-            if (res.ok) {
+            if (res.ok || res.status === 401) {
                 svuotaCarrello();
                 window.location.href = "/index.html";
             } else {

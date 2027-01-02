@@ -28,7 +28,6 @@
     <main>
 
         <h1>Area amministrazione</h1>
-        <p id="messaggio"></p>
 
         <section class="riquadro azioni-account">
             <a class="bottone" href="/private/profile.html">Il mio profilo</a>
@@ -73,18 +72,23 @@
                 <label for="prod-prezzo">Prezzo (€):</label>
                 <input type="number" id="prod-prezzo" step="0.01" min="0" required>
 
-                <label for="prod-immagine">File immagine (già presente in public/images/):</label>
+                <label for="prod-immagine">File immagine (deve essere già presente in public/images/):</label>
                 <input type="text" id="prod-immagine" placeholder="/images/pc-gaming.jpg" maxlength="255" required>
 
                 <label for="prod-scorta">Scorta:</label>
                 <input type="number" id="prod-scorta" min="0" required>
 
+                <label for="prod-link">Link esterno (opzionale):</label>
+                <input type="url" id="prod-link" placeholder="https://esempio.com/prodotto" maxlength="255">
+
                 <button class="bottone" type="submit">Aggiungi prodotto</button>
             </form>
+            <p id="msg-aggiungi-prodotto"></p>
         </section>
 
         <section class="riquadro">
             <h2>Gestione prodotti</h2>
+            <p id="msg-prodotti"></p>
             <table id="tab-prodotti">
                 <thead>
                     <tr>
@@ -93,6 +97,7 @@
                         <th>Categoria</th>
                         <th>Prezzo (€)</th>
                         <th>Scorta</th>
+                        <th>Link esterno</th>
                         <th>Azione</th>
                     </tr>
                 </thead>
@@ -102,6 +107,7 @@
 
         <section class="riquadro">
             <h2>Gestione ordini</h2>
+            <p id="msg-ordini"></p>
             <table id="tab-ordini">
                 <thead>
                     <tr>
@@ -118,6 +124,7 @@
 
         <section class="riquadro">
             <h2>Gestione utenti</h2>
+            <p id="msg-utenti"></p>
             <table id="tab-utenti">
                 <thead>
                     <tr>
